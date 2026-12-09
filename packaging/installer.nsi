@@ -230,18 +230,7 @@ Section "Uninstall"
   SetOutPath "$TEMP"
   Call un.ReadShortcutTarget
   ${If} $0 == "$INSTDIR\ParallaxPlayer.exe"
-    InitPluginsDir
-  SetOutPath "$PLUGINSDIR"
-  File "install-media-engine.ps1"
-  DetailPrint "Downloading and verifying the x64 media engine..."
-  nsExec::ExecToLog '"$WINDIR\Sysnative\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "$PLUGINSDIR\install-media-engine.ps1" -InstallDirectory "$INSTDIR"'
-  Pop $0
-  ${If} $0 != 0
-    MessageBox MB_ICONSTOP "Media engine download or verification failed. Check your connection to GitHub and NuGet and run Setup again." /SD IDOK
-    Goto install_failed
-  ${EndIf}
-  SetOutPath "$INSTDIR"
-  StrCpy $ShortcutTouched "1"
+    StrCpy $ShortcutTouched "1"
   ${EndIf}
   ClearErrors
   !include "${REMOVE_MANIFEST}"
