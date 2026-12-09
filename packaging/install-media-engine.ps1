@@ -5,10 +5,20 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
+function Get-Sha256([string]$Path) {
+    $stream = [IO.File]::OpenRead($Path)
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        return [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-', '')
+    } finally {
+        $sha.Dispose()
+        $stream.Dispose()
+    }
+}
 function Receive-VerifiedFile([string]$Url, [string]$Name, [string]$Digest) {
     $path = Join-Path $PSScriptRoot $Name
     Invoke-WebRequest -Uri $Url -UseBasicParsing -OutFile $path -TimeoutSec 180
-    if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $Digest) {
+    if ((Get-Sha256 $path) -ne $Digest) {
         throw "SHA-256 mismatch for $Name."
     }
     return $path
@@ -28,7 +38,7 @@ try {
     & $extractor e -y "-o$PSScriptRoot" $media 'libmpv-2.dll'
     if ($LASTEXITCODE -ne 0) { throw 'Media engine extraction failed.' }
     $engine = Join-Path $PSScriptRoot 'libmpv-2.dll'
-    if ((Get-FileHash -LiteralPath $engine).Hash -ne '514c4f764d24c5c9633b8a90300c29da00e14aa4ecf19cce54decb2c7ff5326e') {
+    if ((Get-Sha256 $engine) -ne '514c4f764d24c5c9633b8a90300c29da00e14aa4ecf19cce54decb2c7ff5326e') {
         throw 'Media engine integrity check failed.'
     }
     [IO.File]::Move($engine, (Join-Path $InstallDirectory 'libmpv-2.dll'))
