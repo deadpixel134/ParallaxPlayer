@@ -66,6 +66,7 @@ VIAddVersionKey /LANG=1033 "FileDescription" "${PRODUCT} Windows x64 Installer"
 VIAddVersionKey /LANG=1033 "CompanyName" "Parallax Player"
 VIAddVersionKey /LANG=1033 "LegalCopyright" "Parallax Player contributors"
 
+!define MUI_WELCOMEPAGE_TEXT "Setup installs Parallax Player and downloads its media engine from GitHub. Internet access to GitHub and NuGet is required during installation."
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
@@ -174,6 +175,17 @@ Section "Parallax Player"
   File /r "${PAYLOAD}\*"
   IfErrors install_failed
   SetOutPath "$INSTDIR"
+  InitPluginsDir
+  SetOutPath "$PLUGINSDIR"
+  File "install-media-engine.ps1"
+  DetailPrint "Downloading and verifying the x64 media engine..."
+  nsExec::ExecToLog '"$WINDIR\Sysnative\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "$PLUGINSDIR\install-media-engine.ps1" -InstallDirectory "$INSTDIR"'
+  Pop $0
+  ${If} $0 != 0
+    MessageBox MB_ICONSTOP "Media engine download or verification failed. Check your connection to GitHub and NuGet and run Setup again." /SD IDOK
+    Goto install_failed
+  ${EndIf}
+  SetOutPath "$INSTDIR"
   StrCpy $ShortcutTouched "1"
   CreateShortCut "${SHORTCUT}" "$INSTDIR\ParallaxPlayer.exe"
   IfErrors install_failed
@@ -218,7 +230,18 @@ Section "Uninstall"
   SetOutPath "$TEMP"
   Call un.ReadShortcutTarget
   ${If} $0 == "$INSTDIR\ParallaxPlayer.exe"
-    StrCpy $ShortcutTouched "1"
+    InitPluginsDir
+  SetOutPath "$PLUGINSDIR"
+  File "install-media-engine.ps1"
+  DetailPrint "Downloading and verifying the x64 media engine..."
+  nsExec::ExecToLog '"$WINDIR\Sysnative\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "$PLUGINSDIR\install-media-engine.ps1" -InstallDirectory "$INSTDIR"'
+  Pop $0
+  ${If} $0 != 0
+    MessageBox MB_ICONSTOP "Media engine download or verification failed. Check your connection to GitHub and NuGet and run Setup again." /SD IDOK
+    Goto install_failed
+  ${EndIf}
+  SetOutPath "$INSTDIR"
+  StrCpy $ShortcutTouched "1"
   ${EndIf}
   ClearErrors
   !include "${REMOVE_MANIFEST}"

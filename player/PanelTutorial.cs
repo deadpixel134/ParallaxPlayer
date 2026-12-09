@@ -48,7 +48,7 @@ internal sealed partial class Panel
         var step = GuideSteps[guideIndex];
         surface.Text(step.Title, 32, 47, 710, PanelType.Title);
         surface.Text($"{guideIndex + 1}/{GuideSteps.Length}", 760, 47, 128, PanelType.Small, right: true);
-        surface.GuideExamples(step.Image, step.Caption, step.ControllerImage, step.Hand, step.Control);
+        surface.GuideExamples(step.Image, step.Caption, step.ControllerImage, step.Hand, step.Control, step.Note);
         surface.Button("guide-skip", "건너뛰기", 32, 488, 145, 54, CloseGuide, type: PanelType.Small);
         bool last = guideIndex == GuideSteps.Length - 1;
         surface.Tool("guide-prev", Symbols.Back, "이전", last ? 646 : 754, 488,
@@ -63,11 +63,12 @@ internal sealed partial class Panel
     }
 
     sealed record GuideStep(string Title, string Image, string Caption,
-        string ControllerImage, string Hand, string Control);
+        string ControllerImage, string Hand, string Control, string? Note = null);
 
     static readonly GuideStep[] GuideSteps =
     [
-        new("영상 열기", "open", "파일을 가리키고 트리거를 누르세요.", "trigger", "한 손", "검지 트리거"),
+        new("영상 열기", "open", "파일 이름을 누르면 바로 재생돼요.", "trigger", "한 손", "검지 트리거"),
+        new("재생목록에 추가", "queue", "파일을 체크한 뒤 오른쪽 화살표를 누르세요.", "trigger", "한 손", "검지 트리거", "목록 끝에 추가되고, 보던 영상은 계속 재생돼요."),
         new("재생 · 일시정지", "play", "한 번 누르면 멈추고 다시 누르면 재생해요.", "a", "오른손", "A 버튼"),
         new("재생바 열고 닫기", "panel", "버튼을 누를 때마다 재생바가 열리거나 닫혀요.", "b", "오른손", "B 버튼"),
         new("장면 찾기", "seek", "스틱을 좌우로 밀거나 타임라인을 끌어 보세요.", "stick", "오른손", "엄지스틱 좌우"),
@@ -99,7 +100,7 @@ internal sealed partial class PanelSurface
         return mat;
     }
 
-    internal void GuideExamples(string image, string caption, string controllerImage, string hand, string control)
+    internal void GuideExamples(string image, string caption, string controllerImage, string hand, string control, string? note)
     {
         const int top = 102, height = 306, left = 32, leftWidth = 544, right = 608, rightWidth = 280;
         void DrawFrame(string name, int x, int width)
@@ -111,7 +112,8 @@ internal sealed partial class PanelSurface
         }
         DrawFrame(image, left, leftWidth);
         DrawFrame("touch-" + controllerImage, right, rightWidth);
-        Text(caption, left, 438, leftWidth, PanelType.Small, center: true);
+        Text(caption, left, note is null ? 438 : 426, leftWidth, PanelType.Small, center: true);
+        if (note is not null) Text(note, left, 458, leftWidth, PanelType.Small, center: true);
         Text(control, right, 434, rightWidth, PanelType.Body, center: true);
         Text("기본 배치 · " + hand, right, 465, rightWidth, PanelType.Small, center: true);
     }

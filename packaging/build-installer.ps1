@@ -300,6 +300,8 @@ $work = (New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()
         }
     $directoryManifest = Join-Path $work 'remove-directories.nsh'
     Set-Content -LiteralPath $directoryManifest -Value $directoryCommands -Encoding utf8BOM
+    # Keep the verified engine in the installed-file manifest, then exclude it from the archive.
+    Remove-Item -LiteralPath (Join-Path $stage 'libmpv-2.dll')
     $setup = Join-Path $work $artifactName
     $size = [Math]::Ceiling(($files | Measure-Object -Property Length -Sum).Sum / 1kb)
     $arguments = @('/V3', '/WX', "/DVERSION=$Version", "/DOUTPUT=$setup", "/DPAYLOAD=$stage",

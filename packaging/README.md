@@ -10,10 +10,8 @@ pwsh -NoProfile -File ./player/build.ps1 -SelfContained
 설치 파일을 만들 때는 MSVC 도구 집합 14.51.36231이 필요합니다. 아래 명령은 보정 모듈 테스트도 실행합니다. 결과는 packaging/artifacts에 EXE와 SHA-256 파일로 저장됩니다.
 
 ```powershell
-pwsh -NoProfile -File ./packaging/build-installer.ps1 -Version 0.2.14
-Get-FileHash ./packaging/artifacts/ParallaxPlayer-0.2.14-win-x64-setup.exe -Algorithm SHA256
+pwsh -NoProfile -File ./packaging/build-installer.ps1 -Version 0.2.15
+Get-FileHash ./packaging/artifacts/ParallaxPlayer-0.2.15-win-x64-setup.exe -Algorithm SHA256
 ```
 
-공개 저장소에는 설치 파일을 만드는 소스와 스크립트가 포함됩니다. 이 버전의 설치 EXE는 내부 검증용입니다. x64 libmpv에 포함된 종속 라이브러리의 정확한 소스 리비전을 확인하는 작업이 남아 있습니다. [번들 구성과 상류 빌드 기록](notices/THIRD-PARTY.md)
-
-[0.2.14 검증 및 배포 상태](../docs/release-status.md)
+설치 중 GitHub에서 x64 libmpv를, NuGet에서 압축 해제 도구를 받습니다. 설치 프로그램이 두 아카이브와 추출한 DLL의 SHA-256을 확인합니다. [다운로드 스크립트](install-media-engine.ps1)
