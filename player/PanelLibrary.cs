@@ -131,8 +131,8 @@ internal sealed partial class Panel
         var selected = listing.SelectedPaths.ToHashSet(StringComparer.OrdinalIgnoreCase);
         var selectedEntries = canSelect && selected.Count > 0
             ? listing.Entries.Where(entry => selected.Contains(entry.Path)).ToArray() : [];
-        var selectedFiles = selectedEntries.Where(entry => !entry.IsDirectory).Select(entry => entry.Path).ToArray();
-        surface.AppendRail(selectedFiles.Length, () => AddToQueue(player, selectedFiles));
+        var selectedPaths = appendWork == null ? selectedEntries.Select(entry => entry.Path).ToArray() : [];
+        surface.AppendRail(selectedPaths.Length, () => AddToQueue(player, selectedPaths));
         string leaf = Path.GetFileName(Path.TrimEndingDirectorySeparator(location));
         surface.Text(libraryTab == LibraryTab.Folder ? leaf.Length == 0
                 ? location.Length == 0 ? "내 PC" : location : leaf
@@ -297,8 +297,8 @@ internal sealed partial class Panel
                     library.ToggleSelection(entry.Path);
                     previewRow = entry;
                 },overImage:gallery);
-            PanelSurface.Transfer? transfer = marked && !entry.IsDirectory && selectedFiles.Length > 0
-                ? new($"{selectedFiles.Length}개 영상", () => AddToQueue(player, selectedFiles)) : null;
+            PanelSurface.Transfer? transfer = marked && selectedPaths.Length > 0
+                ? new($"{selectedPaths.Length}개 항목", () => AddToQueue(player, selectedPaths)) : null;
             string? modified = listing.Sort.Key == FolderSortKey.Modified && entry.ModifiedUtc != default
                 ? entry.ModifiedUtc.ToLocalTime().ToString("yyyy.MM.dd", System.Globalization.CultureInfo.InvariantCulture) : null;
             string description = modified is null ? kind : $"{kind}    ·    {modified}";
@@ -333,7 +333,7 @@ internal sealed partial class Panel
         if (canSelect)
         {
             surface.Tool("add-selected",Symbols.Add,"재생목록에 추가",35,footer,
-                selectedFiles.Length > 0 ? () => AddToQueue(player, selectedFiles) : null,primary:selectedFiles.Length>0);
+                selectedPaths.Length > 0 ? () => AddToQueue(player, selectedPaths) : null,primary:selectedPaths.Length>0);
             surface.Tool("trash",Symbols.Trash,"휴지통으로 이동",103,footer,
                 selectedEntries.Length > 0 && trashWork is null ? () =>
                 {

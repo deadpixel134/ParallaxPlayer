@@ -76,7 +76,7 @@ internal sealed partial class DesktopWindow
             if(e.KeyCode==Keys.Back) { e.Handled=true; Perform(()=>host.Run(s=>s.Library.GoUpAsync())); }
         };
         files.ItemDrag += (_,_)=>{
-            var paths=SelectedFiles().Where(e=>!e.IsDirectory).Select(e=>e.Path).ToArray();
+            var paths=SelectedFiles().Select(e=>e.Path).ToArray();
             if(paths.Length>0) { var data=new DataObject(); data.SetData(DataFormats.FileDrop,paths); files.DoDragDrop(data,DragDropEffects.Copy); }
         };
         var actions=Row();
@@ -107,17 +107,25 @@ internal sealed partial class DesktopWindow
         if(selected.Length==1 && selected[0].IsDirectory) Navigate(selected[0].Path);
         else OpenFiles(selected.Where(e=>!e.IsDirectory).Select(e=>e.Path).ToArray(),false);
     }
-    void AddSelected()=>OpenFiles(SelectedFiles().Where(e=>!e.IsDirectory).Select(e=>e.Path).ToArray(),true);
+    void AddSelected()=>OpenFiles(SelectedFiles().Select(e=>e.Path).ToArray(),true);
     void OpenFiles(string[] paths,bool addOnly)
     {
         if(paths.Length==0) return;
+        if (addOnly)
+        {
+            Perform(() => host.Run(async s => {
+                if (await s.Library.AppendSelectionAsync(paths) == 0)
+                    throw new IOException("추가할 영상이 없습니다.");
+            }), "추가할 영상 확인 중…", "재생 대기열에 추가했습니다.");
+            return;
+        }
         Perform(()=>host.Run(s=>{
-            if (!addOnly && paths.Length==1) { s.Execute("open",paths[0]); return; }
+            if (paths.Length==1) { s.Execute("open",paths[0]); return; }
             var lists=s.Library.Playlists;
             int first=lists.Current.Count;
             lists.Add(paths);
-            if(!addOnly && !s.PlayQueue(lists.Current[first].Id)) throw new IOException("재생할 파일이 없습니다.");
-        }),"",addOnly?$"{paths.Length}개를 대기열에 추가했습니다.":"");
+            if(!s.PlayQueue(lists.Current[first].Id)) throw new IOException("재생할 파일이 없습니다.");
+        }));
     }
     void ChooseFiles(bool addOnly)
     {
@@ -275,7 +283,7 @@ internal sealed partial class DesktopWindow
             if(e.Data?.GetData("ParallaxQueueId") is string value && Guid.TryParse(value,out var id))
                 Perform(()=>host.Run(s=>{ s.Library.Playlists.Move(id,index); }));
             else if(e.Data?.GetData(DataFormats.FileDrop) is string[] paths)
-                OpenFiles(paths.Where(File.Exists).ToArray(),true);
+                OpenFiles(paths,true);
         };
         queue.KeyDown+=(_,e)=>{ if(e.KeyCode==Keys.Delete) { e.Handled=true; RemoveQueue(); } };
         var actions=Row();

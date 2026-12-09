@@ -90,6 +90,45 @@ public sealed class MediaLibrary : IDisposable
     public PlaylistStore Playlists { get; }
     public LibrarySnapshot Snapshot { get { lock (gate) return snapshot; } }
 
+    readonly SemaphoreSlim appendGate = new(1);
+
+    public async Task<int> AppendSelectionAsync(string[] paths)
+    {
+        await appendGate.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            var files = await Task.Run(() => ExpandSelection(paths)).ConfigureAwait(false);
+            if (files.Count > 0) Playlists.Add(files);
+            return files.Count;
+        }
+        finally { appendGate.Release(); }
+    }
+
+    static List<string> ExpandSelection(string[] paths)
+    {
+        var files = new List<string>();
+        var seen = new HashSet<string>(Paths);
+        var options = new EnumerationOptions {
+            RecurseSubdirectories = true, IgnoreInaccessible = true,
+            AttributesToSkip = FileAttributes.ReparsePoint | FileAttributes.Hidden | FileAttributes.System
+        };
+        foreach (var path in paths)
+        {
+            var full = Canonical(path);
+            if (File.Exists(full))
+            {
+                if (seen.Add(full)) files.Add(full);
+                continue;
+            }
+            if (!Directory.Exists(full) || File.GetAttributes(full).HasFlag(FileAttributes.ReparsePoint)) continue;
+            var videos = Directory.EnumerateFiles(full, "*", options)
+                .Where(file => Extensions.Contains(Path.GetExtension(file))).OrderBy(file => file, Paths);
+            foreach (var video in videos)
+                if (seen.Add(video)) files.Add(video);
+        }
+        return files;
+    }
+
     public Task NavigateAsync(string folder)
     {
         try { return OpenAsync(folder.Length == 0 ? "" : Canonical(folder), refresh: false); }

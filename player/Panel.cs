@@ -61,7 +61,7 @@ internal sealed partial class Panel(bool browseOnStart, WindowPlacements placeme
             return;
         }
         var state = player.State;
-        ReadLibraryWork();
+        ReadLibraryWork(player);
         var media = state.Media;
         bool playable = media.Loaded && media.Status != "Error";
         if (browseOnStart)

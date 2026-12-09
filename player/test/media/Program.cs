@@ -63,6 +63,20 @@ static string Write(string folder, string name)
     File.WriteAllText(path, "Disposable Parallax model test.");
     return path;
 }
+var tree = Directory.CreateDirectory(Path.Combine(root, "Playlist tree")).FullName;
+var nestedFolder = Directory.CreateDirectory(Path.Combine(tree, "A", "B")).FullName;
+var leaf = Write(nestedFolder, "Scene.MKV");
+var top = Write(tree, "Wide.mp4");
+var loose = Write(root, "Intro.webm");
+Write(nestedFolder, "Notes.txt");
+using (var scan = new MediaLibrary(profile))
+{
+    scan.Playlists.Add([loose]);
+    Check(await scan.AppendSelectionAsync([tree, leaf, loose]) == 3, "Mixed folder and file expansion");
+    Check(scan.Playlists.Current.Select(e => e.Path).SequenceEqual(new[]{loose,leaf,top,loose}), "Append order and overlap");
+    var empty = Directory.CreateDirectory(Path.Combine(tree, "Empty")).FullName;
+    Check(await scan.AppendSelectionAsync([empty]) == 0 && scan.Playlists.Current.Count == 4, "Empty folder");
+}
 var a = Write(first, "서울 01.mp4");
 var b = Write(first, "서울 02.mp4");
 var c = Write(second, "부산 01.mp4");

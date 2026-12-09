@@ -343,7 +343,7 @@ internal sealed partial class PanelSurface
         var box = AppendBounds;
         bool enabled = fileCount > 0;
         bool hot = enabled && (IsPointedAt(box) || focus == id);
-        if (enabled) targets.Add(new(id, box, _ => append(), true, false, "체크한 파일을 재생목록 끝에 추가", null));
+        if (enabled) targets.Add(new(id, box, _ => append(), true, false, "체크한 파일·폴더를 재생목록 끝에 추가", null));
         Round(box, 20, hot ? Hover : QueueSurface, .001f);
         int cx = box.X + box.W / 2, cy = box.Y + box.H / 2 - 18;
         if (enabled) Round(new(cx - 27, cy - 27, 54, 54), 27, Primary);

@@ -14,6 +14,7 @@ internal sealed partial class Panel
     bool replaceSuggestedName;
     MediaLibrary.RecycleConfirmation? trashConfirmation;
     Task<bool>? playlistWork;
+    Task<int>? appendWork;
     Task<IReadOnlyList<RecycleResult>>? trashWork;
     string queueStatus = "", libraryStatus = "";
 
@@ -118,10 +119,9 @@ internal sealed partial class Panel
     void AddToQueue(PlayerSession player, string[] paths)
     {
         if (paths.Length == 0) return;
-        var list = player.Library.Playlists;
-        list.Add(paths);
-        queuePage = (list.Current.Count - 1) / QueuePageSize;
-        queueStatus = $"{paths.Length}개 추가됨";
+        if (appendWork != null) return;
+        appendWork = player.Library.AppendSelectionAsync(paths);
+        queueStatus = "추가할 영상 확인 중…";
         libraryStatus = "";
     }
 
@@ -229,8 +229,19 @@ internal sealed partial class Panel
         surface.Button("trash-cancel", "취소", 362, 565, 190, 64, () => Go(Page.Files));
     }
 
-    void ReadLibraryWork()
+    void ReadLibraryWork(PlayerSession player)
     {
+        if (appendWork?.IsCompleted == true)
+        {
+            if (appendWork.IsCompletedSuccessfully)
+            {
+                int count = appendWork.Result;
+                queueStatus = count == 0 ? "추가할 영상이 없습니다." : $"영상 {count}개 추가됨";
+                if (count > 0) queuePage = (player.Library.Playlists.Current.Count - 1) / QueuePageSize;
+            }
+            else queueStatus = appendWork.Exception?.GetBaseException().Message ?? "추가하지 못했습니다.";
+            appendWork = null;
+        }
         if (playlistWork?.IsCompleted == true)
         {
             queueStatus = playlistWork.IsCompletedSuccessfully && playlistWork.Result ? ""

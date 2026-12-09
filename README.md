@@ -2,7 +2,7 @@
 
 Parallax Player는 Windows PC에 설치하는 VR 영상 플레이어입니다. 일반 영상은 큰 화면으로 보고, VR180·VR360 영상은 고개를 돌려 주변을 둘러볼 수 있습니다.
 
-**[Windows용 설치 파일 다운로드](https://github.com/deadpixel134/ParallaxPlayer/releases/download/v0.2.15/ParallaxPlayer-0.2.15-win-x64-setup.exe)** · [SHA-256과 릴리스 노트](https://github.com/deadpixel134/ParallaxPlayer/releases/tag/v0.2.15)
+**[Windows용 설치 파일 다운로드](https://github.com/deadpixel134/ParallaxPlayer/releases/download/v0.2.16/ParallaxPlayer-0.2.16-win-x64-setup.exe)** · [SHA-256과 릴리스 노트](https://github.com/deadpixel134/ParallaxPlayer/releases/tag/v0.2.16)
 
 ![헤드셋에서 본 해안 열차 영상과 재생바](player/Assets/Tutorial/play.jpg)
 
@@ -26,7 +26,7 @@ Windows 64비트 PC, Meta Quest 헤드셋, PC에 저장한 영상 파일을 준�
 
 ## 재생 중에 다음 영상 추가하기
 
-Quest 탐색기에서 파일 이름 왼쪽 체크박스를 선택한 뒤 목록 오른쪽의 **→**를 누르세요. 현재 재생목록 끝에 추가되고, 보던 영상은 계속 재생됩니다. 파일 이름을 누르면 해당 영상을 바로 엽니다. PC 창에서는 파일을 선택하고 **대기열에 추가**를 누르세요.
+Quest 탐색기에서 파일이나 폴더 왼쪽 체크박스를 선택한 뒤 목록 오른쪽의 **→**를 누르세요. 현재 재생목록 끝에 추가되고, 보던 영상은 계속 재생됩니다. 파일 이름을 누르면 해당 영상을 바로 엽니다. 폴더를 고르면 모든 하위 폴더의 지원 영상도 함께 추가됩니다. PC 창에서는 파일과 폴더를 선택하고 **대기열에 추가**를 누르세요.
 
 ## 창 크기 바꾸기
 
