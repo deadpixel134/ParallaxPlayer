@@ -1,0 +1,234 @@
+{
+  "product_commit": "6ccfa2c",
+  "identical_image_algorithm_to_8a1c406": true,
+  "hashes": {
+    "Active_5.7K60_180_SBS.mp4": "8de4fd803fdbe8530afec07fcdab756e2794c90442584a61d2383ec55a415f3c",
+    "ParallaxPlayer.exe": "ee14148dbb56498787b20a8ebb06dc4daedba94ca93332e1472c397b5a9e9efd",
+    "ParallaxPlayer.dll": "4f0ff5607460c2349c63f09bba731af6f2719dbbb5fae32ba1998722d8e73d75",
+    "parallax_comfort.dll": "c60442453f54fbaf58307e5f00449b13ce7fb60d792edbe81a7e774ce6299ce7",
+    "parallax-kitti-0048.zip": "f6e24b0fa8633963bb09ca0bba8a5f3b5708de6dee483c0209b087934ee8e939",
+    "parallax-kitti-0001.zip": "7827a821ddc0a973bdf66de3a005a8825bd37c304aa9750f3c018f80d5b18458"
+  },
+  "stable": {
+    "stable_intervals": [
+      [
+        30,
+        65
+      ],
+      [
+        120,
+        143
+      ],
+      [
+        165,
+        191
+      ],
+      [
+        210,
+        287
+      ]
+    ],
+    "unique_frames": 165,
+    "time_scale": 1,
+    "continuous": 165,
+    "paused": 0,
+    "units": "720-pixel-wide eye, normalized from 512-square post-shader renders",
+    "off_abs_px": {
+      "n": 165,
+      "min": 12.88895,
+      "p95": 21.0437,
+      "max": 21.04464
+    },
+    "on_abs_px": {
+      "n": 165,
+      "min": 3.54956,
+      "p95": 18.10116,
+      "max": 20.99669
+    },
+    "relief_p95_percent": 13.982997286598842,
+    "on_abs_p95_degrees_canonical": 4.52529,
+    "induced_vertical_abs_px": {
+      "n": 165,
+      "min": 0.0,
+      "p95": 0.05171,
+      "max": 0.08123
+    },
+    "successive_induced_delta_px": {
+      "n": 1,
+      "min": 1.71454,
+      "p95": 1.71454,
+      "max": 1.71454
+    },
+    "far_min_px": 1.49252,
+    "far_off_max_error_px": 0.07893999999999934,
+    "counter_changed_pixels_max": 0,
+    "direction_changed_pixels_max": 0,
+    "far_min_after_error_px": 1.4135800000000007,
+    "target_edge_width_max_px": {
+      "n": 165,
+      "min": 0.05436,
+      "p95": 0.25513,
+      "max": 0.35633
+    },
+    "target_edge_bow_max_px": {
+      "n": 165,
+      "min": 0.04837,
+      "p95": 0.15864,
+      "max": 0.17328
+    },
+    "measured_gates": {
+      "stable_relief": false,
+      "sampled_far_and_references": true,
+      "vertical": true,
+      "sampled_subject_boundaries": true,
+      "consecutive_stable_changes": false
+    }
+  },
+  "trials": {
+    "1-off": {
+      "markers": 469,
+      "gap_events": 2,
+      "marker_missing_between": 11,
+      "gpu_issue_p95_ms": null,
+      "gpu_max_ms": null,
+      "positive_source_ids": 0,
+      "action": {},
+      "low_positive": [],
+      "max_step_px": null,
+      "host_util_pct_memory_MiB_before": "11, 4479"
+    },
+    "1-on": {
+      "markers": 479,
+      "gap_events": 1,
+      "marker_missing_between": 1,
+      "gpu_issue_p95_ms": 0.7228,
+      "gpu_max_ms": 1.2145279999999998,
+      "positive_source_ids": 187,
+      "action": {
+        "repeat": 668,
+        "issue": 220,
+        "skip": 251,
+        "probe": 8
+      },
+      "low_positive": [],
+      "max_step_px": 9.487058401107788,
+      "host_util_pct_memory_MiB_before": "23, 4179"
+    },
+    "2-off": {
+      "markers": 477,
+      "gap_events": 1,
+      "marker_missing_between": 3,
+      "gpu_issue_p95_ms": null,
+      "gpu_max_ms": null,
+      "positive_source_ids": 0,
+      "action": {},
+      "low_positive": [],
+      "max_step_px": null,
+      "host_util_pct_memory_MiB_before": "9, 2594"
+    },
+    "2-on": {
+      "markers": 477,
+      "gap_events": 1,
+      "marker_missing_between": 3,
+      "gpu_issue_p95_ms": 0.5583,
+      "gpu_max_ms": 0.8755839999999999,
+      "positive_source_ids": 201,
+      "action": {
+        "repeat": 652,
+        "issue": 232,
+        "skip": 239,
+        "probe": 5
+      },
+      "low_positive": [],
+      "max_step_px": 9.487058401107788,
+      "host_util_pct_memory_MiB_before": "12, 3178"
+    },
+    "3-off": {
+      "markers": 469,
+      "gap_events": 2,
+      "marker_missing_between": 11,
+      "gpu_issue_p95_ms": null,
+      "gpu_max_ms": null,
+      "positive_source_ids": 0,
+      "action": {},
+      "low_positive": [],
+      "max_step_px": null,
+      "host_util_pct_memory_MiB_before": "12, 2669"
+    },
+    "3-on": {
+      "markers": 469,
+      "gap_events": 3,
+      "marker_missing_between": 11,
+      "gpu_issue_p95_ms": 0.7095,
+      "gpu_max_ms": 1.450528,
+      "positive_source_ids": 131,
+      "action": {
+        "repeat": 665,
+        "issue": 169,
+        "skip": 286,
+        "probe": 12
+      },
+      "low_positive": [],
+      "max_step_px": 1.8635294437408447,
+      "host_util_pct_memory_MiB_before": "10, 2647"
+    },
+    "4-off": {
+      "markers": 470,
+      "gap_events": 2,
+      "marker_missing_between": 10,
+      "gpu_issue_p95_ms": null,
+      "gpu_max_ms": null,
+      "positive_source_ids": 0,
+      "action": {},
+      "low_positive": [],
+      "max_step_px": null,
+      "host_util_pct_memory_MiB_before": "13, 3065"
+    },
+    "4-on": {
+      "markers": 468,
+      "gap_events": 2,
+      "marker_missing_between": 12,
+      "gpu_issue_p95_ms": 0.7897,
+      "gpu_max_ms": 1.82672,
+      "positive_source_ids": 186,
+      "action": {
+        "repeat": 658,
+        "issue": 225,
+        "skip": 228,
+        "probe": 13
+      },
+      "low_positive": [],
+      "max_step_px": 9.487058401107788,
+      "host_util_pct_memory_MiB_before": "11, 3251"
+    },
+    "5-off": {
+      "markers": 477,
+      "gap_events": 1,
+      "marker_missing_between": 3,
+      "gpu_issue_p95_ms": null,
+      "gpu_max_ms": null,
+      "positive_source_ids": 0,
+      "action": {},
+      "low_positive": [],
+      "max_step_px": null,
+      "host_util_pct_memory_MiB_before": "10, 3909"
+    },
+    "5-on": {
+      "markers": 477,
+      "gap_events": 1,
+      "marker_missing_between": 3,
+      "gpu_issue_p95_ms": 0.1831,
+      "gpu_max_ms": 1.029472,
+      "positive_source_ids": 230,
+      "action": {
+        "repeat": 668,
+        "issue": 258,
+        "skip": 214,
+        "probe": 3
+      },
+      "low_positive": [],
+      "max_step_px": 9.487058401107788,
+      "host_util_pct_memory_MiB_before": "16, 4335"
+    }
+  }
+}

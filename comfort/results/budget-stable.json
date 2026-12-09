@@ -1,0 +1,70 @@
+{
+  "stable_intervals": [
+    [
+      30,
+      65
+    ],
+    [
+      120,
+      143
+    ],
+    [
+      165,
+      191
+    ],
+    [
+      210,
+      287
+    ]
+  ],
+  "unique_frames": 165,
+  "time_scale": 1,
+  "continuous": 165,
+  "paused": 0,
+  "units": "720-pixel-wide eye, normalized from 512-square post-shader renders",
+  "off_abs_px": {
+    "n": 165,
+    "min": 12.88895,
+    "p95": 21.0437,
+    "max": 21.04464
+  },
+  "on_abs_px": {
+    "n": 165,
+    "min": 3.54956,
+    "p95": 15.1083,
+    "max": 16.27015
+  },
+  "relief_p95_percent": 28.20511602047169,
+  "on_abs_p95_degrees_canonical": 3.777075,
+  "induced_vertical_abs_px": {
+    "n": 165,
+    "min": 0.0,
+    "p95": 0.05171,
+    "max": 0.05688
+  },
+  "successive_induced_delta_px": null,
+  "far_min_px": 1.49252,
+  "far_off_max_error_px": 0.07893999999999934,
+  "counter_changed_pixels_max": 0,
+  "direction_changed_pixels_max": 0,
+  "far_min_after_error_px": 1.4135800000000007,
+  "target_edge_width_max_px": {
+    "n": 165,
+    "min": 0.05363,
+    "p95": 0.31734,
+    "max": 0.31734
+  },
+  "target_edge_bow_max_px": {
+    "n": 165,
+    "min": 0.04837,
+    "p95": 0.17328,
+    "max": 0.19755
+  },
+  "measured_gates": {
+    "stable_relief": false,
+    "sampled_far_and_references": true,
+    "vertical": true,
+    "sampled_subject_boundaries": true,
+    "consecutive_stable_changes": null
+  }
+}

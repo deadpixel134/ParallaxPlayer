@@ -1,0 +1,3231 @@
+{
+  "hashes": {
+    "Active_5.7K60_180_SBS.mp4": "8de4fd803fdbe8530afec07fcdab756e2794c90442584a61d2383ec55a415f3c",
+    "ParallaxPlayer.exe": "3eb657f8241b97966faffc2148470e04ef04964638fa6dd67d879dd364e509ee",
+    "ParallaxPlayer.dll": "6d95eedf33b28e694a8218b670f0eb54676b24e3957e7c56fc9169561b13eb58",
+    "parallax_comfort.dll": "c60442453f54fbaf58307e5f00449b13ce7fb60d792edbe81a7e774ce6299ce7",
+    "parallax-kitti-0048.zip": "f6e24b0fa8633963bb09ca0bba8a5f3b5708de6dee483c0209b087934ee8e939",
+    "parallax-kitti-0001.zip": "7827a821ddc0a973bdf66de3a005a8825bd37c304aa9750f3c018f80d5b18458"
+  },
+  "1-off": {
+    "continuous_source_updates": 0,
+    "continuous_repeat_issues": 0,
+    "positive_playing_serials": 0,
+    "positive_timing_p95_ms": {
+      "CpuMs": null,
+      "PrepareMs": null,
+      "MatchMs": null,
+      "FieldMs": null,
+      "gpuMs": null,
+      "issuedToPollMs": null
+    },
+    "max_outstanding": 0,
+    "timed": 0,
+    "gpu_over_1ms": 0,
+    "gpu_max_ms": null,
+    "stage_p95_ms": {
+      "PrepareMs": null,
+      "MatchMs": null,
+      "FieldMs": null
+    },
+    "markers": 472,
+    "first_marker": 0,
+    "last_marker": 479,
+    "gap_events": 1,
+    "marker_missing_between": 8,
+    "unobserved_markers": 0,
+    "action": {},
+    "positive_source_ids": 0,
+    "positive_ids": [],
+    "before_cut": 0,
+    "after_cut": 0,
+    "activity_flips": 0,
+    "observed_motion_seconds": 0.0,
+    "activity_flips_per_minute": null,
+    "positive_render_serials": 0,
+    "positive_submissions": 0,
+    "gpu_issue_p95_ms": null,
+    "cpu_issue_p95_ms": null,
+    "poll_p95_ms": null,
+    "gpu_per_display_p95_ms": null,
+    "gpu_per_source_p95_ms": null,
+    "display_interval_p95_ms": 7.0509,
+    "source_interval_p95_ms": 21.2122,
+    "cut_150": [
+      null,
+      null
+    ],
+    "low_positive": [],
+    "max_step_px": null,
+    "largest_steps": [],
+    "veto_66_first_zero": null,
+    "veto_66_delay_ms": null,
+    "veto_transition": {},
+    "invalid": 0,
+    "overflow": 0,
+    "unreturned": 0,
+    "host_util_pct_memory_MiB_before": "12, 2035",
+    "host_player_pid_samples": [
+      [
+        1796710196.705,
+        []
+      ],
+      [
+        1796710197.715,
+        [
+          32252
+        ]
+      ],
+      [
+        1796710198.729,
+        [
+          32252
+        ]
+      ],
+      [
+        1796710199.746,
+        [
+          32252
+        ]
+      ],
+      [
+        1796710200.759,
+        [
+          32252
+        ]
+      ],
+      [
+        1796710201.774,
+        [
+          32252
+        ]
+      ],
+      [
+        1796710202.785,
+        [
+          32252
+        ]
+      ],
+      [
+        1796710203.8,
+        [
+          32252
+        ]
+      ],
+      [
+        1796710204.816,
+        [
+          32252
+        ]
+      ],
+      [
+        1796710205.838,
+        [
+          17620,
+          32252
+        ]
+      ],
+      [
+        1796710206.851,
+        [
+          17620,
+          32252
+        ]
+      ],
+      [
+        1796710207.866,
+        [
+          17620,
+          32252
+        ]
+      ]
+    ]
+  },
+  "1-on": {
+    "continuous_source_updates": 468,
+    "continuous_repeat_issues": 0,
+    "positive_playing_serials": 227,
+    "positive_timing_p95_ms": {
+      "CpuMs": 0.0599,
+      "PrepareMs": 0.0538,
+      "MatchMs": 0.0552,
+      "FieldMs": 0.0811,
+      "gpuMs": 0.6306,
+      "issuedToPollMs": 21.1764
+    },
+    "max_outstanding": 2,
+    "timed": 262,
+    "gpu_over_1ms": 0,
+    "gpu_max_ms": 0.884512,
+    "stage_p95_ms": {
+      "PrepareMs": 0.0541,
+      "MatchMs": 0.0553,
+      "FieldMs": 0.0811
+    },
+    "markers": 470,
+    "first_marker": 0,
+    "last_marker": 479,
+    "gap_events": 1,
+    "marker_missing_between": 10,
+    "unobserved_markers": 0,
+    "action": {
+      "repeat": 664,
+      "issue": 259,
+      "skip": 209
+    },
+    "positive_source_ids": 227,
+    "positive_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      66,
+      67,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299
+    ],
+    "before_cut": 78,
+    "after_cut": 149,
+    "activity_flips": 5,
+    "observed_motion_seconds": 7.9183,
+    "activity_flips_per_minute": 37.887,
+    "positive_render_serials": 228,
+    "positive_submissions": 228,
+    "gpu_issue_p95_ms": 0.6283,
+    "cpu_issue_p95_ms": 0.0597,
+    "poll_p95_ms": 21.1712,
+    "gpu_per_display_p95_ms": 0.1792,
+    "gpu_per_source_p95_ms": 0.1909,
+    "display_interval_p95_ms": 7.0625,
+    "source_interval_p95_ms": 21.179,
+    "cut_150": [
+      0,
+      0
+    ],
+    "low_positive": [],
+    "max_step_px": 9.487058401107788,
+    "largest_steps": [
+      [
+        9.487058401107788,
+        300,
+        "Active"
+      ],
+      [
+        9.487058401107788,
+        150,
+        "cut"
+      ],
+      [
+        7.115293979644775,
+        68,
+        "unsampled"
+      ],
+      [
+        1.1858825683593741,
+        134,
+        "Active"
+      ],
+      [
+        1.1858823001384735,
+        151,
+        "Active"
+      ]
+    ],
+    "veto_66_first_zero": 68,
+    "veto_66_delay_ms": 13.4297,
+    "veto_transition": {
+      "66": 7.792940855026244,
+      "67": 7.115293979644775,
+      "68": 0,
+      "69": 0,
+      "70": 0,
+      "71": 0,
+      "72": 0,
+      "73": 0,
+      "74": 0,
+      "75": 0,
+      "76": 0,
+      "77": 0,
+      "78": 0
+    },
+    "invalid": 0,
+    "overflow": 0,
+    "unreturned": 0,
+    "host_util_pct_memory_MiB_before": "7, 2177",
+    "host_player_pid_samples": [
+      [
+        1796710208.899,
+        []
+      ],
+      [
+        1796710209.919,
+        [
+          38800
+        ]
+      ],
+      [
+        1796710210.941,
+        [
+          38800
+        ]
+      ],
+      [
+        1796710211.961,
+        [
+          38800
+        ]
+      ],
+      [
+        1796710212.975,
+        [
+          38800
+        ]
+      ],
+      [
+        1796710213.991,
+        [
+          38800
+        ]
+      ],
+      [
+        1796710215.0,
+        [
+          19668,
+          38800
+        ]
+      ],
+      [
+        1796710216.024,
+        [
+          19668,
+          38800
+        ]
+      ],
+      [
+        1796710217.046,
+        [
+          19668,
+          38800
+        ]
+      ],
+      [
+        1796710218.061,
+        [
+          19668,
+          38800
+        ]
+      ],
+      [
+        1796710219.077,
+        [
+          19668,
+          38800
+        ]
+      ],
+      [
+        1796710220.089,
+        [
+          19668,
+          38800
+        ]
+      ]
+    ]
+  },
+  "2-on": {
+    "continuous_source_updates": 473,
+    "continuous_repeat_issues": 0,
+    "positive_playing_serials": 240,
+    "positive_timing_p95_ms": {
+      "CpuMs": 0.0668,
+      "PrepareMs": 0.0544,
+      "MatchMs": 0.0556,
+      "FieldMs": 0.5856,
+      "gpuMs": 0.7172,
+      "issuedToPollMs": 21.0736
+    },
+    "max_outstanding": 2,
+    "timed": 276,
+    "gpu_over_1ms": 1,
+    "gpu_max_ms": 1.154304,
+    "stage_p95_ms": {
+      "PrepareMs": 0.0544,
+      "MatchMs": 0.0556,
+      "FieldMs": 0.3779
+    },
+    "markers": 475,
+    "first_marker": 0,
+    "last_marker": 479,
+    "gap_events": 1,
+    "marker_missing_between": 5,
+    "unobserved_markers": 0,
+    "action": {
+      "repeat": 666,
+      "issue": 273,
+      "skip": 200
+    },
+    "positive_source_ids": 240,
+    "positive_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299
+    ],
+    "before_cut": 93,
+    "after_cut": 147,
+    "activity_flips": 7,
+    "observed_motion_seconds": 7.9183,
+    "activity_flips_per_minute": 53.041,
+    "positive_render_serials": 241,
+    "positive_submissions": 241,
+    "gpu_issue_p95_ms": 0.6929,
+    "cpu_issue_p95_ms": 0.0668,
+    "poll_p95_ms": 21.1293,
+    "gpu_per_display_p95_ms": 0.1791,
+    "gpu_per_source_p95_ms": 0.2013,
+    "display_interval_p95_ms": 7.0664,
+    "source_interval_p95_ms": 21.0826,
+    "cut_150": [
+      0,
+      0
+    ],
+    "low_positive": [],
+    "max_step_px": 9.487058401107788,
+    "largest_steps": [
+      [
+        9.487058401107788,
+        300,
+        "Active"
+      ],
+      [
+        9.487058401107788,
+        150,
+        "cut"
+      ],
+      [
+        1.6941177248954773,
+        70,
+        "Active"
+      ],
+      [
+        1.6941175460815439,
+        67,
+        "Active"
+      ],
+      [
+        1.5247060060501099,
+        155,
+        "Releasing"
+      ]
+    ],
+    "veto_66_first_zero": 72,
+    "veto_66_delay_ms": 104.4362,
+    "veto_transition": {
+      "63": 9.487058401107788,
+      "64": 9.487058401107788,
+      "65": 9.487058401107788,
+      "66": 8.131764650344849,
+      "67": 6.437647104263305,
+      "68": 4.912941098213196,
+      "69": 3.3882354497909546,
+      "70": 1.6941177248954773,
+      "71": 0.1694117747247219,
+      "72": 0,
+      "73": 0,
+      "74": 0,
+      "75": 0,
+      "76": 0,
+      "77": 0,
+      "78": 0
+    },
+    "invalid": 0,
+    "overflow": 0,
+    "unreturned": 0,
+    "host_util_pct_memory_MiB_before": "13, 2626",
+    "host_player_pid_samples": [
+      [
+        1796710220.997,
+        [
+          19668
+        ]
+      ],
+      [
+        1796710222.011,
+        [
+          19668,
+          25596
+        ]
+      ],
+      [
+        1796710223.03,
+        [
+          19668,
+          25596
+        ]
+      ],
+      [
+        1796710224.044,
+        [
+          25596
+        ]
+      ],
+      [
+        1796710225.06,
+        [
+          25596,
+          26396
+        ]
+      ],
+      [
+        1796710226.078,
+        [
+          25596,
+          26396
+        ]
+      ],
+      [
+        1796710227.089,
+        [
+          25596,
+          26396
+        ]
+      ],
+      [
+        1796710228.102,
+        [
+          25596,
+          26396
+        ]
+      ],
+      [
+        1796710229.111,
+        [
+          25596,
+          26396
+        ]
+      ],
+      [
+        1796710230.12,
+        [
+          25596,
+          26396
+        ]
+      ],
+      [
+        1796710231.138,
+        [
+          25596,
+          26396
+        ]
+      ],
+      [
+        1796710232.151,
+        [
+          25596,
+          26396
+        ]
+      ]
+    ]
+  },
+  "2-off": {
+    "continuous_source_updates": 0,
+    "continuous_repeat_issues": 0,
+    "positive_playing_serials": 0,
+    "positive_timing_p95_ms": {
+      "CpuMs": null,
+      "PrepareMs": null,
+      "MatchMs": null,
+      "FieldMs": null,
+      "gpuMs": null,
+      "issuedToPollMs": null
+    },
+    "max_outstanding": 0,
+    "timed": 0,
+    "gpu_over_1ms": 0,
+    "gpu_max_ms": null,
+    "stage_p95_ms": {
+      "PrepareMs": null,
+      "MatchMs": null,
+      "FieldMs": null
+    },
+    "markers": 480,
+    "first_marker": 0,
+    "last_marker": 479,
+    "gap_events": 0,
+    "marker_missing_between": 0,
+    "unobserved_markers": 0,
+    "action": {},
+    "positive_source_ids": 0,
+    "positive_ids": [],
+    "before_cut": 0,
+    "after_cut": 0,
+    "activity_flips": 0,
+    "observed_motion_seconds": 0.0,
+    "activity_flips_per_minute": null,
+    "positive_render_serials": 0,
+    "positive_submissions": 0,
+    "gpu_issue_p95_ms": null,
+    "cpu_issue_p95_ms": null,
+    "poll_p95_ms": null,
+    "gpu_per_display_p95_ms": null,
+    "gpu_per_source_p95_ms": null,
+    "display_interval_p95_ms": 7.0553,
+    "source_interval_p95_ms": 21.1114,
+    "cut_150": [
+      null,
+      null
+    ],
+    "low_positive": [],
+    "max_step_px": null,
+    "largest_steps": [],
+    "veto_66_first_zero": null,
+    "veto_66_delay_ms": null,
+    "veto_transition": {},
+    "invalid": 0,
+    "overflow": 0,
+    "unreturned": 0,
+    "host_util_pct_memory_MiB_before": "10, 2175",
+    "host_player_pid_samples": [
+      [
+        1796710233.2,
+        []
+      ],
+      [
+        1796710234.223,
+        [
+          30036
+        ]
+      ],
+      [
+        1796710235.245,
+        [
+          30036,
+          34772
+        ]
+      ],
+      [
+        1796710236.257,
+        [
+          30036,
+          34772
+        ]
+      ],
+      [
+        1796710237.271,
+        [
+          30036,
+          34772
+        ]
+      ],
+      [
+        1796710238.284,
+        [
+          30036,
+          34772
+        ]
+      ],
+      [
+        1796710239.296,
+        [
+          30036,
+          34772
+        ]
+      ],
+      [
+        1796710240.316,
+        [
+          30036,
+          34772
+        ]
+      ],
+      [
+        1796710241.331,
+        [
+          30036,
+          34772
+        ]
+      ],
+      [
+        1796710242.347,
+        [
+          30036,
+          34772
+        ]
+      ],
+      [
+        1796710243.362,
+        [
+          30036
+        ]
+      ],
+      [
+        1796710244.374,
+        [
+          30036
+        ]
+      ],
+      [
+        1796710245.387,
+        [
+          30036
+        ]
+      ]
+    ]
+  },
+  "3-off": {
+    "continuous_source_updates": 0,
+    "continuous_repeat_issues": 0,
+    "positive_playing_serials": 0,
+    "positive_timing_p95_ms": {
+      "CpuMs": null,
+      "PrepareMs": null,
+      "MatchMs": null,
+      "FieldMs": null,
+      "gpuMs": null,
+      "issuedToPollMs": null
+    },
+    "max_outstanding": 0,
+    "timed": 0,
+    "gpu_over_1ms": 0,
+    "gpu_max_ms": null,
+    "stage_p95_ms": {
+      "PrepareMs": null,
+      "MatchMs": null,
+      "FieldMs": null
+    },
+    "markers": 480,
+    "first_marker": 0,
+    "last_marker": 479,
+    "gap_events": 0,
+    "marker_missing_between": 0,
+    "unobserved_markers": 0,
+    "action": {},
+    "positive_source_ids": 0,
+    "positive_ids": [],
+    "before_cut": 0,
+    "after_cut": 0,
+    "activity_flips": 0,
+    "observed_motion_seconds": 0.0,
+    "activity_flips_per_minute": null,
+    "positive_render_serials": 0,
+    "positive_submissions": 0,
+    "gpu_issue_p95_ms": null,
+    "cpu_issue_p95_ms": null,
+    "poll_p95_ms": null,
+    "gpu_per_display_p95_ms": null,
+    "gpu_per_source_p95_ms": null,
+    "display_interval_p95_ms": 7.0438,
+    "source_interval_p95_ms": 21.1397,
+    "cut_150": [
+      null,
+      null
+    ],
+    "low_positive": [],
+    "max_step_px": null,
+    "largest_steps": [],
+    "veto_66_first_zero": null,
+    "veto_66_delay_ms": null,
+    "veto_transition": {},
+    "invalid": 0,
+    "overflow": 0,
+    "unreturned": 0,
+    "host_util_pct_memory_MiB_before": "4, 2157",
+    "host_player_pid_samples": [
+      [
+        1796710245.532,
+        []
+      ],
+      [
+        1796710246.539,
+        [
+          28972
+        ]
+      ],
+      [
+        1796710247.554,
+        [
+          28972
+        ]
+      ],
+      [
+        1796710248.569,
+        [
+          28972
+        ]
+      ],
+      [
+        1796710249.581,
+        [
+          28972
+        ]
+      ],
+      [
+        1796710250.597,
+        [
+          28972
+        ]
+      ],
+      [
+        1796710251.616,
+        [
+          28972
+        ]
+      ],
+      [
+        1796710252.638,
+        [
+          28972
+        ]
+      ],
+      [
+        1796710253.652,
+        [
+          28972,
+          38848
+        ]
+      ],
+      [
+        1796710254.662,
+        [
+          28972,
+          38848
+        ]
+      ],
+      [
+        1796710255.674,
+        [
+          28972,
+          38848
+        ]
+      ],
+      [
+        1796710256.687,
+        [
+          28972,
+          38848
+        ]
+      ]
+    ]
+  },
+  "3-on": {
+    "continuous_source_updates": 478,
+    "continuous_repeat_issues": 0,
+    "positive_playing_serials": 246,
+    "positive_timing_p95_ms": {
+      "CpuMs": 0.0751,
+      "PrepareMs": 0.0526,
+      "MatchMs": 0.0547,
+      "FieldMs": 0.0756,
+      "gpuMs": 0.1821,
+      "issuedToPollMs": 21.0748
+    },
+    "max_outstanding": 2,
+    "timed": 280,
+    "gpu_over_1ms": 1,
+    "gpu_max_ms": 1.100256,
+    "stage_p95_ms": {
+      "PrepareMs": 0.053,
+      "MatchMs": 0.0551,
+      "FieldMs": 0.0761
+    },
+    "markers": 480,
+    "first_marker": 0,
+    "last_marker": 479,
+    "gap_events": 0,
+    "marker_missing_between": 0,
+    "unobserved_markers": 0,
+    "action": {
+      "repeat": 672,
+      "issue": 278,
+      "skip": 200
+    },
+    "positive_source_ids": 246,
+    "positive_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299
+    ],
+    "before_cut": 97,
+    "after_cut": 149,
+    "activity_flips": 5,
+    "observed_motion_seconds": 7.9238,
+    "activity_flips_per_minute": 37.861,
+    "positive_render_serials": 247,
+    "positive_submissions": 247,
+    "gpu_issue_p95_ms": 0.1828,
+    "cpu_issue_p95_ms": 0.0726,
+    "poll_p95_ms": 21.0748,
+    "gpu_per_display_p95_ms": 0.1789,
+    "gpu_per_source_p95_ms": 0.1813,
+    "display_interval_p95_ms": 7.0732,
+    "source_interval_p95_ms": 21.0917,
+    "cut_150": [
+      0,
+      0
+    ],
+    "low_positive": [],
+    "max_step_px": 9.487058401107788,
+    "largest_steps": [
+      [
+        9.487058401107788,
+        300,
+        "Active"
+      ],
+      [
+        9.487058401107788,
+        150,
+        "cut"
+      ],
+      [
+        1.6941177248954773,
+        70,
+        "Active"
+      ],
+      [
+        1.6941175460815439,
+        261,
+        "Releasing"
+      ],
+      [
+        1.6941175460815439,
+        175,
+        "Releasing"
+      ]
+    ],
+    "veto_66_first_zero": 72,
+    "veto_66_delay_ms": 97.6427,
+    "veto_transition": {
+      "63": 9.487058401107788,
+      "64": 9.487058401107788,
+      "65": 9.487058401107788,
+      "66": 7.962352752685547,
+      "67": 6.437647104263305,
+      "68": 4.912941098213196,
+      "69": 3.3882354497909546,
+      "70": 1.6941177248954773,
+      "71": 0.1694117747247219,
+      "72": 0,
+      "73": 0,
+      "74": 0,
+      "75": 0,
+      "76": 0,
+      "77": 0,
+      "78": 0
+    },
+    "invalid": 0,
+    "overflow": 0,
+    "unreturned": 0,
+    "host_util_pct_memory_MiB_before": "8, 2296",
+    "host_player_pid_samples": [
+      [
+        1796710257.735,
+        [
+          38848
+        ]
+      ],
+      [
+        1796710258.757,
+        [
+          1644,
+          38848
+        ]
+      ],
+      [
+        1796710259.769,
+        [
+          1644,
+          38848
+        ]
+      ],
+      [
+        1796710260.779,
+        [
+          1644,
+          38848
+        ]
+      ],
+      [
+        1796710261.79,
+        [
+          1644,
+          38848
+        ]
+      ],
+      [
+        1796710262.825,
+        [
+          1644,
+          38848
+        ]
+      ],
+      [
+        1796710263.845,
+        [
+          1644,
+          38848
+        ]
+      ],
+      [
+        1796710264.861,
+        [
+          1644,
+          38848
+        ]
+      ],
+      [
+        1796710265.872,
+        [
+          1644,
+          38848
+        ]
+      ],
+      [
+        1796710266.885,
+        [
+          1644,
+          38848
+        ]
+      ],
+      [
+        1796710267.909,
+        [
+          1644,
+          38848
+        ]
+      ],
+      [
+        1796710268.928,
+        [
+          1644,
+          38848
+        ]
+      ]
+    ]
+  },
+  "4-on": {
+    "continuous_source_updates": 480,
+    "continuous_repeat_issues": 0,
+    "positive_playing_serials": 247,
+    "positive_timing_p95_ms": {
+      "CpuMs": 0.0594,
+      "PrepareMs": 0.0621,
+      "MatchMs": 0.0614,
+      "FieldMs": 0.7296,
+      "gpuMs": 0.8531,
+      "issuedToPollMs": 21.0722
+    },
+    "max_outstanding": 2,
+    "timed": 280,
+    "gpu_over_1ms": 3,
+    "gpu_max_ms": 2.043616,
+    "stage_p95_ms": {
+      "PrepareMs": 0.062,
+      "MatchMs": 0.0606,
+      "FieldMs": 0.6098
+    },
+    "markers": 480,
+    "first_marker": 0,
+    "last_marker": 479,
+    "gap_events": 0,
+    "marker_missing_between": 0,
+    "unobserved_markers": 0,
+    "action": {
+      "repeat": 674,
+      "issue": 278,
+      "skip": 202
+    },
+    "positive_source_ids": 247,
+    "positive_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299
+    ],
+    "before_cut": 98,
+    "after_cut": 149,
+    "activity_flips": 5,
+    "observed_motion_seconds": 7.9405,
+    "activity_flips_per_minute": 37.781,
+    "positive_render_serials": 248,
+    "positive_submissions": 248,
+    "gpu_issue_p95_ms": 0.8401,
+    "cpu_issue_p95_ms": 0.064,
+    "poll_p95_ms": 21.0693,
+    "gpu_per_display_p95_ms": 0.1827,
+    "gpu_per_source_p95_ms": 0.6879,
+    "display_interval_p95_ms": 7.064,
+    "source_interval_p95_ms": 21.1411,
+    "cut_150": [
+      0,
+      0
+    ],
+    "low_positive": [],
+    "max_step_px": 9.487058401107788,
+    "largest_steps": [
+      [
+        9.487058401107788,
+        300,
+        "Active"
+      ],
+      [
+        9.487058401107788,
+        150,
+        "cut"
+      ],
+      [
+        1.6941179037094116,
+        68,
+        "Active"
+      ],
+      [
+        1.6941177248954773,
+        70,
+        "Active"
+      ],
+      [
+        1.6941175460815439,
+        268,
+        "Releasing"
+      ]
+    ],
+    "veto_66_first_zero": 72,
+    "veto_66_delay_ms": 97.3682,
+    "veto_transition": {
+      "63": 9.487058401107788,
+      "64": 9.487058401107788,
+      "65": 9.487058401107788,
+      "66": 8.131764650344849,
+      "67": 6.607059001922607,
+      "68": 4.912941098213196,
+      "69": 3.3882354497909546,
+      "70": 1.6941177248954773,
+      "71": 0.1694117747247219,
+      "72": 0,
+      "73": 0,
+      "74": 0,
+      "75": 0,
+      "76": 0,
+      "77": 0,
+      "78": 0
+    },
+    "invalid": 0,
+    "overflow": 0,
+    "unreturned": 0,
+    "host_util_pct_memory_MiB_before": "14, 2294",
+    "host_player_pid_samples": [
+      [
+        1796710269.91,
+        [
+          38848
+        ]
+      ],
+      [
+        1796710270.93,
+        [
+          28920,
+          38848
+        ]
+      ],
+      [
+        1796710271.945,
+        [
+          28920,
+          38848
+        ]
+      ],
+      [
+        1796710272.96,
+        [
+          28920,
+          38848
+        ]
+      ],
+      [
+        1796710273.973,
+        [
+          28920,
+          38848
+        ]
+      ],
+      [
+        1796710274.988,
+        [
+          28920,
+          38848
+        ]
+      ],
+      [
+        1796710275.999,
+        [
+          28920,
+          38848
+        ]
+      ],
+      [
+        1796710277.007,
+        [
+          21140,
+          28920
+        ]
+      ],
+      [
+        1796710278.021,
+        [
+          1148,
+          21140,
+          28920
+        ]
+      ],
+      [
+        1796710279.029,
+        [
+          1148,
+          21140,
+          28920
+        ]
+      ],
+      [
+        1796710280.043,
+        [
+          1148,
+          21140,
+          28920
+        ]
+      ],
+      [
+        1796710281.056,
+        [
+          1148,
+          21140,
+          28920
+        ]
+      ],
+      [
+        1796710282.073,
+        [
+          1148,
+          21140,
+          28920
+        ]
+      ]
+    ]
+  },
+  "4-off": {
+    "continuous_source_updates": 0,
+    "continuous_repeat_issues": 0,
+    "positive_playing_serials": 0,
+    "positive_timing_p95_ms": {
+      "CpuMs": null,
+      "PrepareMs": null,
+      "MatchMs": null,
+      "FieldMs": null,
+      "gpuMs": null,
+      "issuedToPollMs": null
+    },
+    "max_outstanding": 0,
+    "timed": 0,
+    "gpu_over_1ms": 0,
+    "gpu_max_ms": null,
+    "stage_p95_ms": {
+      "PrepareMs": null,
+      "MatchMs": null,
+      "FieldMs": null
+    },
+    "markers": 480,
+    "first_marker": 0,
+    "last_marker": 479,
+    "gap_events": 0,
+    "marker_missing_between": 0,
+    "unobserved_markers": 0,
+    "action": {},
+    "positive_source_ids": 0,
+    "positive_ids": [],
+    "before_cut": 0,
+    "after_cut": 0,
+    "activity_flips": 0,
+    "observed_motion_seconds": 0.0,
+    "activity_flips_per_minute": null,
+    "positive_render_serials": 0,
+    "positive_submissions": 0,
+    "gpu_issue_p95_ms": null,
+    "cpu_issue_p95_ms": null,
+    "poll_p95_ms": null,
+    "gpu_per_display_p95_ms": null,
+    "gpu_per_source_p95_ms": null,
+    "display_interval_p95_ms": 7.0607,
+    "source_interval_p95_ms": 21.1098,
+    "cut_150": [
+      null,
+      null
+    ],
+    "low_positive": [],
+    "max_step_px": null,
+    "largest_steps": [],
+    "veto_66_first_zero": null,
+    "veto_66_delay_ms": null,
+    "veto_transition": {},
+    "invalid": 0,
+    "overflow": 0,
+    "unreturned": 0,
+    "host_util_pct_memory_MiB_before": "14, 2809",
+    "host_player_pid_samples": [
+      [
+        1796710282.22,
+        [
+          1148,
+          21140
+        ]
+      ],
+      [
+        1796710283.236,
+        [
+          1148,
+          21140,
+          31868
+        ]
+      ],
+      [
+        1796710284.247,
+        [
+          1148,
+          21140,
+          31868
+        ]
+      ],
+      [
+        1796710285.26,
+        [
+          1148,
+          21140,
+          31868
+        ]
+      ],
+      [
+        1796710286.273,
+        [
+          21140,
+          31868
+        ]
+      ],
+      [
+        1796710287.286,
+        [
+          21140,
+          31868
+        ]
+      ],
+      [
+        1796710288.298,
+        [
+          21140,
+          31868
+        ]
+      ],
+      [
+        1796710289.33,
+        [
+          21140,
+          31868
+        ]
+      ],
+      [
+        1796710290.342,
+        [
+          21140,
+          31868
+        ]
+      ],
+      [
+        1796710291.352,
+        [
+          31868
+        ]
+      ],
+      [
+        1796710292.368,
+        [
+          31868
+        ]
+      ],
+      [
+        1796710293.376,
+        [
+          31868
+        ]
+      ],
+      [
+        1796710294.392,
+        [
+          31868
+        ]
+      ]
+    ]
+  },
+  "5-off": {
+    "continuous_source_updates": 0,
+    "continuous_repeat_issues": 0,
+    "positive_playing_serials": 0,
+    "positive_timing_p95_ms": {
+      "CpuMs": null,
+      "PrepareMs": null,
+      "MatchMs": null,
+      "FieldMs": null,
+      "gpuMs": null,
+      "issuedToPollMs": null
+    },
+    "max_outstanding": 0,
+    "timed": 0,
+    "gpu_over_1ms": 0,
+    "gpu_max_ms": null,
+    "stage_p95_ms": {
+      "PrepareMs": null,
+      "MatchMs": null,
+      "FieldMs": null
+    },
+    "markers": 477,
+    "first_marker": 0,
+    "last_marker": 479,
+    "gap_events": 1,
+    "marker_missing_between": 3,
+    "unobserved_markers": 0,
+    "action": {},
+    "positive_source_ids": 0,
+    "positive_ids": [],
+    "before_cut": 0,
+    "after_cut": 0,
+    "activity_flips": 0,
+    "observed_motion_seconds": 0.0,
+    "activity_flips_per_minute": null,
+    "positive_render_serials": 0,
+    "positive_submissions": 0,
+    "gpu_issue_p95_ms": null,
+    "cpu_issue_p95_ms": null,
+    "poll_p95_ms": null,
+    "gpu_per_display_p95_ms": null,
+    "gpu_per_source_p95_ms": null,
+    "display_interval_p95_ms": 7.0424,
+    "source_interval_p95_ms": 21.1032,
+    "cut_150": [
+      null,
+      null
+    ],
+    "low_positive": [],
+    "max_step_px": null,
+    "largest_steps": [],
+    "veto_66_first_zero": null,
+    "veto_66_delay_ms": null,
+    "veto_transition": {},
+    "invalid": 0,
+    "overflow": 0,
+    "unreturned": 0,
+    "host_util_pct_memory_MiB_before": "7, 2161",
+    "host_player_pid_samples": [
+      [
+        1796710294.762,
+        []
+      ],
+      [
+        1796710295.784,
+        [
+          1648
+        ]
+      ],
+      [
+        1796710296.794,
+        [
+          1648
+        ]
+      ],
+      [
+        1796710297.808,
+        [
+          1648
+        ]
+      ],
+      [
+        1796710298.832,
+        [
+          1648
+        ]
+      ],
+      [
+        1796710299.846,
+        [
+          1648
+        ]
+      ],
+      [
+        1796710300.861,
+        [
+          1648
+        ]
+      ],
+      [
+        1796710301.874,
+        [
+          1648
+        ]
+      ],
+      [
+        1796710302.894,
+        [
+          1648
+        ]
+      ],
+      [
+        1796710303.91,
+        [
+          1648
+        ]
+      ],
+      [
+        1796710304.933,
+        [
+          1648
+        ]
+      ],
+      [
+        1796710305.945,
+        [
+          1648
+        ]
+      ],
+      [
+        1796710306.959,
+        [
+          1648
+        ]
+      ]
+    ]
+  },
+  "5-on": {
+    "continuous_source_updates": 474,
+    "continuous_repeat_issues": 0,
+    "positive_playing_serials": 211,
+    "positive_timing_p95_ms": {
+      "CpuMs": 0.0789,
+      "PrepareMs": 0.0623,
+      "MatchMs": 0.0555,
+      "FieldMs": 0.0764,
+      "gpuMs": 0.1961,
+      "issuedToPollMs": 21.2098
+    },
+    "max_outstanding": 2,
+    "timed": 249,
+    "gpu_over_1ms": 2,
+    "gpu_max_ms": 1.043264,
+    "stage_p95_ms": {
+      "PrepareMs": 0.0623,
+      "MatchMs": 0.0556,
+      "FieldMs": 0.078
+    },
+    "markers": 475,
+    "first_marker": 0,
+    "last_marker": 479,
+    "gap_events": 1,
+    "marker_missing_between": 5,
+    "unobserved_markers": 0,
+    "action": {
+      "repeat": 661,
+      "issue": 245,
+      "skip": 227,
+      "probe": 2
+    },
+    "positive_source_ids": 211,
+    "positive_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299
+    ],
+    "before_cut": 62,
+    "after_cut": 149,
+    "activity_flips": 7,
+    "observed_motion_seconds": 7.9357,
+    "activity_flips_per_minute": 52.926,
+    "positive_render_serials": 212,
+    "positive_submissions": 212,
+    "gpu_issue_p95_ms": 0.1969,
+    "cpu_issue_p95_ms": 0.0842,
+    "poll_p95_ms": 21.1933,
+    "gpu_per_display_p95_ms": 0.1804,
+    "gpu_per_source_p95_ms": 0.1857,
+    "display_interval_p95_ms": 7.0376,
+    "source_interval_p95_ms": 21.1963,
+    "cut_150": [
+      0,
+      0
+    ],
+    "low_positive": [],
+    "max_step_px": 9.487058401107788,
+    "largest_steps": [
+      [
+        9.487058401107788,
+        300,
+        "Active"
+      ],
+      [
+        9.487058401107788,
+        150,
+        "cut"
+      ],
+      [
+        6.268235206604004,
+        13,
+        "unsampled"
+      ],
+      [
+        1.6941175460815439,
+        66,
+        "Active"
+      ],
+      [
+        1.6941175460815439,
+        11,
+        "Releasing"
+      ]
+    ],
+    "veto_66_first_zero": 72,
+    "veto_66_delay_ms": 97.2719,
+    "veto_transition": {
+      "63": 9.487058401107788,
+      "64": 9.487058401107788,
+      "65": 9.487058401107788,
+      "66": 7.792940855026244,
+      "67": 6.437647104263305,
+      "68": 4.912941098213196,
+      "69": 3.2188235521316524,
+      "70": 1.6941177248954773,
+      "71": 0.1694117747247219,
+      "72": 0,
+      "73": 0,
+      "74": 0,
+      "75": 0,
+      "76": 0,
+      "77": 0,
+      "78": 0
+    },
+    "invalid": 0,
+    "overflow": 0,
+    "unreturned": 0,
+    "host_util_pct_memory_MiB_before": "9, 2177",
+    "host_player_pid_samples": [
+      [
+        1796710307.252,
+        []
+      ],
+      [
+        1796710308.268,
+        [
+          33492
+        ]
+      ],
+      [
+        1796710309.29,
+        [
+          33492
+        ]
+      ],
+      [
+        1796710310.303,
+        [
+          33492
+        ]
+      ],
+      [
+        1796710311.318,
+        [
+          33492
+        ]
+      ],
+      [
+        1796710312.332,
+        [
+          33492
+        ]
+      ],
+      [
+        1796710313.345,
+        [
+          33492
+        ]
+      ],
+      [
+        1796710314.359,
+        [
+          33492
+        ]
+      ],
+      [
+        1796710315.372,
+        [
+          33492
+        ]
+      ],
+      [
+        1796710316.386,
+        [
+          33492
+        ]
+      ],
+      [
+        1796710317.4,
+        [
+          33492
+        ]
+      ],
+      [
+        1796710318.416,
+        [
+          33492
+        ]
+      ],
+      [
+        1796710319.431,
+        [
+          33492
+        ]
+      ]
+    ]
+  },
+  "parallax-kitti-0048": {
+    "continuous_source_updates": 22,
+    "continuous_repeat_issues": 0,
+    "positive_playing_serials": 0,
+    "positive_timing_p95_ms": {
+      "CpuMs": null,
+      "PrepareMs": null,
+      "MatchMs": null,
+      "FieldMs": null,
+      "gpuMs": null,
+      "issuedToPollMs": null
+    },
+    "max_outstanding": 1,
+    "timed": 14,
+    "gpu_over_1ms": 0,
+    "gpu_max_ms": 0.153504,
+    "stage_p95_ms": {
+      "PrepareMs": 0.014,
+      "MatchMs": 0.0656,
+      "FieldMs": 0.0849
+    },
+    "markers": 0,
+    "first_marker": null,
+    "last_marker": null,
+    "gap_events": 0,
+    "marker_missing_between": 0,
+    "unobserved_markers": 0,
+    "action": {
+      "repeat": 294,
+      "issue": 12,
+      "skip": 10
+    },
+    "positive_source_ids": 0,
+    "positive_ids": [],
+    "before_cut": 0,
+    "after_cut": 0,
+    "activity_flips": 0,
+    "observed_motion_seconds": 2.0681,
+    "activity_flips_per_minute": 0.0,
+    "positive_render_serials": 0,
+    "positive_submissions": 0,
+    "gpu_issue_p95_ms": 0.1535,
+    "cpu_issue_p95_ms": 0.3502,
+    "poll_p95_ms": 20.8188,
+    "gpu_per_display_p95_ms": 0.0,
+    "gpu_per_source_p95_ms": 0.1403,
+    "display_interval_p95_ms": 7.4076,
+    "source_interval_p95_ms": 104.3905,
+    "cut_150": [
+      null,
+      null
+    ],
+    "low_positive": [],
+    "max_step_px": null,
+    "largest_steps": [],
+    "veto_66_first_zero": null,
+    "veto_66_delay_ms": null,
+    "veto_transition": {},
+    "invalid": 0,
+    "overflow": 0,
+    "unreturned": 0
+  },
+  "parallax-kitti-0001": {
+    "continuous_source_updates": 108,
+    "continuous_repeat_issues": 0,
+    "positive_playing_serials": 0,
+    "positive_timing_p95_ms": {
+      "CpuMs": null,
+      "PrepareMs": null,
+      "MatchMs": null,
+      "FieldMs": null,
+      "gpuMs": null,
+      "issuedToPollMs": null
+    },
+    "max_outstanding": 1,
+    "timed": 57,
+    "gpu_over_1ms": 0,
+    "gpu_max_ms": 0.783264,
+    "stage_p95_ms": {
+      "PrepareMs": 0.0094,
+      "MatchMs": 0.0597,
+      "FieldMs": 0.0936
+    },
+    "markers": 0,
+    "first_marker": null,
+    "last_marker": null,
+    "gap_events": 0,
+    "marker_missing_between": 0,
+    "unobserved_markers": 0,
+    "action": {
+      "repeat": 1446,
+      "issue": 55,
+      "skip": 53
+    },
+    "positive_source_ids": 0,
+    "positive_ids": [],
+    "before_cut": 0,
+    "after_cut": 0,
+    "activity_flips": 0,
+    "observed_motion_seconds": 10.6628,
+    "activity_flips_per_minute": 0.0,
+    "positive_render_serials": 0,
+    "positive_submissions": 0,
+    "gpu_issue_p95_ms": 0.1624,
+    "cpu_issue_p95_ms": 0.1735,
+    "poll_p95_ms": 20.4951,
+    "gpu_per_display_p95_ms": 0.0,
+    "gpu_per_source_p95_ms": 0.1358,
+    "display_interval_p95_ms": 7.6156,
+    "source_interval_p95_ms": 104.381,
+    "cut_150": [
+      null,
+      null
+    ],
+    "low_positive": [],
+    "max_step_px": null,
+    "largest_steps": [],
+    "veto_66_first_zero": null,
+    "veto_66_delay_ms": null,
+    "veto_transition": {},
+    "invalid": 0,
+    "overflow": 0,
+    "unreturned": 0
+  },
+  "viewpoint": {
+    "continuous_source_updates": 95,
+    "continuous_repeat_issues": 0,
+    "positive_playing_serials": 79,
+    "positive_timing_p95_ms": {
+      "CpuMs": 0.0768,
+      "PrepareMs": 0.0082,
+      "MatchMs": 0.0665,
+      "FieldMs": 0.681,
+      "gpuMs": 0.7418,
+      "issuedToPollMs": 20.518
+    },
+    "max_outstanding": 1,
+    "timed": 97,
+    "gpu_over_1ms": 0,
+    "gpu_max_ms": 0.84704,
+    "stage_p95_ms": {
+      "PrepareMs": 0.0079,
+      "MatchMs": 0.0604,
+      "FieldMs": 0.681
+    },
+    "markers": 0,
+    "first_marker": null,
+    "last_marker": null,
+    "gap_events": 0,
+    "marker_missing_between": 0,
+    "unobserved_markers": 0,
+    "action": {
+      "repeat": 1049,
+      "issue": 95
+    },
+    "positive_source_ids": 0,
+    "positive_ids": [],
+    "before_cut": 0,
+    "after_cut": 0,
+    "activity_flips": 32,
+    "observed_motion_seconds": 7.7808,
+    "activity_flips_per_minute": 246.762,
+    "positive_render_serials": 81,
+    "positive_submissions": 81,
+    "gpu_issue_p95_ms": 0.7418,
+    "cpu_issue_p95_ms": 0.0808,
+    "poll_p95_ms": 20.5255,
+    "gpu_per_display_p95_ms": 0.1334,
+    "gpu_per_source_p95_ms": 0.7418,
+    "display_interval_p95_ms": 7.5883,
+    "source_interval_p95_ms": 90.2218,
+    "cut_150": [
+      null,
+      null
+    ],
+    "low_positive": [],
+    "max_step_px": null,
+    "largest_steps": [],
+    "veto_66_first_zero": null,
+    "veto_66_delay_ms": null,
+    "veto_transition": {},
+    "invalid": 0,
+    "overflow": 0,
+    "unreturned": 0,
+    "pairs": {
+      "a": {
+        "changed_pixels": [
+          236954,
+          237027
+        ],
+        "center": [
+          [
+            29.59374,
+            0.72242,
+            0.974
+          ],
+          [
+            17.90321,
+            -0.20485,
+            0.9622
+          ]
+        ],
+        "counter_glyph_changes": [
+          0,
+          0
+        ],
+        "whole_plate_changes": [
+          0,
+          0
+        ]
+      },
+      "b": {
+        "changed_pixels": [
+          238677,
+          239096
+        ],
+        "center": [
+          [
+            29.37186,
+            -0.15444,
+            0.9756
+          ],
+          [
+            18.60611,
+            0.38608,
+            0.9767
+          ]
+        ],
+        "counter_glyph_changes": [
+          0,
+          0
+        ],
+        "whole_plate_changes": [
+          0,
+          0
+        ]
+      },
+      "c": {
+        "changed_pixels": [
+          232056,
+          232247
+        ],
+        "center": [
+          [
+            26.89115,
+            -0.16492,
+            0.9864
+          ],
+          [
+            17.69067,
+            -0.24967,
+            0.9829
+          ]
+        ],
+        "counter_glyph_changes": [
+          0,
+          0
+        ],
+        "whole_plate_changes": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "eye-change": {
+    "continuous_source_updates": 150,
+    "continuous_repeat_issues": 0,
+    "positive_playing_serials": 84,
+    "positive_timing_p95_ms": {
+      "CpuMs": 0.0782,
+      "PrepareMs": 0.0074,
+      "MatchMs": 0.0541,
+      "FieldMs": 0.0776,
+      "gpuMs": 0.1425,
+      "issuedToPollMs": 20.4373
+    },
+    "max_outstanding": 2,
+    "timed": 106,
+    "gpu_over_1ms": 0,
+    "gpu_max_ms": 0.792064,
+    "stage_p95_ms": {
+      "PrepareMs": 0.0075,
+      "MatchMs": 0.0541,
+      "FieldMs": 0.0776
+    },
+    "markers": 0,
+    "first_marker": null,
+    "last_marker": null,
+    "gap_events": 0,
+    "marker_missing_between": 0,
+    "unobserved_markers": 0,
+    "action": {
+      "repeat": 569,
+      "issue": 104,
+      "skip": 46
+    },
+    "positive_source_ids": 0,
+    "positive_ids": [],
+    "before_cut": 0,
+    "after_cut": 0,
+    "activity_flips": 4,
+    "observed_motion_seconds": 4.9361,
+    "activity_flips_per_minute": 48.621,
+    "positive_render_serials": 85,
+    "positive_submissions": 86,
+    "gpu_issue_p95_ms": 0.1425,
+    "cpu_issue_p95_ms": 0.0782,
+    "poll_p95_ms": 20.4373,
+    "gpu_per_display_p95_ms": 0.1317,
+    "gpu_per_source_p95_ms": 0.1349,
+    "display_interval_p95_ms": 7.8513,
+    "source_interval_p95_ms": 35.0341,
+    "cut_150": [
+      null,
+      null
+    ],
+    "low_positive": [],
+    "max_step_px": null,
+    "largest_steps": [],
+    "veto_66_first_zero": null,
+    "veto_66_delay_ms": null,
+    "veto_transition": {},
+    "invalid": 0,
+    "overflow": 0,
+    "unreturned": 0,
+    "cut_reports": [
+      {
+        "pts": 0.9666666666666667,
+        "coverage": 0,
+        "shift": 0
+      },
+      {
+        "pts": 2.966666666666667,
+        "coverage": 0,
+        "shift": 0
+      }
+    ]
+  },
+  "paused": {
+    "changed_pixels": [
+      250873,
+      250873
+    ],
+    "frame": 48,
+    "counter_changed_pixels": [
+      0,
+      0
+    ],
+    "direction_glyph_changed": [
+      0,
+      0
+    ],
+    "subject": [
+      [
+        13.97866,
+        -0.02368,
+        0.9986
+      ],
+      [
+        4.40821,
+        -0.00751,
+        0.9784
+      ]
+    ],
+    "far": [
+      [
+        11.07756,
+        0.01468,
+        0.975
+      ],
+      [
+        1.45083,
+        0.03094,
+        0.9869
+      ]
+    ],
+    "sampled_far_min_px": 1.49809,
+    "restored": [
+      true,
+      true
+    ],
+    "first_center_px": 9.487058401107788,
+    "command_to_first_issue_ms": 1.7958
+  },
+  "playing_toggle": {
+    "first_changed_ms": 7.649,
+    "to_95_percent_of_paused_ms": 160.525,
+    "bypass_exact": [
+      true,
+      true
+    ]
+  }
+}

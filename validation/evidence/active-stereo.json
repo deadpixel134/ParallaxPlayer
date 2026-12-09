@@ -1,0 +1,45 @@
+{
+  "active_stereo": {
+    "profile": "Main 10",
+    "decoded": 480,
+    "stereo_samples": 20,
+    "width": 5760,
+    "height": 2880,
+    "fps": 60,
+    "video_bps": 30351858
+  },
+  "stereo_360": {
+    "size": [
+      1440,
+      1440
+    ],
+    "eye_markers": [
+      "L",
+      "R"
+    ],
+    "side_data": [
+      "STEREO3D",
+      "SEI_UNREGISTERED"
+    ],
+    "metadata": {
+      "stereo_mode": "top_bottom",
+      "ENCODER": "Lavc libx264",
+      "DURATION": "00:00:02.000000000"
+    }
+  },
+  "flat_square_px": [
+    200,
+    200
+  ],
+  "interrupted": {
+    "decoded_before_end": 153,
+    "expected": 480,
+    "decoder_error": "InvalidDataError"
+  },
+  "sha256": {
+    "Active_5.7K60_180_SBS.mp4": "8de4fd803fdbe8530afec07fcdab756e2794c90442584a61d2383ec55a415f3c",
+    "Aspect_2D.mp4": "d72a4bf0362d6fc2f3a4f2497a24efbf84e2cdc3a74afec78b722818ec3ccf6d",
+    "Interrupted_180_SBS.mp4": "ce8daf77de15bc21c4a3046afed34e990fc5422f7405b8b4ec77f3e6daa06384",
+    "Metadata_360.mkv": "9f4419674ec2d10c6e2f39a06783895e9c48acf216c82a0820424faa9d36420b"
+  }
+}

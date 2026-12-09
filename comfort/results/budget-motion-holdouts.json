@@ -1,0 +1,640 @@
+{
+  "onevr": {
+    "source": "parallax-OneVR_180_SBS.mp4",
+    "frames": 146,
+    "fps": 29.97002997002997,
+    "dimensions": [
+      8192,
+      4096
+    ],
+    "hashes": {
+      "parallax-OneVR_180_SBS.mp4": "459d5322a5158f50224cada443e7b559cea15e608fe096db8612589caf94b1d2",
+      "ParallaxPlayer.dll": "6d95eedf33b28e694a8218b670f0eb54676b24e3957e7c56fc9169561b13eb58",
+      "parallax_comfort.dll": "6d713fbc165146a4d6e4a530159819bfafb71664baebafba2db2e855d88f2793"
+    },
+    "motion_changed_pixels": [
+      22820,
+      21800
+    ],
+    "pairs": {
+      "a": {
+        "changed_pixels": [
+          0,
+          0
+        ],
+        "center": [
+          [
+            8.77178,
+            0.21099,
+            0.7762
+          ],
+          [
+            8.77178,
+            0.21099,
+            0.7762
+          ]
+        ]
+      },
+      "b": {
+        "changed_pixels": [
+          0,
+          0
+        ],
+        "center": [
+          [
+            -11.3717,
+            -0.38197,
+            0.7285
+          ],
+          [
+            -11.3717,
+            -0.38197,
+            0.7285
+          ]
+        ]
+      },
+      "c": {
+        "changed_pixels": [
+          0,
+          0
+        ],
+        "center": [
+          [
+            29.79936,
+            -0.35225,
+            0.727
+          ],
+          [
+            29.79936,
+            -0.35225,
+            0.727
+          ]
+        ]
+      }
+    },
+    "measurements": {
+      "continuous_source_updates": 146,
+      "continuous_repeat_issues": 0,
+      "positive_playing_serials": 0,
+      "max_playing_center_step_px": 0,
+      "positive_timing_p95_ms": {
+        "CpuMs": null,
+        "PrepareMs": null,
+        "MatchMs": null,
+        "FieldMs": null,
+        "gpuMs": null,
+        "issuedToPollMs": null
+      },
+      "max_outstanding": 1,
+      "timed": 33,
+      "gpu_over_1ms": 0,
+      "gpu_max_ms": 0.214368,
+      "stage_p95_ms": {
+        "PrepareMs": 0.0809,
+        "MatchMs": 0.0574,
+        "FieldMs": 0.0737
+      },
+      "markers": 0,
+      "first_marker": null,
+      "last_marker": null,
+      "gap_events": 0,
+      "marker_missing_between": 0,
+      "unobserved_markers": 0,
+      "action": {
+        "repeat": 549,
+        "issue": 31,
+        "skip": 115
+      },
+      "positive_source_ids": 0,
+      "positive_ids": [],
+      "before_cut": 0,
+      "after_cut": 0,
+      "activity_flips": 0,
+      "observed_motion_seconds": 4.8108,
+      "activity_flips_per_minute": 0.0,
+      "positive_render_serials": 0,
+      "positive_submissions": 0,
+      "gpu_issue_p95_ms": 0.2032,
+      "cpu_issue_p95_ms": 0.0815,
+      "poll_p95_ms": 20.2611,
+      "gpu_per_display_p95_ms": 0.0,
+      "gpu_per_source_p95_ms": 0.195,
+      "display_interval_p95_ms": 7.9789,
+      "source_interval_p95_ms": 35.1031,
+      "cut_150": [
+        null,
+        null
+      ],
+      "low_positive": [],
+      "max_step_px": null,
+      "largest_steps": [],
+      "veto_66_first_zero": null,
+      "veto_66_delay_ms": null,
+      "veto_transition": {},
+      "invalid": 0,
+      "overflow": 0,
+      "unreturned": 0
+    }
+  },
+  "verdi": {
+    "source": "parallax-Verdi_180_SBS.mp4",
+    "frames": 180,
+    "fps": 60.0,
+    "dimensions": [
+      4096,
+      2048
+    ],
+    "hashes": {
+      "parallax-Verdi_180_SBS.mp4": "0b46dcd2e8365914b8287040097fc4b9928d1cb02782ccbc4b37c72b2ac17ac0",
+      "ParallaxPlayer.dll": "6d95eedf33b28e694a8218b670f0eb54676b24e3957e7c56fc9169561b13eb58",
+      "parallax_comfort.dll": "6d713fbc165146a4d6e4a530159819bfafb71664baebafba2db2e855d88f2793"
+    },
+    "motion_changed_pixels": [
+      113091,
+      130448
+    ],
+    "pairs": {
+      "a": {
+        "changed_pixels": [
+          0,
+          0
+        ],
+        "center": [
+          [
+            7.22646,
+            -0.05961,
+            0.9979
+          ],
+          [
+            7.22646,
+            -0.05961,
+            0.9979
+          ]
+        ]
+      },
+      "b": {
+        "changed_pixels": [
+          0,
+          0
+        ],
+        "center": [
+          [
+            8.39397,
+            -0.07731,
+            0.9967
+          ],
+          [
+            8.39397,
+            -0.07731,
+            0.9967
+          ]
+        ]
+      },
+      "c": {
+        "changed_pixels": [
+          0,
+          0
+        ],
+        "center": [
+          [
+            10.94209,
+            0.09728,
+            0.9828
+          ],
+          [
+            10.94209,
+            0.09728,
+            0.9828
+          ]
+        ]
+      }
+    },
+    "measurements": {
+      "continuous_source_updates": 179,
+      "continuous_repeat_issues": 0,
+      "positive_playing_serials": 0,
+      "max_playing_center_step_px": 0,
+      "positive_timing_p95_ms": {
+        "CpuMs": null,
+        "PrepareMs": null,
+        "MatchMs": null,
+        "FieldMs": null,
+        "gpuMs": null,
+        "issuedToPollMs": null
+      },
+      "max_outstanding": 2,
+      "timed": 23,
+      "gpu_over_1ms": 0,
+      "gpu_max_ms": 0.946912,
+      "stage_p95_ms": {
+        "PrepareMs": 0.0386,
+        "MatchMs": 0.0637,
+        "FieldMs": 0.7189
+      },
+      "markers": 0,
+      "first_marker": null,
+      "last_marker": null,
+      "gap_events": 0,
+      "marker_missing_between": 0,
+      "unobserved_markers": 0,
+      "action": {
+        "repeat": 247,
+        "issue": 21,
+        "skip": 158
+      },
+      "positive_source_ids": 0,
+      "positive_ids": [],
+      "before_cut": 0,
+      "after_cut": 0,
+      "activity_flips": 0,
+      "observed_motion_seconds": 2.9535,
+      "activity_flips_per_minute": 0.0,
+      "positive_render_serials": 0,
+      "positive_submissions": 0,
+      "gpu_issue_p95_ms": 0.7833,
+      "cpu_issue_p95_ms": 0.0548,
+      "poll_p95_ms": 21.3845,
+      "gpu_per_display_p95_ms": 0.0,
+      "gpu_per_source_p95_ms": 0.1536,
+      "display_interval_p95_ms": 7.9801,
+      "source_interval_p95_ms": 21.1428,
+      "cut_150": [
+        null,
+        null
+      ],
+      "low_positive": [],
+      "max_step_px": null,
+      "largest_steps": [],
+      "veto_66_first_zero": null,
+      "veto_66_delay_ms": null,
+      "veto_transition": {},
+      "invalid": 0,
+      "overflow": 0,
+      "unreturned": 0
+    }
+  },
+  "cables_2": {
+    "source": "Rectified_180_SBS.mp4",
+    "frames": 98,
+    "fps": 27.0,
+    "dimensions": [
+      1484,
+      464
+    ],
+    "hashes": {
+      "Rectified_180_SBS.mp4": "3b7e0915ec596a050bb6437fa1f8981b2aaf209dccdbe781c23f8351417c76dc",
+      "ParallaxPlayer.dll": "6d95eedf33b28e694a8218b670f0eb54676b24e3957e7c56fc9169561b13eb58",
+      "parallax_comfort.dll": "6d713fbc165146a4d6e4a530159819bfafb71664baebafba2db2e855d88f2793"
+    },
+    "motion_changed_pixels": [
+      249357,
+      254470
+    ],
+    "pairs": {
+      "a": {
+        "changed_pixels": [
+          0,
+          0
+        ],
+        "center": [
+          null,
+          null
+        ]
+      },
+      "b": {
+        "changed_pixels": [
+          0,
+          0
+        ],
+        "center": [
+          null,
+          null
+        ]
+      },
+      "c": {
+        "changed_pixels": [
+          0,
+          0
+        ],
+        "center": [
+          [
+            47.3297,
+            1.65991,
+            0.8116
+          ],
+          [
+            47.3297,
+            1.65991,
+            0.8116
+          ]
+        ]
+      }
+    },
+    "measurements": {
+      "continuous_source_updates": 97,
+      "continuous_repeat_issues": 0,
+      "positive_playing_serials": 0,
+      "max_playing_center_step_px": 0,
+      "positive_timing_p95_ms": {
+        "CpuMs": null,
+        "PrepareMs": null,
+        "MatchMs": null,
+        "FieldMs": null,
+        "gpuMs": null,
+        "issuedToPollMs": null
+      },
+      "max_outstanding": 1,
+      "timed": 23,
+      "gpu_over_1ms": 0,
+      "gpu_max_ms": 0.150048,
+      "stage_p95_ms": {
+        "PrepareMs": 0.0079,
+        "MatchMs": 0.0573,
+        "FieldMs": 0.0732
+      },
+      "markers": 0,
+      "first_marker": null,
+      "last_marker": null,
+      "gap_events": 0,
+      "marker_missing_between": 0,
+      "unobserved_markers": 0,
+      "action": {
+        "repeat": 419,
+        "issue": 21,
+        "skip": 76
+      },
+      "positive_source_ids": 0,
+      "positive_ids": [],
+      "before_cut": 0,
+      "after_cut": 0,
+      "activity_flips": 0,
+      "observed_motion_seconds": 3.5261,
+      "activity_flips_per_minute": 0.0,
+      "positive_render_serials": 0,
+      "positive_submissions": 0,
+      "gpu_issue_p95_ms": 0.1368,
+      "cpu_issue_p95_ms": 0.0475,
+      "poll_p95_ms": 20.5732,
+      "gpu_per_display_p95_ms": 0.0,
+      "gpu_per_source_p95_ms": 0.1292,
+      "display_interval_p95_ms": 7.8681,
+      "source_interval_p95_ms": 42.0308,
+      "cut_150": [
+        null,
+        null
+      ],
+      "low_positive": [],
+      "max_step_px": null,
+      "largest_steps": [],
+      "veto_66_first_zero": null,
+      "veto_66_delay_ms": null,
+      "veto_transition": {},
+      "invalid": 0,
+      "overflow": 0,
+      "unreturned": 0
+    },
+    "source_archives": {
+      "parallax-cables_2_mono.zip": "cf6e2d74a606b021bb90d0426ad3fd651bf9efbc60220d7c462cf1c8836375ee",
+      "parallax-cables_2_stereo.zip": "2b73a4754ff4638fd6ef7f6b707770a6957fa9a3b80a79404eb870fbda9dc41e"
+    }
+  },
+  "einstein_1": {
+    "source": "Rectified_180_SBS.mp4",
+    "frames": 487,
+    "fps": 27.0,
+    "dimensions": [
+      1484,
+      464
+    ],
+    "hashes": {
+      "Rectified_180_SBS.mp4": "dcba133e43b2991913fab64d1f75956568a6e455ceb92972b8736aa103a3bed1",
+      "ParallaxPlayer.dll": "6d95eedf33b28e694a8218b670f0eb54676b24e3957e7c56fc9169561b13eb58",
+      "parallax_comfort.dll": "6d713fbc165146a4d6e4a530159819bfafb71664baebafba2db2e855d88f2793"
+    },
+    "motion_changed_pixels": [
+      254812,
+      254935
+    ],
+    "pairs": {
+      "a": {
+        "changed_pixels": [
+          0,
+          0
+        ],
+        "center": [
+          null,
+          null
+        ]
+      },
+      "b": {
+        "changed_pixels": [
+          0,
+          0
+        ],
+        "center": [
+          null,
+          null
+        ]
+      },
+      "c": {
+        "changed_pixels": [
+          0,
+          0
+        ],
+        "center": [
+          null,
+          null
+        ]
+      }
+    },
+    "measurements": {
+      "continuous_source_updates": 486,
+      "continuous_repeat_issues": 0,
+      "positive_playing_serials": 0,
+      "max_playing_center_step_px": 0,
+      "positive_timing_p95_ms": {
+        "CpuMs": null,
+        "PrepareMs": null,
+        "MatchMs": null,
+        "FieldMs": null,
+        "gpuMs": null,
+        "issuedToPollMs": null
+      },
+      "max_outstanding": 1,
+      "timed": 108,
+      "gpu_over_1ms": 3,
+      "gpu_max_ms": 1.0815679999999999,
+      "stage_p95_ms": {
+        "PrepareMs": 0.0072,
+        "MatchMs": 0.0554,
+        "FieldMs": 0.7232
+      },
+      "markers": 0,
+      "first_marker": null,
+      "last_marker": null,
+      "gap_events": 0,
+      "marker_missing_between": 0,
+      "unobserved_markers": 0,
+      "action": {
+        "repeat": 2106,
+        "issue": 102,
+        "skip": 380,
+        "probe": 4
+      },
+      "positive_source_ids": 0,
+      "positive_ids": [],
+      "before_cut": 0,
+      "after_cut": 0,
+      "activity_flips": 0,
+      "observed_motion_seconds": 17.9294,
+      "activity_flips_per_minute": 0.0,
+      "positive_render_serials": 0,
+      "positive_submissions": 0,
+      "gpu_issue_p95_ms": 0.7804,
+      "cpu_issue_p95_ms": 0.0523,
+      "poll_p95_ms": 20.3534,
+      "gpu_per_display_p95_ms": 0.0,
+      "gpu_per_source_p95_ms": 0.13,
+      "display_interval_p95_ms": 7.8185,
+      "source_interval_p95_ms": 41.9457,
+      "cut_150": [
+        null,
+        null
+      ],
+      "low_positive": [],
+      "max_step_px": null,
+      "largest_steps": [],
+      "veto_66_first_zero": null,
+      "veto_66_delay_ms": null,
+      "veto_transition": {},
+      "invalid": 0,
+      "overflow": 0,
+      "unreturned": 0
+    },
+    "source_archives": {
+      "parallax-einstein_1_mono.zip": "8e8f1fc9f7c04c8e0d74ac568b757b21dbf16dc8120f7a25d76ce8c55336c192",
+      "parallax-einstein_1_stereo.zip": "c264d228f3b757c75b14cf5ac3c8cf2308ca87d5d265a8c7112c2bc3d3a1c2d6"
+    }
+  },
+  "euroc": {
+    "source": "MachineHall_180_SBS.mp4",
+    "frames": 160,
+    "fps": 20.0,
+    "dimensions": [
+      1504,
+      480
+    ],
+    "hashes": {
+      "MachineHall_180_SBS.mp4": "23d9177fc3104f99d2737d01a7dddf8a123ffe5d5cba8abd02efc1aadb7cbee9",
+      "ParallaxPlayer.dll": "6d95eedf33b28e694a8218b670f0eb54676b24e3957e7c56fc9169561b13eb58",
+      "parallax_comfort.dll": "6d713fbc165146a4d6e4a530159819bfafb71664baebafba2db2e855d88f2793"
+    },
+    "motion_changed_pixels": [
+      259500,
+      259110
+    ],
+    "pairs": {
+      "a": {
+        "changed_pixels": [
+          0,
+          0
+        ],
+        "center": [
+          [
+            19.58268,
+            -1.76414,
+            0.9466
+          ],
+          [
+            19.58268,
+            -1.76414,
+            0.9466
+          ]
+        ]
+      },
+      "b": {
+        "changed_pixels": [
+          0,
+          0
+        ],
+        "center": [
+          null,
+          null
+        ]
+      },
+      "c": {
+        "changed_pixels": [
+          0,
+          0
+        ],
+        "center": [
+          null,
+          null
+        ]
+      }
+    },
+    "measurements": {
+      "continuous_source_updates": 160,
+      "continuous_repeat_issues": 0,
+      "positive_playing_serials": 0,
+      "max_playing_center_step_px": 0,
+      "positive_timing_p95_ms": {
+        "CpuMs": null,
+        "PrepareMs": null,
+        "MatchMs": null,
+        "FieldMs": null,
+        "gpuMs": null,
+        "issuedToPollMs": null
+      },
+      "max_outstanding": 1,
+      "timed": 44,
+      "gpu_over_1ms": 0,
+      "gpu_max_ms": 0.965216,
+      "stage_p95_ms": {
+        "PrepareMs": 0.0078,
+        "MatchMs": 0.0566,
+        "FieldMs": 0.5646
+      },
+      "markers": 0,
+      "first_marker": null,
+      "last_marker": null,
+      "gap_events": 0,
+      "marker_missing_between": 0,
+      "unobserved_markers": 0,
+      "action": {
+        "repeat": 986,
+        "issue": 42,
+        "skip": 118
+      },
+      "positive_source_ids": 0,
+      "positive_ids": [],
+      "before_cut": 0,
+      "after_cut": 0,
+      "activity_flips": 0,
+      "observed_motion_seconds": 7.9166,
+      "activity_flips_per_minute": 0.0,
+      "positive_render_serials": 0,
+      "positive_submissions": 0,
+      "gpu_issue_p95_ms": 0.6249,
+      "cpu_issue_p95_ms": 0.0663,
+      "poll_p95_ms": 20.411,
+      "gpu_per_display_p95_ms": 0.0,
+      "gpu_per_source_p95_ms": 0.128,
+      "display_interval_p95_ms": 7.7702,
+      "source_interval_p95_ms": 55.8057,
+      "cut_150": [
+        null,
+        null
+      ],
+      "low_positive": [],
+      "max_step_px": null,
+      "largest_steps": [],
+      "veto_66_first_zero": null,
+      "veto_66_delay_ms": null,
+      "veto_transition": {},
+      "invalid": 0,
+      "overflow": 0,
+      "unreturned": 0
+    }
+  }
+}

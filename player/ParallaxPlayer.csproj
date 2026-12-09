@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <ApplicationIcon>Assets/parallax.ico</ApplicationIcon>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <SKBuildShaderCode>false</SKBuildShaderCode>
+    <ComfortNativeBuild Condition="'$(ComfortNativeBuild)'==''">$(MSBuildProjectDirectory)/obj/comfort-native</ComfortNativeBuild>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Drawing;System.Windows.Forms" />
+    <Using Include="System.IO" />
+    <Compile Remove="test/**/*.cs" />
+    <Content Include="Notices/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets/Tutorial/*.jpg" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets/Fonts/*.ttf" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <PackageReference Include="StereoKit" Version="[0.3.11]" />
+    <PackageReference Include="Vortice.Direct3D11" Version="[3.8.3]" />
+    <PackageReference Include="System.Drawing.Common" Version="[10.0.0]" />
+    <Content Include=".deps/libmpv-2.dll" Link="libmpv-2.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(ComfortNativeBuild)/$(Configuration)/parallax_comfort.dll" Link="parallax_comfort.dll"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <ComfortInputs Include="../comfort/CMakeLists.txt;../comfort/*.cpp;../comfort/*.h;../comfort/gpu/*" />
+  </ItemGroup>
+  <Target Name="BuildNativeComfort" BeforeTargets="PrepareForBuild"
+          Inputs="@(ComfortInputs)" Outputs="$(ComfortNativeBuild)/$(Configuration)/parallax_comfort.dll">
+    <Exec Command="cmake -S &quot;$(MSBuildProjectDirectory)/../comfort&quot; -B &quot;$(ComfortNativeBuild)&quot; -A x64 -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF" />
+    <Exec Command="cmake --build &quot;$(ComfortNativeBuild)&quot; --config $(Configuration) --target parallax_comfort" />
+  </Target>
+</Project>

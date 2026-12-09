@@ -1,0 +1,5 @@
+bin/
+obj/
+.deps/
+artifacts/
+__pycache__/

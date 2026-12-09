@@ -1,0 +1,422 @@
+{
+  "original": {
+    "decoded": {
+      "source_sha256": "c13ed1c648faf2c48fcb1ec7b273ea9198615cb927d860b4e375c6efd73d00e0",
+      "layout": "sbs",
+      "swap": false,
+      "source_frame": 135,
+      "source_pts_ms": 2250.0,
+      "expected": [
+        {
+          "eye": "L",
+          "frame": 135,
+          "black": 0,
+          "white": 235,
+          "bit_threshold_margin": 117.5,
+          "bits": [
+            235,
+            235,
+            235,
+            0,
+            0,
+            0,
+            0,
+            235,
+            0,
+            0
+          ]
+        },
+        {
+          "eye": "R",
+          "frame": 135,
+          "black": 0,
+          "white": 235,
+          "bit_threshold_margin": 117.5,
+          "bits": [
+            235,
+            235,
+            235,
+            0,
+            0,
+            0,
+            0,
+            235,
+            0,
+            0
+          ]
+        }
+      ],
+      "views": [
+        {
+          "submission": {
+            "xr_frame": "160",
+            "display_time": "4083334040",
+            "xr_result": "0",
+            "view": "0",
+            "swapchain_image": "2",
+            "array_index": "0",
+            "dxgi_format": "27",
+            "x": "0",
+            "y": "0",
+            "w": "1680",
+            "h": "1760",
+            "eye_x": "-0.03",
+            "eye_y": "0",
+            "eye_z": "0",
+            "qx": "0",
+            "qy": "0",
+            "qz": "0",
+            "qw": "1",
+            "fov_left": "-0.942478",
+            "fov_right": "0.698132",
+            "fov_up": "0.872665",
+            "fov_down": "-0.855211",
+            "pre_release_cpu_ms": "11.0396"
+          },
+          "sha256": "3c3f885946e5a90864f8061419f4a0995e92c6633ab5d4ac5fa5f13f4a7bb158",
+          "marker": {
+            "eye": "L",
+            "frame": 135,
+            "black": 0,
+            "white": 234,
+            "bit_threshold_margin": 116.0,
+            "bits": [
+              234,
+              235,
+              235,
+              1,
+              1,
+              0,
+              0,
+              235,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "submission": {
+            "xr_frame": "160",
+            "display_time": "4083334040",
+            "xr_result": "0",
+            "view": "1",
+            "swapchain_image": "2",
+            "array_index": "1",
+            "dxgi_format": "27",
+            "x": "0",
+            "y": "0",
+            "w": "1680",
+            "h": "1760",
+            "eye_x": "0.03",
+            "eye_y": "0",
+            "eye_z": "0",
+            "qx": "0",
+            "qy": "0",
+            "qz": "0",
+            "qw": "1",
+            "fov_left": "-0.698132",
+            "fov_right": "0.942478",
+            "fov_up": "0.872665",
+            "fov_down": "-0.855211",
+            "pre_release_cpu_ms": "11.0396"
+          },
+          "sha256": "704f921605530f4f31d3c5b10d0c53a0f2ab0d62d32296986fe094831563715a",
+          "marker": {
+            "eye": "R",
+            "frame": 135,
+            "black": 0,
+            "white": 235,
+            "bit_threshold_margin": 116.5,
+            "bits": [
+              235,
+              235,
+              235,
+              0,
+              1,
+              1,
+              1,
+              234,
+              1,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "hashes": {
+      "ParallaxPlayer.exe": "f3b0edeac8d3e516171357cf7c542b7cd1e3e55abfa7c9d6ed33c35fc0e413d2",
+      "ParallaxPlayer.dll": "5ebe7113738b28171bb3326c59c0b00566245b11c112f1d1fc84674b06efc038",
+      "video.hlsl.sks": "c9f82b4ce00fd960545567d218b998b0c109ef098e43b040561869acd0048dd0",
+      "parallax_comfort.dll": "0beaaf2806e26303c177a81f0a26dcd7e0959dc5ed8f11b6c588d77b49b5d320",
+      "FiniteFar_180_SBS.mp4": "c13ed1c648faf2c48fcb1ec7b273ea9198615cb927d860b4e375c6efd73d00e0",
+      "normal.cues": "6cc0d36cb074e16f7c6a55d8d6c864db07632b14a1fefd27347b34f1085f9cb8",
+      "meta_openxr_simulator.json": "cb2e72efae6cdbf8d4dff4c47d38f990d2bfb88da0d6e8c28af4bc8b50cfc52d",
+      "sim_core_configuration.json": "2a63d8b47e8adfc9803b2881637733b629b666c76c8b721daebfb96ada30d389",
+      "SIMULATOR.dll": "f00a1fe1dde52eb6b989b8daf796f3b9aeba66f02bf3bd94fdd312dd400b7833",
+      "ParallaxEyeCapture.dll": "6503a1b56b6468b60ff8e4dc1e60078fc4ba25c391f0623c44f81e07abd3988c",
+      "XR_APILAYER_PARALLAX_eye_capture.json": "74bb40dda89017f1f472622b7c8f60d655d680f9d7678341ac60ff8b0c866114"
+    },
+    "runtime": {
+      "integrity": "S-1-16-8192",
+      "exit": 0,
+      "timeout": false,
+      "runtime": [
+        "mdiagnostic] Found OpenXR runtime: Meta XR Simulator 1.66.0"
+      ],
+      "submittedManifest": true
+    },
+    "status": "Off",
+    "observations": []
+  },
+  "enabled": {
+    "decoded": {
+      "source_sha256": "c13ed1c648faf2c48fcb1ec7b273ea9198615cb927d860b4e375c6efd73d00e0",
+      "layout": "sbs",
+      "swap": false,
+      "source_frame": 135,
+      "source_pts_ms": 2250.0,
+      "expected": [
+        {
+          "eye": "L",
+          "frame": 135,
+          "black": 0,
+          "white": 235,
+          "bit_threshold_margin": 117.5,
+          "bits": [
+            235,
+            235,
+            235,
+            0,
+            0,
+            0,
+            0,
+            235,
+            0,
+            0
+          ]
+        },
+        {
+          "eye": "R",
+          "frame": 135,
+          "black": 0,
+          "white": 235,
+          "bit_threshold_margin": 117.5,
+          "bits": [
+            235,
+            235,
+            235,
+            0,
+            0,
+            0,
+            0,
+            235,
+            0,
+            0
+          ]
+        }
+      ],
+      "views": [
+        {
+          "submission": {
+            "xr_frame": "160",
+            "display_time": "4402778440",
+            "xr_result": "0",
+            "view": "0",
+            "swapchain_image": "2",
+            "array_index": "0",
+            "dxgi_format": "27",
+            "x": "0",
+            "y": "0",
+            "w": "1680",
+            "h": "1760",
+            "eye_x": "-0.03",
+            "eye_y": "0",
+            "eye_z": "0",
+            "qx": "0",
+            "qy": "0",
+            "qz": "0",
+            "qw": "1",
+            "fov_left": "-0.942478",
+            "fov_right": "0.698132",
+            "fov_up": "0.872665",
+            "fov_down": "-0.855211",
+            "pre_release_cpu_ms": "17.7795"
+          },
+          "sha256": "3c3f885946e5a90864f8061419f4a0995e92c6633ab5d4ac5fa5f13f4a7bb158",
+          "marker": {
+            "eye": "L",
+            "frame": 135,
+            "black": 0,
+            "white": 234,
+            "bit_threshold_margin": 116.0,
+            "bits": [
+              234,
+              235,
+              235,
+              1,
+              1,
+              0,
+              0,
+              235,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "submission": {
+            "xr_frame": "160",
+            "display_time": "4402778440",
+            "xr_result": "0",
+            "view": "1",
+            "swapchain_image": "2",
+            "array_index": "1",
+            "dxgi_format": "27",
+            "x": "0",
+            "y": "0",
+            "w": "1680",
+            "h": "1760",
+            "eye_x": "0.03",
+            "eye_y": "0",
+            "eye_z": "0",
+            "qx": "0",
+            "qy": "0",
+            "qz": "0",
+            "qw": "1",
+            "fov_left": "-0.698132",
+            "fov_right": "0.942478",
+            "fov_up": "0.872665",
+            "fov_down": "-0.855211",
+            "pre_release_cpu_ms": "17.7795"
+          },
+          "sha256": "704f921605530f4f31d3c5b10d0c53a0f2ab0d62d32296986fe094831563715a",
+          "marker": {
+            "eye": "R",
+            "frame": 135,
+            "black": 0,
+            "white": 235,
+            "bit_threshold_margin": 116.5,
+            "bits": [
+              235,
+              235,
+              235,
+              0,
+              1,
+              1,
+              1,
+              234,
+              1,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "hashes": {
+      "ParallaxPlayer.exe": "f3b0edeac8d3e516171357cf7c542b7cd1e3e55abfa7c9d6ed33c35fc0e413d2",
+      "ParallaxPlayer.dll": "5ebe7113738b28171bb3326c59c0b00566245b11c112f1d1fc84674b06efc038",
+      "video.hlsl.sks": "c9f82b4ce00fd960545567d218b998b0c109ef098e43b040561869acd0048dd0",
+      "parallax_comfort.dll": "0beaaf2806e26303c177a81f0a26dcd7e0959dc5ed8f11b6c588d77b49b5d320",
+      "FiniteFar_180_SBS.mp4": "c13ed1c648faf2c48fcb1ec7b273ea9198615cb927d860b4e375c6efd73d00e0",
+      "comfort.cues": "8fb403c4965d141934171f2015fdaef4e1090163d29fe814b7ba5fd69c88c09b",
+      "meta_openxr_simulator.json": "cb2e72efae6cdbf8d4dff4c47d38f990d2bfb88da0d6e8c28af4bc8b50cfc52d",
+      "sim_core_configuration.json": "2a63d8b47e8adfc9803b2881637733b629b666c76c8b721daebfb96ada30d389",
+      "SIMULATOR.dll": "f00a1fe1dde52eb6b989b8daf796f3b9aeba66f02bf3bd94fdd312dd400b7833",
+      "ParallaxEyeCapture.dll": "6503a1b56b6468b60ff8e4dc1e60078fc4ba25c391f0623c44f81e07abd3988c",
+      "XR_APILAYER_PARALLAX_eye_capture.json": "74bb40dda89017f1f472622b7c8f60d655d680f9d7678341ac60ff8b0c866114"
+    },
+    "runtime": {
+      "integrity": "S-1-16-8192",
+      "exit": 0,
+      "timeout": false,
+      "runtime": [
+        "mdiagnostic] Found OpenXR runtime: Meta XR Simulator 1.66.0"
+      ],
+      "submittedManifest": true
+    },
+    "status": "Vetoed",
+    "observations": [
+      {
+        "Token": 1,
+        "SourceFrame": 3,
+        "Pts": 2.25,
+        "Stamp": 14184530701,
+        "CpuMs": 0.4237,
+        "PrepareMs": 0.012352,
+        "MatchMs": 0.5820799999999999,
+        "FieldMs": 0.896832,
+        "timingValid": true,
+        "gpuMs": 1.491264,
+        "issuedToPollMs": 14.3128,
+        "Probe": false,
+        "status": 1,
+        "requestedBinocularUV": 0.013229166,
+        "centerBinocularUV": 0.013176470001538595,
+        "peakBinocularUV": 0.01317647099494934,
+        "Coverage": 0.9485417008399963,
+        "targetUV": 0.013229166,
+        "farLimitUV": 0.013229166
+      },
+      {
+        "Token": 2,
+        "SourceFrame": 4,
+        "Pts": 2.25,
+        "Stamp": 14185078541,
+        "CpuMs": 0.0324,
+        "PrepareMs": 0.011136,
+        "MatchMs": 0.053152,
+        "FieldMs": 0.058656,
+        "timingValid": true,
+        "gpuMs": 0.122944,
+        "issuedToPollMs": 13.7217,
+        "Probe": false,
+        "status": 0,
+        "requestedBinocularUV": 0,
+        "centerBinocularUV": 0,
+        "peakBinocularUV": 0,
+        "Coverage": 0,
+        "targetUV": 0,
+        "farLimitUV": 0.013229166
+      }
+    ]
+  },
+  "changed_pixels": [
+    0,
+    0
+  ],
+  "deterministic_replay": [
+    {
+      "case": "paused-135-on",
+      "token": 47.0,
+      "status": 1.0,
+      "global720": 9.525,
+      "center720": 9.48706,
+      "peak720": 9.48706,
+      "coverage": 0.948542,
+      "max_tile_step720": 8.47059,
+      "gpu_ms": 0.118304
+    },
+    {
+      "case": "paused-135-repaint-release",
+      "token": 48.0,
+      "status": 0.0,
+      "global720": 0.0,
+      "center720": 0.0,
+      "peak720": 0.0,
+      "coverage": 0.0,
+      "max_tile_step720": 9.48706,
+      "gpu_ms": 0.115616
+    },
+    {
+      "case": "paused-invalid-repaint-release",
+      "token": 49.0,
+      "status": 2.0,
+      "global720": 0.0,
+      "center720": 0.0,
+      "peak720": 0.0,
+      "coverage": 0.0,
+      "max_tile_step720": 0.0,
+      "gpu_ms": 0.101472
+    }
+  ]
+}

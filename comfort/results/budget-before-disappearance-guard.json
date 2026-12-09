@@ -1,0 +1,148 @@
+{
+  "product_commit": "2ca87a2",
+  "hashes": {
+    "Active_5.7K60_180_SBS.mp4": "8de4fd803fdbe8530afec07fcdab756e2794c90442584a61d2383ec55a415f3c",
+    "ParallaxPlayer.exe": "377ab8e7dde069b74ca6f121797e65be12e6f8d522ff34245f1ee501b04e534e",
+    "ParallaxPlayer.dll": "d59b075b4538e7311306c581c5f0810efb0e5d56830beb7c8bca8bf1ed6e778a",
+    "parallax_comfort.dll": "74f5a59279ad0e67171f4f8f45a739f23b1d77f56491d73702924bc90b8d6a66",
+    "parallax-kitti-0048.zip": "f6e24b0fa8633963bb09ca0bba8a5f3b5708de6dee483c0209b087934ee8e939",
+    "parallax-kitti-0001.zip": "7827a821ddc0a973bdf66de3a005a8825bd37c304aa9750f3c018f80d5b18458"
+  },
+  "trials": {
+    "1-off": {
+      "markers": 480,
+      "gap_events": 0,
+      "marker_missing_between": 0,
+      "positive_source_ids": 0,
+      "low_positive": [],
+      "gpu_issue_p95_ms": null,
+      "gpu_max_ms": null,
+      "max_step_px": null,
+      "host_util_pct_memory_MiB_before": "18, 4413"
+    },
+    "1-on": {
+      "markers": 480,
+      "gap_events": 0,
+      "marker_missing_between": 0,
+      "positive_source_ids": 248,
+      "low_positive": [
+        300
+      ],
+      "gpu_issue_p95_ms": 0.8078,
+      "gpu_max_ms": 0.9805119999999999,
+      "max_step_px": 9.487058401107788,
+      "host_util_pct_memory_MiB_before": "20, 4426"
+    },
+    "2-on": {
+      "markers": 480,
+      "gap_events": 0,
+      "marker_missing_between": 0,
+      "positive_source_ids": 248,
+      "low_positive": [
+        300,
+        301,
+        302,
+        303,
+        304
+      ],
+      "gpu_issue_p95_ms": 0.7619,
+      "gpu_max_ms": 0.978784,
+      "max_step_px": 9.487058401107788,
+      "host_util_pct_memory_MiB_before": "17, 4420"
+    },
+    "2-off": {
+      "markers": 480,
+      "gap_events": 0,
+      "marker_missing_between": 0,
+      "positive_source_ids": 0,
+      "low_positive": [],
+      "gpu_issue_p95_ms": null,
+      "gpu_max_ms": null,
+      "max_step_px": null,
+      "host_util_pct_memory_MiB_before": "7, 2363"
+    },
+    "3-off": {
+      "markers": 480,
+      "gap_events": 0,
+      "marker_missing_between": 0,
+      "positive_source_ids": 0,
+      "low_positive": [],
+      "gpu_issue_p95_ms": null,
+      "gpu_max_ms": null,
+      "max_step_px": null,
+      "host_util_pct_memory_MiB_before": "7, 2353"
+    },
+    "3-on": {
+      "markers": 480,
+      "gap_events": 0,
+      "marker_missing_between": 0,
+      "positive_source_ids": 77,
+      "low_positive": [
+        300,
+        301
+      ],
+      "gpu_issue_p95_ms": 1.0582,
+      "gpu_max_ms": 1.5331519999999998,
+      "max_step_px": 3.7270588874816895,
+      "host_util_pct_memory_MiB_before": "8, 2360"
+    },
+    "4-on": {
+      "markers": 453,
+      "gap_events": 8,
+      "marker_missing_between": 27,
+      "positive_source_ids": 145,
+      "low_positive": [
+        300,
+        301,
+        302,
+        303,
+        304,
+        305
+      ],
+      "gpu_issue_p95_ms": 0.5846,
+      "gpu_max_ms": 1.1415359999999999,
+      "max_step_px": 9.487058401107788,
+      "host_util_pct_memory_MiB_before": "15, 2603"
+    },
+    "4-off": {
+      "markers": 479,
+      "gap_events": 1,
+      "marker_missing_between": 1,
+      "positive_source_ids": 0,
+      "low_positive": [],
+      "gpu_issue_p95_ms": null,
+      "gpu_max_ms": null,
+      "max_step_px": null,
+      "host_util_pct_memory_MiB_before": "20, 5602"
+    },
+    "5-off": {
+      "markers": 479,
+      "gap_events": 1,
+      "marker_missing_between": 1,
+      "positive_source_ids": 0,
+      "low_positive": [],
+      "gpu_issue_p95_ms": null,
+      "gpu_max_ms": null,
+      "max_step_px": null,
+      "host_util_pct_memory_MiB_before": "17, 3501"
+    },
+    "5-on": {
+      "markers": 480,
+      "gap_events": 0,
+      "marker_missing_between": 0,
+      "positive_source_ids": 193,
+      "low_positive": [
+        300,
+        301,
+        302,
+        303,
+        304,
+        305
+      ],
+      "gpu_issue_p95_ms": 0.8972,
+      "gpu_max_ms": 1.093344,
+      "max_step_px": 9.487058401107788,
+      "host_util_pct_memory_MiB_before": "14, 3105"
+    }
+  }
+}

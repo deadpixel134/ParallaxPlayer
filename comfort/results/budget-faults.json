@@ -1,0 +1,50 @@
+{
+  "memory": {
+    "status": "Unavailable",
+    "requested": false,
+    "original_exact": [
+      true,
+      true
+    ],
+    "new_playing_frames": 70,
+    "playing_position": 1.1666666666666667,
+    "paused_seek_position": 2,
+    "errors": [
+      {
+        "error": "Insufficient memory to continue the execution of the program."
+      }
+    ]
+  },
+  "unsupported": {
+    "status": "Unavailable",
+    "requested": false,
+    "original_exact": [
+      true,
+      true
+    ],
+    "new_playing_frames": 70,
+    "playing_position": 1.1666666666666667,
+    "paused_seek_position": 2,
+    "errors": [
+      {
+        "error": "The method or operation is not implemented."
+      }
+    ]
+  },
+  "update": {
+    "status": "Unavailable",
+    "requested": false,
+    "original_exact": [
+      true,
+      true
+    ],
+    "new_playing_frames": 69,
+    "playing_position": 1.1666666666666667,
+    "paused_seek_position": 2,
+    "errors": [
+      {
+        "hr": -2147020577
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "max_outstanding": 1,
+  "timed": 44,
+  "gpu_over_1ms": 0,
+  "gpu_max_ms": 0.5504640000000001,
+  "stage_p95_ms": {
+    "PrepareMs": 0.0074,
+    "MatchMs": 0.0589,
+    "FieldMs": 0.0742
+  },
+  "markers": 0,
+  "first_marker": null,
+  "last_marker": null,
+  "gap_events": 0,
+  "marker_missing_between": 0,
+  "unobserved_markers": 0,
+  "action": {
+    "repeat": 971,
+    "issue": 42,
+    "skip": 118
+  },
+  "positive_source_ids": 0,
+  "positive_ids": [],
+  "before_cut": 0,
+  "after_cut": 0,
+  "activity_flips": 0,
+  "observed_motion_seconds": 7.86,
+  "activity_flips_per_minute": 0.0,
+  "positive_render_serials": 0,
+  "positive_submissions": 0,
+  "gpu_issue_p95_ms": 0.1409,
+  "cpu_issue_p95_ms": 0.1234,
+  "poll_p95_ms": 20.2928,
+  "gpu_per_display_p95_ms": 0.0,
+  "gpu_per_source_p95_ms": 0.1262,
+  "display_interval_p95_ms": 8.4658,
+  "source_interval_p95_ms": null,
+  "cut_150": [
+    null,
+    null
+  ],
+  "low_positive": [],
+  "max_step_px": null,
+  "largest_steps": [],
+  "veto_66_first_zero": null,
+  "veto_66_delay_ms": null,
+  "veto_transition": {},
+  "invalid": 0,
+  "overflow": 0,
+  "unreturned": 0,
+  "hashes": {
+    "parallax-MH01-prefix.bag": "a9678a17a5b8ea9c71009565909331ec4f71e3a33d54a2242eee7fdee089fac6",
+    "parallax-EuRoC.yaml": "e793829fdd39cc45cf33d6002e79064a0253d8a36b8492b5e7b76d86aa20c297",
+    "MachineHall_180_SBS.mp4": "23d9177fc3104f99d2737d01a7dddf8a123ffe5d5cba8abd02efc1aadb7cbee9"
+  },
+  "pairs": {
+    "a": {
+      "changed_pixels": [
+        0,
+        0
+      ],
+      "center": [
+        [
+          16.07192,
+          -0.04131,
+          0.9383
+        ],
+        [
+          16.07192,
+          -0.04131,
+          0.9383
+        ]
+      ]
+    },
+    "b": {
+      "changed_pixels": [
+        0,
+        0
+      ],
+      "center": [
+        null,
+        null
+      ]
+    },
+    "c": {
+      "changed_pixels": [
+        0,
+        0
+      ],
+      "center": [
+        null,
+        null
+      ]
+    }
+  },
+  "synchronized_source_pairs": 160,
+  "positive_timing_p95_ms": {
+    "CpuMs": null,
+    "PrepareMs": null,
+    "MatchMs": null,
+    "FieldMs": null,
+    "gpuMs": null,
+    "issuedToPollMs": null
+  }
+}

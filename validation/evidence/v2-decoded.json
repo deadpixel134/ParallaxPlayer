@@ -1,0 +1,130 @@
+{
+  "fixture": "%TEMP%\\ParallaxPlayer-acceptance-v2-final",
+  "ffmpeg_libraries": {
+    "libavutil": [
+      60,
+      8,
+      100
+    ],
+    "libavcodec": [
+      62,
+      11,
+      100
+    ],
+    "libavformat": [
+      62,
+      3,
+      100
+    ],
+    "libavdevice": [
+      62,
+      1,
+      100
+    ],
+    "libavfilter": [
+      11,
+      4,
+      100
+    ],
+    "libswscale": [
+      9,
+      1,
+      100
+    ],
+    "libswresample": [
+      6,
+      1,
+      100
+    ]
+  },
+  "infinity": {
+    "decoded": 480,
+    "independent_samples": {
+      "far": 47,
+      "target": 31,
+      "occluder": 6,
+      "low_texture": 16
+    },
+    "cut_px": {
+      "149": 25,
+      "150": 35
+    },
+    "test_shift_px": 9,
+    "post_shift_far_px": [
+      -9
+    ],
+    "target_source_and_shifted_p95_degrees": [
+      8.75,
+      6.5
+    ]
+  },
+  "finite": {
+    "decoded": 480,
+    "independent_samples": {
+      "far": 47,
+      "target": 31,
+      "occluder": 6,
+      "low_texture": 16
+    },
+    "cut_px": {
+      "149": 16,
+      "150": 21
+    },
+    "test_shift_px": 9,
+    "post_shift_far_px": [
+      2
+    ],
+    "target_source_and_shifted_p95_degrees": [
+      5.25,
+      3.0
+    ]
+  },
+  "audio": [
+    {
+      "hz": 440,
+      "onset_error_ms_from_source_flash": [
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "hz": 880,
+      "onset_error_ms_from_source_flash": [
+        0.062,
+        0.062,
+        0.062,
+        0.062,
+        0.062,
+        0.062,
+        0.062,
+        0.062
+      ]
+    }
+  ],
+  "variants": "four variants decoded 120 frames each; corrupt file rejected",
+  "load": {
+    "frames_in_pts_grid": 36000,
+    "pts_dts_differ": 36000,
+    "packet_pts_inversions": 18000,
+    "video_bps": 68519312,
+    "software_seek_frames": [
+      0,
+      1,
+      59,
+      60,
+      236,
+      239,
+      240,
+      241,
+      18029,
+      35998
+    ],
+    "decoded_b_frame_samples": 4
+  }
+}

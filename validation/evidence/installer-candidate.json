@@ -1,0 +1,31 @@
+{
+  "version": "0.1.0",
+  "product": "Parallax Player",
+  "apphostSha256": "A81C7F4ADB31B4174983F30E2FAB90D0509DDF8F97D363A83D55EF678C8DF10A",
+  "playerAssemblySha256": "CF1AA5DD0EF0C76E5364CD01AD6AC50B05066CE98A0F64B249577674213DD3FC",
+  "reinstallExit": 0,
+  "installerSha256": "b86b634ebcfa6b5b18cc6f59c338b21a93f3a59e952de0203dc8bf85632eb07c",
+  "mediaSha256": "c13ed1c648faf2c48fcb1ec7b273ea9198615cb927d860b4e375c6efd73d00e0",
+  "nonemptyDirectoryExit": 5,
+  "existingInstallExit": 4,
+  "payloadHashesVerified": 235,
+  "comfortAbiExportsVerified": 4,
+  "display": {
+    "mode": "Flatscreen",
+    "xr": "Simulator",
+    "gpu": "D3D11",
+    "width": 984,
+    "height": 661,
+    "clockHz": 10000000
+  },
+  "firstSceneFrame": {
+    "ms": 542.8612,
+    "Position": 0,
+    "VideoPts": null,
+    "Width": 1440,
+    "Height": 720,
+    "Decoder": "d3d11va"
+  },
+  "totalSceneFrames": 403,
+  "uninstall": "registration and shortcut removed; unknown file preserved"
+}

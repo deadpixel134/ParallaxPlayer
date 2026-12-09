@@ -1,0 +1,30 @@
+Parallax Player Windows build inputs
+
+The included libmpv-2.dll version resource identifies the binary as
+v0.42.0-269-gafd386480, copyright 2000–2026 mpv/MPlayer/mplayer2 projects,
+distributed under GNU GPL version 2 or later. Its archive SHA-256 is
+d538b2fa4cb23cccbc8cacba2971c6d44ce3b04087503a72ea9eaf3a8fec256d.
+The extracted DLL SHA-256 is
+514c4f764d24c5c9633b8a90300c29da00e14aa4ecf19cce54decb2c7ff5326e.
+
+Media engine and build recipe
+https://github.com/mpv-player/mpv/tree/afd386480c
+https://github.com/shinchiro/mpv-winbuild-cmake/releases/tag/20261208
+https://github.com/shinchiro/mpv-winbuild-cmake
+
+StereoKit 0.3.11 and its native graphics and OpenXR dependencies
+https://github.com/StereoKit/StereoKit/tree/v0.3.11
+
+Vortice.Windows 3.8.3 and Vortice.Mathematics 2.1.0
+https://github.com/amerkoleci/Vortice.Windows/tree/9e609cb9439c9872aa1b339f177e40ec96f77239
+https://github.com/amerkoleci/Vortice.Mathematics/tree/fa05ec6dcba48f3f7331791da6dc7f3d866b2ad6
+
+SharpGen.Runtime and SharpGen.Runtime.COM 2.4.2-beta
+https://github.com/SharpGenTools/SharpGenTools/tree/6990bcafe124a4c22515ad19cee5a081da8db67b
+
+Microsoft .NET runtime, System.Drawing.Common and Microsoft.Win32.SystemEvents
+https://github.com/dotnet/dotnet
+https://github.com/dotnet/winforms
+
+Meta Quest Touch Plus controller tutorial renders, derived from the left and right WebXR profile models (MIT). Button highlighting added by ParallaxPlayer.
+https://github.com/immersive-web/webxr-input-profiles/tree/4484a05e30bcd43fe86bb4e06b7a707861a26796/packages/assets/profiles/meta-quest-touch-plus

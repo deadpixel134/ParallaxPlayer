@@ -1,0 +1,35 @@
+[
+  {
+    "case": "initial-paused",
+    "token": 1.0,
+    "status": 1.0,
+    "global720": 9.525,
+    "center720": 9.48706,
+    "peak720": 9.48706,
+    "coverage": 0.951458,
+    "max_tile_step720": 9.48706,
+    "gpu_ms": 0.311296
+  },
+  {
+    "case": "low-300",
+    "token": 2.0,
+    "status": 0.0,
+    "global720": 0.0,
+    "center720": 0.0,
+    "peak720": 0.0,
+    "coverage": 0.0,
+    "max_tile_step720": 9.48706,
+    "gpu_ms": 0.164352
+  },
+  {
+    "case": "low-301",
+    "token": 3.0,
+    "status": 0.0,
+    "global720": 0.0,
+    "center720": 0.0,
+    "peak720": 0.0,
+    "coverage": 0.0,
+    "max_tile_step720": 0.0,
+    "gpu_ms": 0.170272
+  }
+]
