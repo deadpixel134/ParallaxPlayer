@@ -30,8 +30,6 @@ Windows 64비트 PC, Meta Quest 헤드셋, PC에 저장한 영상 파일을 준�
 
 ![창 모서리 가리키기, 잡기, 끌기, 놓기의 네 단계](docs/window-resize.gif)
 
-[GIF에 사용한 호수 풍경 영상 받기](docs/evening-sail.mp4)
-
 ## 개발과 검증
 
 [플레이어와 PC 조작](player/README.md) · [보정 모듈](comfort/README.md) · [합성 시험 영상 만들기](validation/baseline.md) · [검증 기준](validation/criteria.md)
