@@ -13,7 +13,7 @@ Windows v0.2.16과 버전 코드 3을 대조할 때 재현된 차이를 수정�
 | 화면과 재생목록 | Android 썸네일을 240×154 영역에 비율을 유지해 그리고 자막의 빈 줄을 보존하도록 수정했다. Windows 시뮬레이터에서 컨트롤러 입력 32단계로 한글 자판 전환, ‘한글’ 조합, 자모 지우기, 저장, 창 닫기, 다시 열기와 저장한 목록 불러오기를 확인했다. Android에서는 한글 자판이 기본이다. |
 | 빌드·패키지 | Windows 및 Android Release 빌드, Windows 기록·라이브러리 테스트와 GLES 시차 보정 테스트가 통과했다. 최종 APK의 설치와 v3 서명, 네이티브 라이브러리 28개, 안내 이미지와 글꼴을 확인했다. |
 
-APK SHA-256은 `b8c54ae38980651887329b2b39339db6ce216369b8a2dfe15f369701c61019a7`이다. 서명 인증서 SHA-256은 `79c3f3b7b718f3ff84c4dc99ab84afb19b4b2301f8ad36db1b5b550fbaf3f511`이다. [버전 코드 4 다운로드](https://github.com/deadpixel134/ParallaxPlayer/releases/tag/v0.2.16-android.4)
+APK SHA-256은 `9222c7de0e48dc5cabbefb7008bab1187d112dfca576c0d33990b5e00c899bd7`이다. 서명 인증서 SHA-256은 `79c3f3b7b718f3ff84c4dc99ab84afb19b4b2301f8ad36db1b5b550fbaf3f511`이다. [버전 코드 4 다운로드](https://github.com/deadpixel134/ParallaxPlayer/releases/tag/v0.2.16-android.4)
 
 Quest·PICO 실착, 실제 NAS 로그인과 무선 SSDP 검색, 기기별 시스템 키보드, 하드웨어 디코딩과 프레임률은 이번 검증 범위에서 제외했다.
 
