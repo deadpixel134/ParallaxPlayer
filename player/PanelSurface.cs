@@ -137,9 +137,14 @@ internal sealed partial class PanelSurface
         welcomeResize = new(placements, "welcome");
 
         material.FaceCull = Cull.None;
+#if ANDROID
+        var font = Font.FromFile(PlayerFonts.Regular) ?? Default.Font;
+        var bold = Font.FromFile(PlayerFonts.Bold) ?? font;
+#else
         var windows = Environment.GetFolderPath(Environment.SpecialFolder.Fonts);
         var font = Font.FromFile(PlayerFonts.Regular, Path.Combine(windows, "malgun.ttf"), Path.Combine(windows, "segoeui.ttf")) ?? Default.Font;
         var bold = Font.FromFile(PlayerFonts.Bold, Path.Combine(windows, "malgunbd.ttf"), Path.Combine(windows, "malgun.ttf")) ?? font;
+#endif
         styles =
         [
             TextStyle.FromFont(bold, .035f, Color.White),
@@ -442,7 +447,7 @@ internal sealed partial class PanelSurface
     (string Title,string Format) FilmName(string file)
     {
         if (filmNames.TryGetValue(file,out var name)) return name;
-        string title=Path.GetFileNameWithoutExtension(file);
+        string title=Path.GetFileNameWithoutExtension(MediaLibrary.DisplayName(file));
         var suffix=System.Text.RegularExpressions.Regex.Match(title,
             @"(?i)[ _.-]+(?:VR)?(180|360)[ _.-]+(SBS|TB|LR|RL|OU|MONO)$",
             System.Text.RegularExpressions.RegexOptions.CultureInvariant);

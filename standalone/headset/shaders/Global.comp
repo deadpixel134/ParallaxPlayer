@@ -1,0 +1,298 @@
+#version 310 es
+#if defined(GL_EXT_control_flow_attributes)
+#extension GL_EXT_control_flow_attributes : require
+#define SPIRV_CROSS_FLATTEN [[flatten]]
+#define SPIRV_CROSS_BRANCH [[dont_flatten]]
+#define SPIRV_CROSS_UNROLL [[unroll]]
+#define SPIRV_CROSS_LOOP [[dont_unroll]]
+#else
+#define SPIRV_CROSS_FLATTEN
+#define SPIRV_CROSS_BRANCH
+#define SPIRV_CROSS_UNROLL
+#define SPIRV_CROSS_LOOP
+#endif
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+layout(binding = 0, std140) uniform Frame
+{
+    uint packing;
+    uint swapped;
+    uint fresh;
+    uint flags;
+    float dt;
+    float invWidth;
+    float invHeight;
+    float padding;
+    vec2 focusUV;
+    vec2 reserved;
+} _138;
+
+layout(binding = 0, rgba32f) uniform writeonly highp image2D state;
+layout(binding = 0) uniform highp sampler2D SPIRV_Cross_CombinedmatchesSPIRV_Cross_DummySampler;
+layout(binding = 2) uniform highp sampler2D SPIRV_Cross_CombinedpreviousSPIRV_Cross_DummySampler;
+layout(binding = 1) uniform highp sampler2D SPIRV_Cross_CombinedcurrentSPIRV_Cross_DummySampler;
+layout(binding = 3) uniform highp sampler2D SPIRV_Cross_CombinedoldStateSPIRV_Cross_DummySampler;
+
+shared uint focusVotes[64];
+shared uint central[32];
+shared uint farBins[32];
+shared uint zones[4];
+shared uint nearCount;
+shared uint farCount;
+shared uint oldSum[2];
+shared uint newSum[2];
+shared uint oldSq[2];
+shared uint newSq[2];
+shared uint product[2];
+shared uint changed[2];
+
+void main()
+{
+    do
+    {
+        focusVotes[gl_LocalInvocationIndex] = 0u;
+        if (gl_LocalInvocationIndex < 32u)
+        {
+            central[gl_LocalInvocationIndex] = 0u;
+            farBins[gl_LocalInvocationIndex] = 0u;
+        }
+        if (gl_LocalInvocationIndex < 4u)
+        {
+            zones[gl_LocalInvocationIndex] = 0u;
+        }
+        if (!(gl_LocalInvocationIndex != 0u))
+        {
+            farCount = 0u;
+            nearCount = 0u;
+        }
+        if (gl_LocalInvocationIndex < 2u)
+        {
+            changed[gl_LocalInvocationIndex] = 0u;
+            product[gl_LocalInvocationIndex] = 0u;
+            newSq[gl_LocalInvocationIndex] = 0u;
+            oldSq[gl_LocalInvocationIndex] = 0u;
+            newSum[gl_LocalInvocationIndex] = 0u;
+            oldSum[gl_LocalInvocationIndex] = 0u;
+        }
+        barrier();
+        for (uint _2193 = gl_LocalInvocationIndex; _2193 < 4800u; _2193 += 64u)
+        {
+            uvec2 _1279 = uvec2(_2193 % 80u, _2193 / 80u);
+            uvec2 _1173 = _1279;
+            vec2 _1286 = (vec2(_1279) + vec2(0.5)) * vec2(0.012500000186264514923095703125, 0.01666666753590106964111328125) + vec2(-0.5);
+            vec2 _1174 = _1286;
+            vec4 _1175 = texelFetch(SPIRV_Cross_CombinedmatchesSPIRV_Cross_DummySampler, ivec3(ivec2(_1279), 0).xy, 0);
+            vec2 _1176 = mix(_1286, ((_1286 + vec2(0.5)) - vec2(_1175.x * 0.001041666720993816852569580078125, 0.0)) - _138.focusUV, bvec2((_138.flags & 8u) != 0u));
+            if ((_138.flags & 16u) != 0u)
+            {
+                float _1329 = (_1175.z == (-2.0)) ? 0.0 : _1175.x;
+                float _1345 = length((((vec2(_1279) + vec2(0.5)) * vec2(0.012500000186264514923095703125, 0.01666666753590106964111328125) + (-vec2(_1329 * 0.001041666720993816852569580078125, 0.0))) - _138.focusUV) * vec2(10.5263156890869140625, 8.695652008056640625));
+                if ((_1345 < 1.0) && ((_1175.z > 0.300000011920928955078125) || (_1175.z == (-2.0))))
+                {
+                    int _1364 = int(roundEven((-_1329) * 0.16666667163372039794921875 + float(_1173.x)));
+                    vec4 _1181 = texelFetch(SPIRV_Cross_CombinedmatchesSPIRV_Cross_DummySampler, ivec3(clamp(_1364, 0, 79), int(_1173.y), 0).xy, 0);
+                    if (((_1364 >= 0) && (_1364 < 80)) && ((_1175.z == (-2.0)) ? (_1181.w == (-2.0)) : ((_1181.w > 0.300000011920928955078125) && (abs(_1181.y - _1329) < 2.0))))
+                    {
+                        uint _1416 = atomicAdd(focusVotes[clamp(int(roundEven(_1329)) + 31, 0, 62)], uint((_1345 < 0.5) ? 3 : 1));
+                    }
+                }
+            }
+            if (!((_138.flags & 16u) != 0u))
+            {
+                bool _1434 = (abs(_1176.x) < 0.05200000107288360595703125) && (abs(_1176.y) < 0.054999999701976776123046875);
+                bool _2246;
+                if ((_1434 && ((_138.flags & 8u) != 0u)) && (_1175.z > 0.3499999940395355224609375))
+                {
+                    int _1454 = int(roundEven((-_1175.x) * 0.16666667163372039794921875 + float(_1173.x)));
+                    vec4 _1185 = texelFetch(SPIRV_Cross_CombinedmatchesSPIRV_Cross_DummySampler, ivec3(clamp(_1454, 0, 79), int(_1173.y), 0).xy, 0);
+                    _2246 = (((_1454 >= 0) && (_1454 < 80)) && (_1185.w > 0.3499999940395355224609375)) && (abs(_1185.y - _1175.x) < 1.5);
+                }
+                else
+                {
+                    _2246 = _1434;
+                }
+                if ((_2246 && (_1175.z > 0.3499999940395355224609375)) && (_1175.x > 1.10000002384185791015625))
+                {
+                    uint _1505 = atomicAdd(central[clamp(int(roundEven(_1175.x)), 0, 31)], 1u);
+                    uint _1506 = atomicAdd(nearCount, 1u);
+                }
+                if (((abs(_1174.x) > 0.23999999463558197021484375) || (abs(_1174.y) > 0.300000011920928955078125)) && ((_1175.z > 0.5) || (_1175.z < 0.0)))
+                {
+                    uint _1540 = atomicAdd(farBins[uint((_1175.z < 0.0) ? 0 : clamp(int(floor(_1175.x * 2.0)), 0, 31))], 1u);
+                    uint _1541 = atomicAdd(farCount, 1u);
+                    uint _1561 = atomicAdd(zones[uint((abs(_1174.x) > abs(_1174.y)) ? int(_1174.x > 0.0) : ((_1174.y > 0.0) ? 3 : 2))], 1u);
+                }
+            }
+            ivec2 _1567 = (ivec2(_1279) * ivec2(6, 4)) + ivec2(3, 2);
+            uvec2 _1190 = uvec2(roundEven(vec2(texelFetch(SPIRV_Cross_CombinedpreviousSPIRV_Cross_DummySampler, ivec3(_1567, 0).xy, 0).xy) * 255.0));
+            uvec2 _1191 = uvec2(roundEven(vec2(texelFetch(SPIRV_Cross_CombinedcurrentSPIRV_Cross_DummySampler, ivec3(_1567, 0).xy, 0).xy) * 255.0));
+            uint _1614 = atomicAdd(oldSum[0u], _1190.x);
+            uint _1620 = atomicAdd(newSum[0u], _1191.x);
+            uint _1630 = atomicAdd(oldSq[0u], _1190.x * _1190.x);
+            uint _1640 = atomicAdd(newSq[0u], _1191.x * _1191.x);
+            uint _1650 = atomicAdd(product[0u], _1190.x * _1191.x);
+            if (abs(int(_1190.x) - int(_1191.x)) > 8)
+            {
+                uint _1665 = atomicAdd(changed[0u], 1u);
+            }
+            uint _2362 = atomicAdd(oldSum[1u], _1190.y);
+            uint _2366 = atomicAdd(newSum[1u], _1191.y);
+            uint _2373 = atomicAdd(oldSq[1u], _1190.y * _1190.y);
+            uint _2380 = atomicAdd(newSq[1u], _1191.y * _1191.y);
+            uint _2387 = atomicAdd(product[1u], _1190.y * _1191.y);
+            if (abs(int(_1190.y) - int(_1191.y)) > 8)
+            {
+                uint _2399 = atomicAdd(changed[1u], 1u);
+            }
+        }
+        barrier();
+        if (!(gl_LocalInvocationIndex != 0u))
+        {
+            bool _2351 = (false || (((!(_138.fresh != 0u)) && (float(changed[0u]) > 1200.0)) && ((((-float(oldSum[0u])) * (float(newSum[0u]) * 0.00020833333837799727916717529296875) + float(product[0u])) < (0.5 * sqrt(max(0.0, (-float(oldSum[0u])) * (float(oldSum[0u]) * 0.00020833333837799727916717529296875) + float(oldSq[0u])) * max(0.0, (-float(newSum[0u])) * (float(newSum[0u]) * 0.00020833333837799727916717529296875) + float(newSq[0u]))))) || (abs(float(oldSum[0u]) - float(newSum[0u])) > 96000.0)))) || (((!(_138.fresh != 0u)) && (float(changed[1u]) > 1200.0)) && ((((-float(oldSum[1u])) * (float(newSum[1u]) * 0.00020833333837799727916717529296875) + float(product[1u])) < (0.5 * sqrt(max(0.0, (-float(oldSum[1u])) * (float(oldSum[1u]) * 0.00020833333837799727916717529296875) + float(oldSq[1u])) * max(0.0, (-float(newSum[1u])) * (float(newSum[1u]) * 0.00020833333837799727916717529296875) + float(newSq[1u]))))) || (abs(float(oldSum[1u]) - float(newSum[1u])) > 96000.0)));
+            if ((_138.flags & 16u) != 0u)
+            {
+                uint _2229;
+                uint _2234;
+                _2234 = 0u;
+                _2229 = 31u;
+                uint _1787;
+                uint _2265;
+                uint _2274;
+                SPIRV_CROSS_LOOP
+                for (uint _2228 = 0u, _2243 = 0u; _2228 < 63u; _2243 = _2274, _2234 = _1787, _2229 = _2265, _2228++)
+                {
+                    _1787 = _2234 + focusVotes[_2228];
+                    uint _1791 = focusVotes[_2228] * 2u;
+                    uint _2239;
+                    if (_2228 > 0u)
+                    {
+                        _2239 = _1791 + focusVotes[_2228 - 1u];
+                    }
+                    else
+                    {
+                        _2239 = _1791;
+                    }
+                    uint _2240;
+                    if (_2228 < 62u)
+                    {
+                        _2240 = _2239 + focusVotes[_2228 + 1u];
+                    }
+                    else
+                    {
+                        _2240 = _2239;
+                    }
+                    if (_2240 > _2243)
+                    {
+                        _2274 = _2240;
+                        _2265 = _2228;
+                    }
+                    else
+                    {
+                        _2274 = _2243;
+                        _2265 = _2229;
+                    }
+                }
+                int _1826 = max(0, (int(_2229) - 2));
+                uint _2232;
+                float _2235;
+                _2235 = 0.0;
+                _2232 = 0u;
+                uint _1840;
+                float _1850;
+                for (int _2230 = _1826; _2230 <= min(62, (int(_2229) + 2)); _2235 = _1850, _2232 = _1840, _2230++)
+                {
+                    _1840 = _2232 + focusVotes[_2230];
+                    _1850 = (float(_2230) - 31.0) * float(focusVotes[_2230]) + _2235;
+                }
+                bool _1863 = (_2232 >= 6u) && (float(_2232) >= (float(_2234) * 0.37999999523162841796875));
+                float _1870 = _1863 ? (_2235 / float(max(1u, _2232))) : 0.0;
+                imageStore(state, ivec2(uvec2(0u)), vec4(_1870, _1870, float(_2232) / float(max(1u, _2234)), _2351 ? 2.0 : float(_1863)));
+                break;
+            }
+            uint _2202;
+            uint _2209;
+            _2209 = 0u;
+            _2202 = 0u;
+            uint _2257;
+            uint _2261;
+            for (uint _2195 = 1u; _2195 < 31u; _2209 = _2261, _2202 = _2257, _2195++)
+            {
+                uint _1905 = (central[_2195 - 1u] + (2u * central[_2195])) + central[_2195 + 1u];
+                if (_1905 > _2202)
+                {
+                    _2261 = _2195;
+                    _2257 = _1905;
+                }
+                else
+                {
+                    _2261 = _2209;
+                    _2257 = _2202;
+                }
+            }
+            uint _2196;
+            _2196 = 0u;
+            uint _1926;
+            SPIRV_CROSS_LOOP
+            for (uint _2197 = 0u; _2196 < 31u; _2197 = _1926, _2196++)
+            {
+                _1926 = _2197 + farBins[_2196];
+                if (_1926 >= max(1u, (farCount / 20u)))
+                {
+                    break;
+                }
+            }
+            uint _2203;
+            _2203 = 0u;
+            uint _2259;
+            for (uint _2198 = 1u; _2198 < 31u; _2203 = _2259, _2198++)
+            {
+                if (abs(int(_2198) - int(_2209)) > 2)
+                {
+                    _2259 = max(_2203, ((central[_2198 - 1u] + (2u * central[_2198])) + central[_2198 + 1u]));
+                }
+                else
+                {
+                    _2259 = _2203;
+                }
+            }
+            float _1983 = clamp(((-0.60000002384185791015625) * float(_2203) + float(_2202)) / max(1.0, 2.0 * float(nearCount)), 0.0, 1.0);
+            vec4 _1218 = texelFetch(SPIRV_Cross_CombinedoldStateSPIRV_Cross_DummySampler, ivec2(0), 0);
+            bool _1999 = (!(_138.fresh != 0u)) && ((_1218.w == 1.0) || (_1218.w == 3.0));
+            bool _2011 = min(min(zones[0], zones[1]), min(zones[2], zones[3])) >= 30u;
+            bool _2024 = (nearCount >= (_1999 ? 4u : 5u)) && (float(_2202) >= (float(nearCount) * (_1999 ? 0.769999980926513671875 : 0.85000002384185791015625)));
+            float _2031 = _2011 ? max(0.0, float(_2196) * 0.5 + (-0.64999997615814208984375)) : 0.0;
+            bool _2046 = (((((_138.flags & 8u) != 0u) && (_2031 <= 0.0)) && _2024) && (_2209 >= 3u)) && (_1983 >= 0.4799999892711639404296875);
+            float _2216;
+            if (_2046)
+            {
+                _2216 = min(3.0, 0.3499999940395355224609375 * (float(_2209) - 1.0));
+            }
+            else
+            {
+                _2216 = _2031;
+            }
+            float _2222;
+            if ((!(_138.fresh != 0u)) && (!_2351))
+            {
+                _2222 = min(_2216, 48.0 * _138.dt + _1218.z);
+            }
+            else
+            {
+                _2222 = _2216;
+            }
+            float _2113 = (((_2011 || _2046) && _2024) && (!(((_138.flags & 4u) != 0u) && (!((_138.flags & 2u) != 0u))))) ? min((0.839999973773956298828125 * (((_138.flags & 8u) != 0u) ? max(0.0, (float(_2209) - (_2011 ? (float(_2196) * 0.5) : 0.0)) - 1.0) : float(_2209))) * smoothstep(0.2800000011920928955078125, 0.660000026226043701171875, _1983), 9.0) : 0.0;
+            float _2119 = (_138.fresh != 0u) ? 0.0 : _1218.x;
+            float _2223;
+            if (((!(_138.fresh != 0u)) && (!((_138.flags & 2u) != 0u))) && (_1218.z <= 0.0))
+            {
+                _2223 = 0.0;
+            }
+            else
+            {
+                _2223 = ((_2351 || (!(nearCount != 0u))) || ((_138.fresh != 0u) && (!((_138.flags & 2u) != 0u)))) ? 0.0 : min(((_138.flags & 2u) != 0u) ? _2113 : clamp(_2113, _2119 - min(1.10000002384185791015625, 72.0 * _138.dt), _2119 + min(0.75, 42.0 * _138.dt)), _2222);
+            }
+            imageStore(state, ivec2(uvec2(0u)), vec4(_2223, min(_2113, _2222), _2222, float(_2351 ? 2 : ((_2113 > 0.0) ? (_2046 ? 3 : 1) : 0))));
+        }
+        break;
+    } while(false);
+}

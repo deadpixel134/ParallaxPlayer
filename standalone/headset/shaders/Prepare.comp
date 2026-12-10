@@ -1,0 +1,39 @@
+#version 310 es
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+
+layout(binding = 0, std140) uniform Frame
+{
+    uint packing;
+    uint swapped;
+    uint fresh;
+    uint flags;
+    float dt;
+    float invWidth;
+    float invHeight;
+    float padding;
+    vec2 focusUV;
+    vec2 reserved;
+} _23;
+
+layout(binding = 0, rgba32f) uniform writeonly highp image2D thumb;
+layout(binding = 0) uniform highp sampler2D SPIRV_Cross_CombinedmovielinearClamp;
+
+void main()
+{
+    uvec2 _179 = uvec2(gl_GlobalInvocationID.xy);
+    vec2 _194 = vec2(_179) + vec2(0.5);
+    vec2 _184 = vec2(0.000583333312533795833587646484375, 0.00116666662506759166717529296875);
+    vec2 _238 = mix(vec2(1.0, 0.5), vec2(0.5, 1.0), bvec2(_23.packing == 1u));
+    vec2 _258 = clamp(_194 * vec2(0.00208333344198763370513916015625, 0.0041666668839752674102783203125) + vec2(-0.000583333312533795833587646484375, -0.00116666662506759166717529296875), (vec2(_23.invWidth, _23.invHeight) * 0.5) / _238, vec2(1.0) - ((vec2(_23.invWidth, _23.invHeight) * 0.5) / _238));
+    vec2 _283 = vec2(dot(textureLod(SPIRV_Cross_CombinedmovielinearClamp, _258 * _238, 0.0).xyz, vec3(0.2125999927520751953125, 0.715200006961822509765625, 0.072200000286102294921875)), dot(textureLod(SPIRV_Cross_CombinedmovielinearClamp, (_258 * _238 + vec2(1.0)) - _238, 0.0).xyz, vec3(0.2125999927520751953125, 0.715200006961822509765625, 0.072200000286102294921875)));
+    vec2 _301 = mix(vec2(1.0, 0.5), vec2(0.5, 1.0), bvec2(_23.packing == 1u));
+    vec2 _321 = clamp(_194 * vec2(0.00208333344198763370513916015625, 0.0041666668839752674102783203125) + vec2(0.000583333312533795833587646484375, 0.00116666662506759166717529296875), (vec2(_23.invWidth, _23.invHeight) * 0.5) / _301, vec2(1.0) - ((vec2(_23.invWidth, _23.invHeight) * 0.5) / _301));
+    vec2 _346 = vec2(dot(textureLod(SPIRV_Cross_CombinedmovielinearClamp, _321 * _301, 0.0).xyz, vec3(0.2125999927520751953125, 0.715200006961822509765625, 0.072200000286102294921875)), dot(textureLod(SPIRV_Cross_CombinedmovielinearClamp, (_321 * _301 + vec2(1.0)) - _301, 0.0).xyz, vec3(0.2125999927520751953125, 0.715200006961822509765625, 0.072200000286102294921875)));
+    vec2 _364 = mix(vec2(1.0, 0.5), vec2(0.5, 1.0), bvec2(_23.packing == 1u));
+    vec2 _384 = clamp(_194 * vec2(0.00208333344198763370513916015625, 0.0041666668839752674102783203125) + vec2(_184.x, -_184.y), (vec2(_23.invWidth, _23.invHeight) * 0.5) / _364, vec2(1.0) - ((vec2(_23.invWidth, _23.invHeight) * 0.5) / _364));
+    vec2 _409 = vec2(dot(textureLod(SPIRV_Cross_CombinedmovielinearClamp, _384 * _364, 0.0).xyz, vec3(0.2125999927520751953125, 0.715200006961822509765625, 0.072200000286102294921875)), dot(textureLod(SPIRV_Cross_CombinedmovielinearClamp, (_384 * _364 + vec2(1.0)) - _364, 0.0).xyz, vec3(0.2125999927520751953125, 0.715200006961822509765625, 0.072200000286102294921875)));
+    vec2 _427 = mix(vec2(1.0, 0.5), vec2(0.5, 1.0), bvec2(_23.packing == 1u));
+    vec2 _447 = clamp(_194 * vec2(0.00208333344198763370513916015625, 0.0041666668839752674102783203125) + vec2(-_184.x, _184.y), (vec2(_23.invWidth, _23.invHeight) * 0.5) / _427, vec2(1.0) - ((vec2(_23.invWidth, _23.invHeight) * 0.5) / _427));
+    vec2 _472 = vec2(dot(textureLod(SPIRV_Cross_CombinedmovielinearClamp, _447 * _427, 0.0).xyz, vec3(0.2125999927520751953125, 0.715200006961822509765625, 0.072200000286102294921875)), dot(textureLod(SPIRV_Cross_CombinedmovielinearClamp, (_447 * _427 + vec2(1.0)) - _427, 0.0).xyz, vec3(0.2125999927520751953125, 0.715200006961822509765625, 0.072200000286102294921875)));
+    imageStore(thumb, ivec2(_179), ((((mix(_283, _283.yx, bvec2(_23.swapped != 0u)) + mix(_346, _346.yx, bvec2(_23.swapped != 0u))) + mix(_409, _409.yx, bvec2(_23.swapped != 0u))) + mix(_472, _472.yx, bvec2(_23.swapped != 0u))) * 0.25).xyyy);
+}

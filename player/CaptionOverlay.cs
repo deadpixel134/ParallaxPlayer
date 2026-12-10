@@ -1,7 +1,9 @@
+#if !ANDROID
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Drawing.Text;
 using System.Runtime.InteropServices;
+#endif
 using StereoKit;
 
 namespace ParallaxPlayer;
@@ -22,6 +24,9 @@ internal sealed class CaptionOverlay
     }
     static byte[] Rasterize(string text)
     {
+#if ANDROID
+        return AndroidArtwork.Caption(text,Width,Height);
+#else
         using var bitmap=new Bitmap(Width,Height,PixelFormat.Format32bppArgb);
         using(var g=Graphics.FromImage(bitmap))
         using(var fmt=new StringFormat { Alignment=StringAlignment.Center,LineAlignment=StringAlignment.Center,Trimming=StringTrimming.EllipsisCharacter })
@@ -48,6 +53,7 @@ internal sealed class CaptionOverlay
             return pixels;
         }
         finally {bitmap.UnlockBits(bits);}
+#endif
     }
     public void Draw(string caption,Pose camera,float distance,RenderList? target=null)
     {

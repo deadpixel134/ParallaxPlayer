@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>29</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <ApplicationId>dev.parallax.player</ApplicationId>
+    <ApplicationVersion>4</ApplicationVersion>
+    <ApplicationDisplayVersion>0.2.16</ApplicationDisplayVersion>
+    <RuntimeIdentifier>android-arm64</RuntimeIdentifier>
+    <AndroidPackageFormats>apk</AndroidPackageFormats>
+    <PublishTrimmed>false</PublishTrimmed>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <SKBuildShaderCode>false</SKBuildShaderCode>
+
+    <NativeInputs Condition="'$(NativeInputs)'==''">../.work/headset</NativeInputs>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="StereoKit" Version="[0.3.11]" ExcludeAssets="build;buildTransitive;native" />
+
+    <PackageReference Include="SMBLibrary" Version="[1.5.8.1]" />
+    <Compile Include="../../player/*.cs" Exclude="../../player/Desktop*.cs;../../player/Program.cs;../../player/AssemblyInfo.cs;../../player/ComfortPlugin.cs;../../player/FixtureMarker.cs;../../player/WindowsRecycleBin.cs;../../player/PlayerFonts.cs;../../player/VideoTexture.cs" />
+    <AndroidNativeLibrary Include="$(NativeInputs)/arm64-v8a/*.so" Abi="arm64-v8a"/>
+    <AndroidAsset Include="$(NativeInputs)/video.hlsl.sks" Link="video.hlsl.sks"/>
+    <AndroidAsset Include="../../player/Assets/Tutorial/*.jpg" Link="Tutorial/%(Filename)%(Extension)"/>
+    <AndroidAsset Include="../../player/Assets/Fonts/*.ttf" Link="%(Filename)%(Extension)"/>
+    <AndroidAsset Include="../../player/Notices/ParallaxPlayer-GPL-3.0.txt;../../player/Notices/Pretendard-OFL.txt;../../player/Notices/StereoKit-LICENSE.txt;../../player/Notices/dotnet-LICENSE.txt;../../player/Notices/mpv-Copyright.txt;../../player/Notices/mpv-LICENSE.GPL;../../player/Notices/WebXR-input-profiles-LICENSE.txt;Notices/*.txt" Link="Notices/%(Filename)%(Extension)"/>
+  </ItemGroup>
+</Project>

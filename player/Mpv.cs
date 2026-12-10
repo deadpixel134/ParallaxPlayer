@@ -5,7 +5,11 @@ namespace ParallaxPlayer;
 
 internal static unsafe class Mpv
 {
-    private const string Dll = "libmpv-2";
+    #if ANDROID
+    internal const string Dll = "mpv";
+#else
+    internal const string Dll = "libmpv-2";
+#endif
     [StructLayout(LayoutKind.Sequential)] internal struct Param(int type, void* data)
     {
         public int Type = type;
@@ -48,6 +52,9 @@ internal static unsafe class Mpv
     }
     internal static void Command(nint core, params string[] words)
     {
+#if ANDROID
+        if(words.Length>1 && words[0]=="loadfile") words[1]=HeadsetSources.PlaybackPath(words[1]);
+#endif
         nint* args = stackalloc nint[words.Length + 1];
         args[words.Length] = 0;
         for (int i = 0; i < words.Length; i++) args[i] = Marshal.StringToCoTaskMemUTF8(words[i]);

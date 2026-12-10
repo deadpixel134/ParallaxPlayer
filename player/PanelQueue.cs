@@ -11,7 +11,9 @@ internal sealed partial class Panel
     int queuePage, savedPage, trashPage;
     Guid? queueFocus;
     string playlistName = "";
-    bool replaceSuggestedName;
+    bool replaceSuggestedName, shifted;
+    bool koreanKeys = OperatingSystem.IsAndroid();
+    string nameStrokes = "", namePrefix = "";
     MediaLibrary.RecycleConfirmation? trashConfirmation;
     Task<bool>? playlistWork;
     Task<int>? appendWork;
@@ -40,7 +42,7 @@ internal sealed partial class Panel
             var entry = visible[index];
             bool active = player.CurrentQueueId == entry.Id;
             surface.QueueRow($"queue-entry-{index}", queuePage * QueuePageSize + index + 1,
-                Path.GetFileName(entry.Path), x, top + 187 + index * 80, w, queueFocus == entry.Id, active, thumbnails.Find(entry.Path),
+                MediaLibrary.DisplayName(entry.Path), x, top + 187 + index * 80, w, queueFocus == entry.Id, active, thumbnails.Find(entry.Path),
                 () => queueFocus = entry.Id);
         }
         if (queue.Count == 0)
@@ -81,7 +83,7 @@ internal sealed partial class Panel
         surface.Navigation("tab-folder",Symbols.Folder,"파일 탐색기",nav + 14,ny + 116,surface.NavWidth - 28,libraryTab==LibraryTab.Folder,() => SetLibraryTab(LibraryTab.Folder));
         surface.Navigation("tab-recent",Symbols.Recent,"최근 영상",nav + 14,ny + 188,surface.NavWidth - 28,libraryTab==LibraryTab.Recent,() => SetLibraryTab(LibraryTab.Recent));
         surface.Navigation("tab-favorites",Symbols.Star,"즐겨찾기",nav + 14,ny + 260,surface.NavWidth - 28,libraryTab==LibraryTab.Favorites,() => SetLibraryTab(LibraryTab.Favorites));
-        surface.Navigation("drives",Symbols.Drives,"내 PC",nav + 14,ny + 332,surface.NavWidth - 28,false,() => OpenDrives(player.Library));
+        surface.Navigation("drives",Symbols.Drives,StorageHome,nav + 14,ny + 332,surface.NavWidth - 28,false,() => OpenDrives(player.Library));
         surface.Rule(nav + 26,ny + 418,244);
         surface.Text("저장한 재생목록",nav + 26,ny + 452,surface.NavWidth - 51,Small);
         var saved = store.Saved;
@@ -131,6 +133,7 @@ internal sealed partial class Panel
         while (saved.Contains($"재생 목록 {number}", StringComparer.OrdinalIgnoreCase)) number++;
         playlistName = $"재생 목록 {number}";
         replaceSuggestedName = true;
+        nameStrokes = ""; shifted = false;
         queueStatus = "";
         Input.TextReset();
         Go(Page.QueueName);
@@ -142,17 +145,14 @@ internal sealed partial class Panel
         surface.Button("back", "취소", 690, 24, 195, 52, () => Go(Page.Files));
         for (char character = Input.TextConsume(); character != '\0'; character = Input.TextConsume())
         {
-            if (char.IsControl(character) || playlistName.Length >= 75) continue;
-            if (replaceSuggestedName) playlistName = "";
-            replaceSuggestedName = false;
-            playlistName += character;
+            if (!char.IsControl(character)) TypeName(character,false);
         }
         if (Input.Key(Key.Backspace).IsJustActive() && playlistName.Length > 0)
             RemoveNameCharacter();
         surface.Text("같은 이름을 피해서 원하는 이름으로 저장하세요.", 35, 133, 850, Body);
         surface.Text(playlistName.Length == 0 ? "이름 입력" : playlistName, 35, 196, 850, Body);
         surface.Rule(35, 223, 850);
-        surface.Button("queue-keyboard", "키보드 열기", 35, 246, 241, 58, () =>
+        surface.Button("queue-keyboard", "시스템 키보드", 35, 246, 241, 58, () =>
             Platform.KeyboardShow(true, TextContext.Text));
         surface.Button("queue-save", "저장", 293, 246, 200, 58, () =>
         {
@@ -167,31 +167,61 @@ internal sealed partial class Panel
             Go(Page.Files);
         }, playlistName.Trim().Length == 0 ? Normal : Primary);
         surface.Text(queueStatus, 522, 273, 640, Small, warning: true);
-        string[] keys = ["1234567890", "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
+        string[] keys = koreanKeys
+            ? ["1234567890", shifted ? "ㅃㅉㄸㄲㅆㅛㅕㅑㅒㅖ" : "ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ", "ㅁㄴㅇㄹㅎㅗㅓㅏㅣ", "ㅋㅌㅊㅍㅠㅜㅡ"]
+            : ["1234567890", "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
         for (int row = 0; row < keys.Length; row++)
         {
             for (int column = 0; column < keys[row].Length; column++)
             {
                 char key = keys[row][column];
+                bool rowIsLetter = row > 0;
                 surface.Button($"name-letter-{key}", key.ToString(), 35 + column * 105, 337 + row * 68, 92, 59, () =>
                 {
-                    if (replaceSuggestedName) playlistName = "";
-                    replaceSuggestedName = false;
-                    if (playlistName.Length < 75) playlistName += key;
+                    TypeName(key,koreanKeys && rowIsLetter);
+                    shifted=false;
                 });
             }
         }
-        surface.Button("name-space", "띄어쓰기", 35, 615, 251, 58, () =>
+        surface.Button("name-space", "띄어쓰기", 35, 615, 210, 58, () => TypeName(' ',false));
+        surface.Button("name-backspace", "지우기", 260, 615, 190, 58, RemoveNameCharacter);
+        surface.Button("name-language", koreanKeys ? "영문" : "한글", 465, 615, 175, 58, () =>
         {
-            if (playlistName.Length is > 0 and < 75) playlistName += " ";
-            replaceSuggestedName = false;
+            koreanKeys=!koreanKeys; shifted=false; nameStrokes="";
         });
-        surface.Button("name-backspace", "한 글자 지우기", 301, 615, 272, 58, RemoveNameCharacter);
+        if(koreanKeys)
+            surface.Button("name-shift","쌍자음 · ㅒㅖ",655,615,265,58,() => shifted=!shifted,shifted?Primary:Normal);
+    }
+
+    void TypeName(char key,bool compose)
+    {
+        string current=replaceSuggestedName ? "" : playlistName;
+        if(compose)
+        {
+            if(nameStrokes.Length==0) namePrefix=current;
+            string candidate=namePrefix+HangulComposer.Compose(nameStrokes+key);
+            if(candidate.Length>75) return;
+            nameStrokes+=key;
+            playlistName=candidate;
+        }
+        else
+        {
+            if(current.Length>=75) return;
+            nameStrokes="";
+            playlistName=current+key;
+        }
+        replaceSuggestedName=false;
     }
 
     void RemoveNameCharacter()
     {
         if (playlistName.Length == 0) return;
+        if (nameStrokes.Length>0)
+        {
+            nameStrokes=nameStrokes[..^1];
+            playlistName=namePrefix+HangulComposer.Compose(nameStrokes);
+            return;
+        }
         var elements = System.Globalization.StringInfo.ParseCombiningCharacters(playlistName);
         playlistName = playlistName[..elements[^1]];
         replaceSuggestedName = false;

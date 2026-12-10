@@ -6,7 +6,12 @@ namespace ParallaxPlayer;
 
 internal sealed class NativeComfort : IPlayerComfort
 {
+#if ANDROID
+    const string Library="headset";
+#else
     const string Library="parallax_comfort.dll";
+
+#endif
     [StructLayout(LayoutKind.Sequential)]
     struct Stats
     {
@@ -45,7 +50,13 @@ internal sealed class NativeComfort : IPlayerComfort
     public NativeComfort(Action<string,object>? trace)
     {
         this.trace=trace;
-        Marshal.ThrowExceptionForHR(pc_gpu_create(Backend.D3D11.D3DDevice,out context));
+        Marshal.ThrowExceptionForHR(pc_gpu_create(
+#if ANDROID
+            0,
+#else
+            Backend.D3D11.D3DDevice,
+#endif
+            out context));
     }
 
     public void Reset()

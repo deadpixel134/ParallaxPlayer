@@ -1,8 +1,10 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using StereoKit;
+#if !ANDROID
 using Vortice.Direct3D11;
 using Vortice.DXGI;
+#endif
 
 namespace ParallaxPlayer;
 
@@ -64,6 +66,7 @@ internal sealed class ComfortResponse
     }
 }
 
+#if !ANDROID
 internal sealed class ComfortPipeline : IPlayerComfort
 {
     public string Status {get;private set;}="Analyzing";
@@ -186,3 +189,5 @@ internal sealed class ComfortPipeline : IPlayerComfort
         device.Dispose(); // owns the cached ImmediateContext
     }
 }
+
+#endif

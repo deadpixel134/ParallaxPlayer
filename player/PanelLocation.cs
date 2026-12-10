@@ -21,7 +21,13 @@ internal sealed partial class Panel
             for (var dir = new DirectoryInfo(path); dir is not null; dir = dir.Parent)
             {
                 string label = dir.Parent is null ? dir.FullName.Replace('\\', '/') : dir.Name;
+#if ANDROID
+                label = HeadsetSources.DisplayName(dir.FullName, label);
+#endif
                 ancestors.Push(new(label, dir.FullName, surface.TextWidth(label, Small) + 16));
+#if ANDROID
+                if (HeadsetSources.IsRoot(dir.FullName)) break;
+#endif
             }
             breadcrumb = ancestors.ToArray();
             breadcrumbPath = path;

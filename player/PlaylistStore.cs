@@ -185,6 +185,9 @@ internal sealed class QueuePlayback(PlaylistStore playlists, Func<string, FileAt
 
     static FileAttributes InspectFile(string path)
     {
+#if ANDROID
+        if(HeadsetSources.IsNetwork(path))return HeadsetSources.Inspect(path);
+#endif
         var attributes = File.GetAttributes(path);
         if ((attributes & FileAttributes.Directory) != 0) return attributes;
         using var handle = File.OpenHandle(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);

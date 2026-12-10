@@ -90,9 +90,16 @@ internal sealed partial class PanelSurface
     {
         if (!guideImages.TryGetValue(name,out var mat))
         {
-            var path = Path.Combine(AppContext.BaseDirectory,"Assets","Tutorial",name+".jpg");
+#if ANDROID
+            using var asset = MainActivity.Current.Assets!.Open("Tutorial/"+name+".jpg");
+            using var buffer = new MemoryStream();
+            asset.CopyTo(buffer);
+            byte[] bytes = buffer.ToArray();
+#else
+            byte[] bytes = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Assets","Tutorial",name+".jpg"));
+#endif
             var tex = new Tex(TexType.Image,TexFormat.Rgba32);
-            tex.SetMemory(File.ReadAllBytes(path),sRGBData:true,blocking:true);
+            tex.SetMemory(bytes,sRGBData:true,blocking:true);
             mat = Material.Unlit.Copy();
             mat.SetTexture("diffuse",tex);
             guideImages[name] = mat;

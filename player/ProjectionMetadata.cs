@@ -7,10 +7,15 @@ namespace ParallaxPlayer;
 // seeking. Ignore noncanonical crops/poses instead of treating a mesh as equirectangular.
 internal static class ProjectionMetadata
 {
-    internal static FormatHint Read(string path)
+    internal static FormatHint Read(string path,CancellationToken cancel=default)
     {
+#if ANDROID
+        using var file = HeadsetSources.OpenMetadata(path,cancel);
+        if(file==null) return default;
+#else
         using var file =
             new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+#endif
         try
         {
             int budget = 8192;

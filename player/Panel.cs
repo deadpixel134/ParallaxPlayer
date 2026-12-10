@@ -6,6 +6,11 @@ namespace ParallaxPlayer;
 
 internal sealed partial class Panel(bool browseOnStart, WindowPlacements placements, string profile)
 {
+#if ANDROID
+    const string StorageHome = "헤드셋 저장소";
+#else
+    const string StorageHome = "내 PC";
+#endif
     enum Page { Player, Files, PageJump, FileName, QueueName, Trash, ClearRecent, Options, View, Tracks, ExplorerSettings, Controls, Help }
 
     readonly PanelSurface surface = new(placements);
@@ -317,7 +322,7 @@ internal sealed partial class Panel(bool browseOnStart, WindowPlacements placeme
         controls.IconButton("hide", TransportIcon.Hide, "조작 바 접기", 827, 169, 66, 48, () => player.Execute("panel", "off"));
         controls.Tool("previous-file", Symbols.Prev, "이전 파일", 24, 168, () => player.Execute("previous-file"), size: 50);
         controls.Tool("next-file", Symbols.Next, "다음 파일", 80, 168, () => player.Execute("next-file"), size: 50);
-        controls.Text(Path.GetFileName(media.Path), 146, 194, 451, Small);
+        controls.Text(MediaLibrary.DisplayName(media.Path), 146, 194, 451, Small);
         string status = media.Ended ? "재생 완료" : media.Paused ? "일시정지" : "재생 중";
         controls.Text(status, 608, 194, 202, Small, right: true);
         double shown = media.Position;
@@ -378,7 +383,7 @@ internal sealed partial class Panel(bool browseOnStart, WindowPlacements placeme
         surface.Rule(35,254,616);
         surface.Text("파일",709,222,476,Section);
         surface.Rule(709,254,476);
-        surface.Text(Path.GetFileName(state.Media.Path),709,300,476,Small);
+        surface.Text(MediaLibrary.DisplayName(state.Media.Path),709,300,476,Small);
         surface.Button("files","다른 파일 열기",709,341,231,61,() => OpenBrowser(player,state.Media));
         surface.Button("close","영상 닫기",953,341,232,61,state.Media.Loaded ? () =>
         {
@@ -413,7 +418,7 @@ internal sealed partial class Panel(bool browseOnStart, WindowPlacements placeme
         if (media.Status == "Error" && retryingGeneration is null)
         {
             surface.Text("영상을 열 수 없습니다", 35, 148, 850, Title, warning: true);
-            surface.Text(Path.GetFileName(media.Path), 35, 197, 850, Body);
+            surface.Text(MediaLibrary.DisplayName(media.Path), 35, 197, 850, Body);
             surface.Text(MediaError(media.Error), 35, 237, 850, Small);
             surface.Button("retry", "다시 시도", 35, 295, 249, 65, () =>
             {
@@ -425,7 +430,7 @@ internal sealed partial class Panel(bool browseOnStart, WindowPlacements placeme
         else if (media.Status == "Opening" || media.Path.Length > 0)
         {
             surface.Text(retryingGeneration is null ? "영상을 여는 중" : "영상을 다시 여는 중", 35, 148, 850, Title);
-            surface.Text(Path.GetFileName(media.Path), 35, 201, 850, Body);
+            surface.Text(MediaLibrary.DisplayName(media.Path), 35, 201, 850, Body);
             surface.Button("files", "다른 파일 열기", 35, 266, 268, 65, () => OpenBrowser(player, media));
         }
         else

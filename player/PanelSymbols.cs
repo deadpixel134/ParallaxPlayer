@@ -16,7 +16,11 @@ internal sealed partial class PanelSurface
     static readonly Color Rail = Rgb(PlayerPalette.Rail), QueueSurface = Rgb(PlayerPalette.Panel), FolderSlate = Rgb(PlayerPalette.Selection);
     readonly Dictionary<(int W, int H, int R), Mesh> roundedMeshes = [];
     readonly TextStyle symbolStyle = TextStyle.FromFont(
+#if ANDROID
+        Default.Font,
+#else
         Font.FromFile(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), "segmdl2.ttf")) ?? Default.Font,
+#endif
         .026f, Color.White);
     readonly Dictionary<char, Material?> iconMaterials = [];
 
@@ -60,6 +64,9 @@ internal sealed partial class PanelSurface
     static Material? MakeIcon(char glyph)
     {
         // Center the visible outline. Font advances and baselines include asymmetric whitespace.
+#if ANDROID
+        return AndroidArtwork.Icon(glyph);
+#else
         using var family = new System.Drawing.FontFamily("Segoe MDL2 Assets");
         using var path = new System.Drawing.Drawing2D.GraphicsPath();
         using var format = System.Drawing.StringFormat.GenericTypographic;
@@ -86,6 +93,7 @@ internal sealed partial class PanelSurface
         result.Transparency = Transparency.Blend;
         result.DepthWrite = false;
         return result;
+#endif
     }
 
     void Symbol(char glyph, int x, int y, Color color)

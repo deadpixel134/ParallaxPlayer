@@ -23,6 +23,10 @@ internal sealed class LibraryProfileFile<T>(string path, Func<T> empty) where T 
 
     public T Update(Func<T, T> change)
     {
+#if ANDROID
+        lock(string.Intern(mutexName)) return Write();
+        T Write()
+#else
         using var mutex = new Mutex(false, mutexName);
         try
         {
@@ -30,6 +34,7 @@ internal sealed class LibraryProfileFile<T>(string path, Func<T> empty) where T 
         }
         catch (AbandonedMutexException) { }
         try
+#endif
         {
             var next = change(Read());
             Directory.CreateDirectory(Path.GetDirectoryName(file)!);
@@ -50,6 +55,8 @@ internal sealed class LibraryProfileFile<T>(string path, Func<T> empty) where T 
             }
             return next;
         }
+#if !ANDROID
         finally { mutex.ReleaseMutex(); }
+#endif
     }
 }

@@ -9,6 +9,9 @@ internal readonly record struct FormatHint(Projection? View = null, Packing? Lay
 
     internal static FormatHint FromFilename(string path)
     {
+#if ANDROID
+        path = HeadsetSources.FormatName(path);
+#endif
         string stem = Path.GetFileNameWithoutExtension(path).ToUpperInvariant();
         // Exporters often join projection and packing into one tag, e.g. VR180SBS or 180LR.
         stem = Regex.Replace(stem, @"(?<![A-Z0-9])((?:VR)?(?:180|360))[_-]?(SBS|LR|RL|TB|OU)(?![A-Z0-9])", "$1_$2");

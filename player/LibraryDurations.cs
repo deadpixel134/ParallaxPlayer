@@ -48,6 +48,9 @@ internal sealed class LibraryDurations
 
     internal static TimeSpan? Read(string path)
     {
+#if ANDROID
+        return AndroidArtwork.Duration(path);
+#else
         Guid iid = typeof(IPropertyStore).GUID;
         IPropertyStore? store = null;
         PropVariant value = default;
@@ -65,6 +68,7 @@ internal sealed class LibraryDurations
             PropVariantClear(ref value);
             if (store is not null) Marshal.ReleaseComObject(store);
         }
+#endif
     }
 
     [StructLayout(LayoutKind.Sequential, Pack = 4)]

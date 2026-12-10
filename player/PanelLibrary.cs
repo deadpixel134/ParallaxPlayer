@@ -31,6 +31,10 @@ internal sealed partial class Panel
     LibraryEntry? previewRow;
     string[] checkedLocations = [];
     Task<HashSet<string>>? missingTask;
+#if ANDROID
+    long nextRemoteCheck;
+    HashSet<string>? lastMissing;
+#endif
 
     void OpenBrowser(PlayerSession player, MediaState media, LibraryTab tab = LibraryTab.Folder)
     {
@@ -43,7 +47,11 @@ internal sealed partial class Panel
             if (media.Path.Length > 0) folder = Path.GetDirectoryName(media.Path);
             else
             {
+#if ANDROID
+                videosFolder = HeadsetSources.Movies;
+#else
                 videosFolder = Environment.GetFolderPath(Environment.SpecialFolder.MyVideos);
+#endif
 #if DEBUG
                 videosFolder = ProbeBrowser(videosFolder) ?? "";
 #endif
@@ -133,10 +141,13 @@ internal sealed partial class Panel
             ? listing.Entries.Where(entry => selected.Contains(entry.Path)).ToArray() : [];
         var selectedPaths = appendWork == null ? selectedEntries.Select(entry => entry.Path).ToArray() : [];
         surface.AppendRail(selectedPaths.Length, () => AddToQueue(player, selectedPaths));
-        string leaf = Path.GetFileName(Path.TrimEndingDirectorySeparator(location));
+        string leaf = MediaLibrary.DisplayName(Path.TrimEndingDirectorySeparator(location));
         surface.Text(libraryTab == LibraryTab.Folder ? leaf.Length == 0
-                ? location.Length == 0 ? "내 PC" : location : leaf
+                ? location.Length == 0 ? StorageHome : location : leaf
             : libraryTab == LibraryTab.Recent ? "최근 영상" : "즐겨찾기", 35, 48, 805, Title);
+#if ANDROID
+        surface.Button("network", "네트워크", 900 + surface.WidthChange, 20, 180, 52, () => HeadsetSources.Show(path => { SetLibraryTab(LibraryTab.Folder); LoadFolder(library,path); }), type:Small);
+#endif
         surface.Tool("library-home", Symbols.Home, "홈 · 드라이브 목록", 1124 + surface.WidthChange, 20, () => OpenDrives(library));
         surface.Tool("library-size",Symbols.Expand,focusBrowser ? "세 칸 보기" : "탐색기 확대",1192 + surface.WidthChange,20,
             () =>
@@ -224,7 +235,7 @@ internal sealed partial class Panel
             bool favorites = libraryTab == LibraryTab.Favorites;
             var paths = favorites ? player.History.FavoriteFolders : player.History.RecentFiles;
             entries = paths.Select(path => new LibraryEntry(path,
-                Path.GetFileName(path.TrimEnd(Path.DirectorySeparatorChar)) is { Length: > 0 } name ? name : path, favorites, default)).ToArray();
+                MediaLibrary.DisplayName(path.TrimEnd(Path.DirectorySeparatorChar)) is { Length: > 0 } name ? name : path, favorites, default)).ToArray();
             if (entries.Count == 0)
             {
                 surface.Text(favorites ? "저장한 폴더가 없습니다" : "최근에 본 영상이 없습니다", 35, 228, 850, Body);
@@ -435,7 +446,23 @@ internal sealed partial class Panel
     HashSet<string>? CheckMissing(LibraryEntry[] entries)
     {
         var paths = entries.Select(entry => entry.Path).ToArray();
-        if (!checkedLocations.SequenceEqual(paths, StringComparer.OrdinalIgnoreCase))
+        bool changed = !checkedLocations.SequenceEqual(paths, StringComparer.OrdinalIgnoreCase);
+#if ANDROID
+        if (changed) lastMissing = null;
+        else if (missingTask?.IsCompletedSuccessfully == true) lastMissing = missingTask.Result;
+        bool refresh = !changed && missingTask?.IsCompleted == true &&
+            Environment.TickCount64 >= nextRemoteCheck && paths.Any(HeadsetSources.IsNetwork);
+        if (changed || refresh)
+        {
+            checkedLocations = paths;
+            nextRemoteCheck = Environment.TickCount64 + 30000;
+            missingTask = Task.Run(() => entries.AsParallel().WithDegreeOfParallelism(3)
+                .Where(entry => !HeadsetSources.Available(entry.Path,entry.IsDirectory))
+                .Select(entry => entry.Path).ToHashSet(StringComparer.OrdinalIgnoreCase));
+        }
+        return missingTask?.IsCompletedSuccessfully == true ? missingTask.Result : lastMissing;
+#else
+        if (changed)
         {
             checkedLocations = paths;
             missingTask = Task.Run(() => entries.Where(entry =>
@@ -443,6 +470,7 @@ internal sealed partial class Panel
                 .Select(entry => entry.Path).ToHashSet(StringComparer.OrdinalIgnoreCase));
         }
         return missingTask?.IsCompletedSuccessfully == true ? missingTask.Result : null;
+#endif
     }
 
     void ClearRecent(PlayerSession player)
@@ -493,7 +521,12 @@ internal sealed partial class Panel
     static bool SamePath(string? first, string? second) =>
         string.Equals(first, second, StringComparison.OrdinalIgnoreCase);
 
-    static string DisplayPath(string path) => path.Replace('\\', '/');
+    static string DisplayPath(string path) =>
+#if ANDROID
+        HeadsetSources.DisplayPath(path);
+#else
+        path.Replace('\\', '/');
+#endif
 
     void ShowDetail(string title, string value)
     {

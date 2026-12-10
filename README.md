@@ -4,6 +4,8 @@ Parallax Player는 Windows PC에 설치하는 VR 영상 플레이어입니다. �
 
 **[Windows용 설치 파일 다운로드](https://github.com/deadpixel134/ParallaxPlayer/releases/download/v0.2.16/ParallaxPlayer-0.2.16-win-x64-setup.exe)** · [SHA-256과 릴리스 노트](https://github.com/deadpixel134/ParallaxPlayer/releases/tag/v0.2.16)
 
+**[Android 스탠드얼론 APK 다운로드](https://github.com/deadpixel134/ParallaxPlayer/releases/download/v0.2.16-android.4/ParallaxPlayer-standalone.apk)** · [헤드셋에 설치하기](standalone/README.md)
+
 ![헤드셋에서 본 해안 열차 영상과 재생바](player/Assets/Tutorial/play.jpg)
 
 ## 실행하고 첫 영상 열기
@@ -37,6 +39,10 @@ Windows 64비트 PC, Meta Quest 헤드셋, PC에 저장한 영상 파일을 준�
 
 ![파일과 폴더 체크, 화살표로 추가, 이름 붙여 저장, 저장한 목록 다시 열기](docs/use-playlist.gif)
 
+재생목록 창을 다시 열려면 재생바의 **폴더 아이콘**을 누르세요. 탐색기만 크게 보이면 오른쪽 위의 **재생목록** 버튼을 누르세요. 버튼 옆 숫자는 목록에 담긴 항목 수입니다. 재생바가 숨겨졌다면 기본 조작에서 오른손 **B**로 다시 표시할 수 있습니다.
+
+Android에서는 저장 버튼을 누르면 한글 자판이 열립니다. 컨트롤러로 자음과 모음을 고르세요. 숫자는 맨 윗줄에 있고 **영문**을 누르면 영어로 바꿀 수 있습니다.
+
 PC 창에서는 파일과 폴더를 선택한 뒤 **대기열에 추가**를 누르세요.
 
 ## 창 위치 옮기기
@@ -55,7 +61,7 @@ PC 창에서는 파일과 폴더를 선택한 뒤 **대기열에 추가**를 누
 
 ## Android 스탠드얼론에서 NAS 영상 열기
 
-헤드셋에서 Android 개발 빌드를 실행하면 탐색기의 **네트워크** 메뉴로 NAS에 연결할 수 있습니다. 미디어 서버가 제공하는 라이브러리를 보려면 **DLNA 검색**을, 공유 폴더에 계정으로 로그인하려면 **SMB**를 사용하세요. [Android에서 DLNA 서버와 SMB 공유 폴더 열기](docs/android-network.md)
+Android 스탠드얼론 APK에서는 탐색기의 **네트워크** 메뉴로 NAS에 연결할 수 있습니다. 미디어 서버가 제공하는 라이브러리를 보려면 **DLNA 검색**을, 공유 폴더에 계정으로 로그인하려면 **SMB**를 사용하세요. [Android에서 DLNA 서버와 SMB 공유 폴더 열기](docs/android-network.md)
 
 ## 개발과 검증
 

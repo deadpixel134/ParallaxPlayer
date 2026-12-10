@@ -1,0 +1,8 @@
+.work/
+.gradle/
+android/build/
+.port-tools/
+**/bin/
+**/obj/
+local.properties
+*.apk

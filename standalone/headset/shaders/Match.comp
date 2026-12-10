@@ -1,0 +1,848 @@
+#version 310 es
+#if defined(GL_EXT_control_flow_attributes)
+#extension GL_EXT_control_flow_attributes : require
+#define SPIRV_CROSS_FLATTEN [[flatten]]
+#define SPIRV_CROSS_BRANCH [[dont_flatten]]
+#define SPIRV_CROSS_UNROLL [[unroll]]
+#define SPIRV_CROSS_LOOP [[dont_unroll]]
+#else
+#define SPIRV_CROSS_FLATTEN
+#define SPIRV_CROSS_BRANCH
+#define SPIRV_CROSS_UNROLL
+#define SPIRV_CROSS_LOOP
+#endif
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+layout(binding = 0, rgba32f) uniform writeonly highp image2D matches;
+layout(binding = 0) uniform highp sampler2D SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler;
+
+shared vec2 pixels[483];
+shared vec2 costs[64];
+shared vec2 textureSigma;
+
+void main()
+{
+    uvec2 _590 = uvec2(gl_WorkGroupID.xy);
+    ivec2 _640 = ivec2(_590) * ivec2(6, 4);
+    ivec2 _641 = _640 + ivec2(3, 2);
+    for (uint _1078 = gl_LocalInvocationIndex; _1078 < 483u; _1078 += 64u)
+    {
+        pixels[_1078] = vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_641 + ivec2(int(_1078 % 69u) - 34, int(_1078 / 69u) - 3), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy) * 255.0;
+    }
+    barrier();
+    int _683 = int(gl_LocalInvocationIndex);
+    vec2 _1080;
+    vec2 _1082;
+    vec2 _1084;
+    vec2 _1086;
+    if (gl_LocalInvocationIndex < 63u)
+    {
+        vec2 _721 = pixels[31u] - vec2(pixels[62 - _683].y, pixels[_683].x);
+        vec2 _1159;
+        vec2 _1160;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _1160 = pixels[31u] * pixels[31u];
+            _1159 = pixels[31u];
+        }
+        else
+        {
+            _1160 = vec2(0.0);
+            _1159 = vec2(0.0);
+        }
+        vec2 _3695 = pixels[32u] - vec2(pixels[63 - _683].y, pixels[_683 + 1].x);
+        vec2 _3705;
+        vec2 _3706;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _3705 = pixels[32u] * pixels[32u] + _1160;
+            _3706 = _1159 + pixels[32u];
+        }
+        else
+        {
+            _3705 = _1160;
+            _3706 = _1159;
+        }
+        vec2 _3733 = pixels[33u] - vec2(pixels[64 - _683].y, pixels[_683 + 2].x);
+        vec2 _3743;
+        vec2 _3744;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _3743 = pixels[33u] * pixels[33u] + _3705;
+            _3744 = _3706 + pixels[33u];
+        }
+        else
+        {
+            _3743 = _3705;
+            _3744 = _3706;
+        }
+        vec2 _3771 = pixels[34u] - vec2(pixels[65 - _683].y, pixels[_683 + 3].x);
+        vec2 _3781;
+        vec2 _3782;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _3781 = pixels[34u] * pixels[34u] + _3743;
+            _3782 = _3744 + pixels[34u];
+        }
+        else
+        {
+            _3781 = _3743;
+            _3782 = _3744;
+        }
+        vec2 _3809 = pixels[35u] - vec2(pixels[66 - _683].y, pixels[_683 + 4].x);
+        vec2 _3819;
+        vec2 _3820;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _3819 = pixels[35u] * pixels[35u] + _3781;
+            _3820 = _3782 + pixels[35u];
+        }
+        else
+        {
+            _3819 = _3781;
+            _3820 = _3782;
+        }
+        vec2 _3847 = pixels[36u] - vec2(pixels[67 - _683].y, pixels[_683 + 5].x);
+        vec2 _3857;
+        vec2 _3858;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _3857 = pixels[36u] * pixels[36u] + _3819;
+            _3858 = _3820 + pixels[36u];
+        }
+        else
+        {
+            _3857 = _3819;
+            _3858 = _3820;
+        }
+        vec2 _3885 = pixels[37u] - vec2(pixels[68 - _683].y, pixels[_683 + 6].x);
+        vec2 _3895;
+        vec2 _3896;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _3895 = pixels[37u] * pixels[37u] + _3857;
+            _3896 = _3858 + pixels[37u];
+        }
+        else
+        {
+            _3895 = _3857;
+            _3896 = _3858;
+        }
+        vec2 _3927 = pixels[100u] - vec2(pixels[131 - _683].y, pixels[_683 + 69].x);
+        vec2 _3937;
+        vec2 _3938;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _3937 = pixels[100u] * pixels[100u] + _3895;
+            _3938 = _3896 + pixels[100u];
+        }
+        else
+        {
+            _3937 = _3895;
+            _3938 = _3896;
+        }
+        vec2 _3960 = pixels[101u] - vec2(pixels[132 - _683].y, pixels[_683 + 70].x);
+        vec2 _3970;
+        vec2 _3971;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _3970 = pixels[101u] * pixels[101u] + _3937;
+            _3971 = _3938 + pixels[101u];
+        }
+        else
+        {
+            _3970 = _3937;
+            _3971 = _3938;
+        }
+        vec2 _3993 = pixels[102u] - vec2(pixels[133 - _683].y, pixels[_683 + 71].x);
+        vec2 _4003;
+        vec2 _4004;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4003 = pixels[102u] * pixels[102u] + _3970;
+            _4004 = _3971 + pixels[102u];
+        }
+        else
+        {
+            _4003 = _3970;
+            _4004 = _3971;
+        }
+        vec2 _4026 = pixels[103u] - vec2(pixels[134 - _683].y, pixels[_683 + 72].x);
+        vec2 _4036;
+        vec2 _4037;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4036 = pixels[103u] * pixels[103u] + _4003;
+            _4037 = _4004 + pixels[103u];
+        }
+        else
+        {
+            _4036 = _4003;
+            _4037 = _4004;
+        }
+        vec2 _4059 = pixels[104u] - vec2(pixels[135 - _683].y, pixels[_683 + 73].x);
+        vec2 _4069;
+        vec2 _4070;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4069 = pixels[104u] * pixels[104u] + _4036;
+            _4070 = _4037 + pixels[104u];
+        }
+        else
+        {
+            _4069 = _4036;
+            _4070 = _4037;
+        }
+        vec2 _4092 = pixels[105u] - vec2(pixels[136 - _683].y, pixels[_683 + 74].x);
+        vec2 _4102;
+        vec2 _4103;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4102 = pixels[105u] * pixels[105u] + _4069;
+            _4103 = _4070 + pixels[105u];
+        }
+        else
+        {
+            _4102 = _4069;
+            _4103 = _4070;
+        }
+        vec2 _4125 = pixels[106u] - vec2(pixels[137 - _683].y, pixels[_683 + 75].x);
+        vec2 _4135;
+        vec2 _4136;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4135 = pixels[106u] * pixels[106u] + _4102;
+            _4136 = _4103 + pixels[106u];
+        }
+        else
+        {
+            _4135 = _4102;
+            _4136 = _4103;
+        }
+        vec2 _4170 = pixels[169u] - vec2(pixels[200 - _683].y, pixels[_683 + 138].x);
+        vec2 _4180;
+        vec2 _4181;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4180 = pixels[169u] * pixels[169u] + _4135;
+            _4181 = _4136 + pixels[169u];
+        }
+        else
+        {
+            _4180 = _4135;
+            _4181 = _4136;
+        }
+        vec2 _4203 = pixels[170u] - vec2(pixels[201 - _683].y, pixels[_683 + 139].x);
+        vec2 _4213;
+        vec2 _4214;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4213 = pixels[170u] * pixels[170u] + _4180;
+            _4214 = _4181 + pixels[170u];
+        }
+        else
+        {
+            _4213 = _4180;
+            _4214 = _4181;
+        }
+        vec2 _4236 = pixels[171u] - vec2(pixels[202 - _683].y, pixels[_683 + 140].x);
+        vec2 _4246;
+        vec2 _4247;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4246 = pixels[171u] * pixels[171u] + _4213;
+            _4247 = _4214 + pixels[171u];
+        }
+        else
+        {
+            _4246 = _4213;
+            _4247 = _4214;
+        }
+        vec2 _4269 = pixels[172u] - vec2(pixels[203 - _683].y, pixels[_683 + 141].x);
+        vec2 _4279;
+        vec2 _4280;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4279 = pixels[172u] * pixels[172u] + _4246;
+            _4280 = _4247 + pixels[172u];
+        }
+        else
+        {
+            _4279 = _4246;
+            _4280 = _4247;
+        }
+        vec2 _4302 = pixels[173u] - vec2(pixels[204 - _683].y, pixels[_683 + 142].x);
+        vec2 _4312;
+        vec2 _4313;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4312 = pixels[173u] * pixels[173u] + _4279;
+            _4313 = _4280 + pixels[173u];
+        }
+        else
+        {
+            _4312 = _4279;
+            _4313 = _4280;
+        }
+        vec2 _4335 = pixels[174u] - vec2(pixels[205 - _683].y, pixels[_683 + 143].x);
+        vec2 _4345;
+        vec2 _4346;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4345 = pixels[174u] * pixels[174u] + _4312;
+            _4346 = _4313 + pixels[174u];
+        }
+        else
+        {
+            _4345 = _4312;
+            _4346 = _4313;
+        }
+        vec2 _4368 = pixels[175u] - vec2(pixels[206 - _683].y, pixels[_683 + 144].x);
+        vec2 _4378;
+        vec2 _4379;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4378 = pixels[175u] * pixels[175u] + _4345;
+            _4379 = _4346 + pixels[175u];
+        }
+        else
+        {
+            _4378 = _4345;
+            _4379 = _4346;
+        }
+        vec2 _4413 = pixels[238u] - vec2(pixels[269 - _683].y, pixels[_683 + 207].x);
+        vec2 _4423;
+        vec2 _4424;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4423 = pixels[238u] * pixels[238u] + _4378;
+            _4424 = _4379 + pixels[238u];
+        }
+        else
+        {
+            _4423 = _4378;
+            _4424 = _4379;
+        }
+        vec2 _4446 = pixels[239u] - vec2(pixels[270 - _683].y, pixels[_683 + 208].x);
+        vec2 _4448 = (((((((((((((((((((((abs(_721) + abs(_3695)) + abs(_3733)) + abs(_3771)) + abs(_3809)) + abs(_3847)) + abs(_3885)) + abs(_3927)) + abs(_3960)) + abs(_3993)) + abs(_4026)) + abs(_4059)) + abs(_4092)) + abs(_4125)) + abs(_4170)) + abs(_4203)) + abs(_4236)) + abs(_4269)) + abs(_4302)) + abs(_4335)) + abs(_4368)) + abs(_4413)) + abs(_4446);
+        vec2 _4456;
+        vec2 _4457;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4456 = pixels[239u] * pixels[239u] + _4423;
+            _4457 = _4424 + pixels[239u];
+        }
+        else
+        {
+            _4456 = _4423;
+            _4457 = _4424;
+        }
+        vec2 _4479 = pixels[240u] - vec2(pixels[271 - _683].y, pixels[_683 + 209].x);
+        vec2 _4489;
+        vec2 _4490;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4489 = pixels[240u] * pixels[240u] + _4456;
+            _4490 = _4457 + pixels[240u];
+        }
+        else
+        {
+            _4489 = _4456;
+            _4490 = _4457;
+        }
+        vec2 _4512 = pixels[241u] - vec2(pixels[272 - _683].y, pixels[_683 + 210].x);
+        vec2 _4522;
+        vec2 _4523;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4522 = pixels[241u] * pixels[241u] + _4489;
+            _4523 = _4490 + pixels[241u];
+        }
+        else
+        {
+            _4522 = _4489;
+            _4523 = _4490;
+        }
+        vec2 _4545 = pixels[242u] - vec2(pixels[273 - _683].y, pixels[_683 + 211].x);
+        vec2 _4555;
+        vec2 _4556;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4555 = pixels[242u] * pixels[242u] + _4522;
+            _4556 = _4523 + pixels[242u];
+        }
+        else
+        {
+            _4555 = _4522;
+            _4556 = _4523;
+        }
+        vec2 _4578 = pixels[243u] - vec2(pixels[274 - _683].y, pixels[_683 + 212].x);
+        vec2 _4588;
+        vec2 _4589;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4588 = pixels[243u] * pixels[243u] + _4555;
+            _4589 = _4556 + pixels[243u];
+        }
+        else
+        {
+            _4588 = _4555;
+            _4589 = _4556;
+        }
+        vec2 _4611 = pixels[244u] - vec2(pixels[275 - _683].y, pixels[_683 + 213].x);
+        vec2 _4621;
+        vec2 _4622;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4621 = pixels[244u] * pixels[244u] + _4588;
+            _4622 = _4589 + pixels[244u];
+        }
+        else
+        {
+            _4621 = _4588;
+            _4622 = _4589;
+        }
+        vec2 _4656 = pixels[307u] - vec2(pixels[338 - _683].y, pixels[_683 + 276].x);
+        vec2 _4666;
+        vec2 _4667;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4666 = pixels[307u] * pixels[307u] + _4621;
+            _4667 = _4622 + pixels[307u];
+        }
+        else
+        {
+            _4666 = _4621;
+            _4667 = _4622;
+        }
+        vec2 _4689 = pixels[308u] - vec2(pixels[339 - _683].y, pixels[_683 + 277].x);
+        vec2 _4699;
+        vec2 _4700;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4699 = pixels[308u] * pixels[308u] + _4666;
+            _4700 = _4667 + pixels[308u];
+        }
+        else
+        {
+            _4699 = _4666;
+            _4700 = _4667;
+        }
+        vec2 _4722 = pixels[309u] - vec2(pixels[340 - _683].y, pixels[_683 + 278].x);
+        vec2 _4732;
+        vec2 _4733;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4732 = pixels[309u] * pixels[309u] + _4699;
+            _4733 = _4700 + pixels[309u];
+        }
+        else
+        {
+            _4732 = _4699;
+            _4733 = _4700;
+        }
+        vec2 _4755 = pixels[310u] - vec2(pixels[341 - _683].y, pixels[_683 + 279].x);
+        vec2 _4765;
+        vec2 _4766;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4765 = pixels[310u] * pixels[310u] + _4732;
+            _4766 = _4733 + pixels[310u];
+        }
+        else
+        {
+            _4765 = _4732;
+            _4766 = _4733;
+        }
+        vec2 _4788 = pixels[311u] - vec2(pixels[342 - _683].y, pixels[_683 + 280].x);
+        vec2 _4798;
+        vec2 _4799;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4798 = pixels[311u] * pixels[311u] + _4765;
+            _4799 = _4766 + pixels[311u];
+        }
+        else
+        {
+            _4798 = _4765;
+            _4799 = _4766;
+        }
+        vec2 _4821 = pixels[312u] - vec2(pixels[343 - _683].y, pixels[_683 + 281].x);
+        vec2 _4824 = ((((((((((((((((((((((((((((((((_721 + _3695) + _3733) + _3771) + _3809) + _3847) + _3885) + _3927) + _3960) + _3993) + _4026) + _4059) + _4092) + _4125) + _4170) + _4203) + _4236) + _4269) + _4302) + _4335) + _4368) + _4413) + _4446) + _4479) + _4512) + _4545) + _4578) + _4611) + _4656) + _4689) + _4722) + _4755) + _4788) + _4821;
+        vec2 _4831;
+        vec2 _4832;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4831 = pixels[312u] * pixels[312u] + _4798;
+            _4832 = _4799 + pixels[312u];
+        }
+        else
+        {
+            _4831 = _4798;
+            _4832 = _4799;
+        }
+        vec2 _4854 = pixels[313u] - vec2(pixels[344 - _683].y, pixels[_683 + 282].x);
+        vec2 _4864;
+        vec2 _4865;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4864 = pixels[313u] * pixels[313u] + _4831;
+            _4865 = _4832 + pixels[313u];
+        }
+        else
+        {
+            _4864 = _4831;
+            _4865 = _4832;
+        }
+        vec2 _4899 = pixels[376u] - vec2(pixels[407 - _683].y, pixels[_683 + 345].x);
+        vec2 _4909;
+        vec2 _4910;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4909 = pixels[376u] * pixels[376u] + _4864;
+            _4910 = _4865 + pixels[376u];
+        }
+        else
+        {
+            _4909 = _4864;
+            _4910 = _4865;
+        }
+        vec2 _4932 = pixels[377u] - vec2(pixels[408 - _683].y, pixels[_683 + 346].x);
+        vec2 _4942;
+        vec2 _4943;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4942 = pixels[377u] * pixels[377u] + _4909;
+            _4943 = _4910 + pixels[377u];
+        }
+        else
+        {
+            _4942 = _4909;
+            _4943 = _4910;
+        }
+        vec2 _4965 = pixels[378u] - vec2(pixels[409 - _683].y, pixels[_683 + 347].x);
+        vec2 _4975;
+        vec2 _4976;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _4975 = pixels[378u] * pixels[378u] + _4942;
+            _4976 = _4943 + pixels[378u];
+        }
+        else
+        {
+            _4975 = _4942;
+            _4976 = _4943;
+        }
+        vec2 _4998 = pixels[379u] - vec2(pixels[410 - _683].y, pixels[_683 + 348].x);
+        vec2 _5008;
+        vec2 _5009;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _5008 = pixels[379u] * pixels[379u] + _4975;
+            _5009 = _4976 + pixels[379u];
+        }
+        else
+        {
+            _5008 = _4975;
+            _5009 = _4976;
+        }
+        vec2 _5031 = pixels[380u] - vec2(pixels[411 - _683].y, pixels[_683 + 349].x);
+        vec2 _5041;
+        vec2 _5042;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _5041 = pixels[380u] * pixels[380u] + _5008;
+            _5042 = _5009 + pixels[380u];
+        }
+        else
+        {
+            _5041 = _5008;
+            _5042 = _5009;
+        }
+        vec2 _5064 = pixels[381u] - vec2(pixels[412 - _683].y, pixels[_683 + 350].x);
+        vec2 _5074;
+        vec2 _5075;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _5074 = pixels[381u] * pixels[381u] + _5041;
+            _5075 = _5042 + pixels[381u];
+        }
+        else
+        {
+            _5074 = _5041;
+            _5075 = _5042;
+        }
+        vec2 _5097 = pixels[382u] - vec2(pixels[413 - _683].y, pixels[_683 + 351].x);
+        vec2 _5107;
+        vec2 _5108;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _5107 = pixels[382u] * pixels[382u] + _5074;
+            _5108 = _5075 + pixels[382u];
+        }
+        else
+        {
+            _5107 = _5074;
+            _5108 = _5075;
+        }
+        vec2 _5142 = pixels[445u] - vec2(pixels[476 - _683].y, pixels[_683 + 414].x);
+        vec2 _5152;
+        vec2 _5153;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _5152 = pixels[445u] * pixels[445u] + _5107;
+            _5153 = _5108 + pixels[445u];
+        }
+        else
+        {
+            _5152 = _5107;
+            _5153 = _5108;
+        }
+        vec2 _5175 = pixels[446u] - vec2(pixels[477 - _683].y, pixels[_683 + 415].x);
+        vec2 _5185;
+        vec2 _5186;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _5185 = pixels[446u] * pixels[446u] + _5152;
+            _5186 = _5153 + pixels[446u];
+        }
+        else
+        {
+            _5185 = _5152;
+            _5186 = _5153;
+        }
+        vec2 _5208 = pixels[447u] - vec2(pixels[478 - _683].y, pixels[_683 + 416].x);
+        vec2 _5218;
+        vec2 _5219;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _5218 = pixels[447u] * pixels[447u] + _5185;
+            _5219 = _5186 + pixels[447u];
+        }
+        else
+        {
+            _5218 = _5185;
+            _5219 = _5186;
+        }
+        vec2 _5241 = pixels[448u] - vec2(pixels[479 - _683].y, pixels[_683 + 417].x);
+        vec2 _5243 = ((((((((((((((((((((((_4448 + abs(_4479)) + abs(_4512)) + abs(_4545)) + abs(_4578)) + abs(_4611)) + abs(_4656)) + abs(_4689)) + abs(_4722)) + abs(_4755)) + abs(_4788)) + abs(_4821)) + abs(_4854)) + abs(_4899)) + abs(_4932)) + abs(_4965)) + abs(_4998)) + abs(_5031)) + abs(_5064)) + abs(_5097)) + abs(_5142)) + abs(_5175)) + abs(_5208)) + abs(_5241);
+        vec2 _5251;
+        vec2 _5252;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _5251 = pixels[448u] * pixels[448u] + _5218;
+            _5252 = _5219 + pixels[448u];
+        }
+        else
+        {
+            _5251 = _5218;
+            _5252 = _5219;
+        }
+        vec2 _5274 = pixels[449u] - vec2(pixels[480 - _683].y, pixels[_683 + 418].x);
+        vec2 _5284;
+        vec2 _5285;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _5284 = pixels[449u] * pixels[449u] + _5251;
+            _5285 = _5252 + pixels[449u];
+        }
+        else
+        {
+            _5284 = _5251;
+            _5285 = _5252;
+        }
+        vec2 _5307 = pixels[450u] - vec2(pixels[481 - _683].y, pixels[_683 + 419].x);
+        vec2 _5317;
+        vec2 _5318;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _5317 = pixels[450u] * pixels[450u] + _5284;
+            _5318 = _5285 + pixels[450u];
+        }
+        else
+        {
+            _5317 = _5284;
+            _5318 = _5285;
+        }
+        vec2 _5340 = pixels[451u] - vec2(pixels[482 - _683].y, pixels[_683 + 420].x);
+        vec2 _5350;
+        vec2 _5351;
+        if (gl_LocalInvocationIndex == 31u)
+        {
+            _5350 = pixels[451u] * pixels[451u] + _5317;
+            _5351 = _5318 + pixels[451u];
+        }
+        else
+        {
+            _5350 = _5317;
+            _5351 = _5318;
+        }
+        _1086 = _5351;
+        _1084 = _5350;
+        _1082 = ((((((((((((((_4824 + _4854) + _4899) + _4932) + _4965) + _4998) + _5031) + _5064) + _5097) + _5142) + _5175) + _5208) + _5241) + _5274) + _5307) + _5340;
+        _1080 = ((_5243 + abs(_5274)) + abs(_5307)) + abs(_5340);
+    }
+    else
+    {
+        _1086 = vec2(0.0);
+        _1084 = vec2(0.0);
+        _1082 = vec2(0.0);
+        _1080 = vec2(0.0);
+    }
+    costs[gl_LocalInvocationIndex] = mix(vec2(1000000.0), (_1080 - (abs(_1082) * 0.64999997615814208984375)) * vec2(0.02040816284716129302978515625), bvec2(gl_LocalInvocationIndex < 63u));
+    if (gl_LocalInvocationIndex == 31u)
+    {
+        textureSigma = sqrt(max(vec2(0.0), _1084 * vec2(0.02040816284716129302978515625) + ((_1086 * _1086) * vec2(-0.00041649313061498105525970458984375))));
+    }
+    barrier();
+    if (gl_LocalInvocationIndex == 0u)
+    {
+        vec4 _612 = vec4(0.0);
+        bool _1109;
+        _1109 = false;
+        bool _1145;
+        for (int _1088 = 1; _1088 < 6; _1109 = _1145, _1088++)
+        {
+            _1145 = _1109;
+            uint _807;
+            bool _1146;
+            int _1129 = -3;
+            uint _1131 = 0u;
+            for (; _1129 <= 3; _1131 = _807, _1129++, _1145 = _1146)
+            {
+                vec2 _617 = pixels[((_1088 * 69) + 34) + _1129];
+                _807 = (abs(_617.x - _617.y) < 0.85000002384185791015625) ? (_1131 + 1u) : 0u;
+                if (_807 >= 4u)
+                {
+                    _1146 = true;
+                }
+                else
+                {
+                    _1146 = _1145;
+                }
+            }
+        }
+        SPIRV_CROSS_UNROLL
+        for (int _1089 = 0; _1089 < 2; _1089++)
+        {
+            int _1093;
+            _1093 = 0;
+            int _1140;
+            SPIRV_CROSS_LOOP
+            for (int _1090 = 1; _1090 < 63; _1093 = _1140, _1090++)
+            {
+                if (costs[_1090][_1089] < costs[_1093][_1089])
+                {
+                    _1140 = _1090;
+                }
+                else
+                {
+                    _1140 = _1093;
+                }
+            }
+            float _1096;
+            _1096 = 1000000.0;
+            float _1144;
+            SPIRV_CROSS_LOOP
+            for (int _1091 = 0; _1091 < 63; _1096 = _1144, _1091++)
+            {
+                if (abs(_1091 - _1093) > 1)
+                {
+                    _1144 = min(_1096, costs[_1091][_1089]);
+                }
+                else
+                {
+                    _1144 = _1096;
+                }
+            }
+            float _877 = (_1096 - costs[_1093][_1089]) / max(1.0, _1096);
+            int _880 = max(0, (_1093 - 1));
+            int _886 = min(62, (_1093 + 1));
+            float _930 = (((((textureSigma[_1089] >= 3.0) && (_1093 > 0)) && (_1093 < 62)) && (_877 > 0.180000007152557373046875)) && (costs[_1093][_1089] < (0.680000007152557373046875 * textureSigma[_1089] + 1.5))) ? clamp(_877 * 2.0, 0.0, 1.0) : 0.0;
+            float _1112;
+            if ((_930 > 0.0) && (costs[_1093][_1089] > 1.0))
+            {
+                ivec2 _957 = clamp(_640 + ivec2(1, 0), ivec2(0), ivec2(479, 239));
+                ivec2 _1174 = clamp(_640 + ivec2(2, 0), ivec2(0), ivec2(479, 239));
+                ivec2 _1225 = clamp(_640 + ivec2(3, 0), ivec2(0), ivec2(479, 239));
+                ivec2 _1276 = clamp(_640 + ivec2(4, 0), ivec2(0), ivec2(479, 239));
+                float _1316 = abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_1276, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_1276 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_1225, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_1225 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_957, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_957 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_1174, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_1174 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0)));
+                ivec2 _1327 = clamp(_640 + ivec2(5, 0), ivec2(0), ivec2(479, 239));
+                ivec2 _1385 = clamp(_640 + ivec2(1), ivec2(0), ivec2(479, 239));
+                ivec2 _1434 = clamp(_640 + ivec2(2, 1), ivec2(0), ivec2(479, 239));
+                ivec2 _1483 = clamp(_640 + ivec2(3, 1), ivec2(0), ivec2(479, 239));
+                float _1523 = abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_1483, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_1483 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_1434, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_1434 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_1385, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_1385 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_1327, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_1327 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + _1316)));
+                ivec2 _1532 = clamp(_640 + ivec2(4, 1), ivec2(0), ivec2(479, 239));
+                ivec2 _1581 = clamp(_640 + ivec2(5, 1), ivec2(0), ivec2(479, 239));
+                ivec2 _1642 = clamp(_640 + ivec2(1, 2), ivec2(0), ivec2(479, 239));
+                ivec2 _1691 = clamp(_640 + ivec2(2), ivec2(0), ivec2(479, 239));
+                float _1731 = abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_1691, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_1691 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_1642, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_1642 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_1581, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_1581 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_1532, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_1532 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + _1523)));
+                ivec2 _1740 = clamp(_641, ivec2(0), ivec2(479, 239));
+                ivec2 _1789 = clamp(_640 + ivec2(4, 2), ivec2(0), ivec2(479, 239));
+                ivec2 _1838 = clamp(_640 + ivec2(5, 2), ivec2(0), ivec2(479, 239));
+                ivec2 _1899 = clamp(_640 + ivec2(1, 3), ivec2(0), ivec2(479, 239));
+                float _1939 = abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_1899, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_1899 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_1838, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_1838 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_1789, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_1789 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_1740, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_1740 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + _1731)));
+                ivec2 _1948 = clamp(_640 + ivec2(2, 3), ivec2(0), ivec2(479, 239));
+                ivec2 _1997 = clamp(_640 + ivec2(3), ivec2(0), ivec2(479, 239));
+                ivec2 _2046 = clamp(_640 + ivec2(4, 3), ivec2(0), ivec2(479, 239));
+                ivec2 _2095 = clamp(_640 + ivec2(5, 3), ivec2(0), ivec2(479, 239));
+                float _2135 = abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2095, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2095 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2046, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2046 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_1997, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_1997 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_1948, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_1948 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + _1939)));
+                ivec2 _2156 = clamp(_640 + ivec2(1, 4), ivec2(0), ivec2(479, 239));
+                ivec2 _2205 = clamp(_640 + ivec2(2, 4), ivec2(0), ivec2(479, 239));
+                ivec2 _2254 = clamp(_640 + ivec2(3, 4), ivec2(0), ivec2(479, 239));
+                ivec2 _2303 = clamp(_640 + ivec2(4), ivec2(0), ivec2(479, 239));
+                float _2343 = abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2303, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2303 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2254, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2254 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2205, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2205 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2156, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2156 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + _2135)));
+                ivec2 _2352 = clamp(_640 + ivec2(5, 4), ivec2(0), ivec2(479, 239));
+                ivec2 _2416 = clamp(_640 + ivec2(1, 0), ivec2(0), ivec2(479, 239));
+                ivec2 _2465 = clamp(_640 + ivec2(2, 0), ivec2(0), ivec2(479, 239));
+                ivec2 _2514 = clamp(_640 + ivec2(3, 0), ivec2(0), ivec2(479, 239));
+                ivec2 _2563 = clamp(_640 + ivec2(4, 0), ivec2(0), ivec2(479, 239));
+                float _2603 = abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2563, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2563 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2514, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2514 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2416, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2416 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2465, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2465 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0)));
+                ivec2 _2612 = clamp(_640 + ivec2(5, 0), ivec2(0), ivec2(479, 239));
+                ivec2 _2668 = clamp(_640 + ivec2(1), ivec2(0), ivec2(479, 239));
+                ivec2 _2717 = clamp(_640 + ivec2(2, 1), ivec2(0), ivec2(479, 239));
+                ivec2 _2766 = clamp(_640 + ivec2(3, 1), ivec2(0), ivec2(479, 239));
+                float _2806 = abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2766, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2766 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2717, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2717 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2668, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2668 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2612, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2612 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + _2603)));
+                ivec2 _2815 = clamp(_640 + ivec2(4, 1), ivec2(0), ivec2(479, 239));
+                ivec2 _2864 = clamp(_640 + ivec2(5, 1), ivec2(0), ivec2(479, 239));
+                ivec2 _2920 = clamp(_640 + ivec2(1, 2), ivec2(0), ivec2(479, 239));
+                ivec2 _2969 = clamp(_640 + ivec2(2), ivec2(0), ivec2(479, 239));
+                float _3009 = abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2969, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2969 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2920, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2920 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2864, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2864 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2815, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2815 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + _2806)));
+                ivec2 _3018 = clamp(_641, ivec2(0), ivec2(479, 239));
+                ivec2 _3067 = clamp(_640 + ivec2(4, 2), ivec2(0), ivec2(479, 239));
+                ivec2 _3116 = clamp(_640 + ivec2(5, 2), ivec2(0), ivec2(479, 239));
+                ivec2 _3172 = clamp(_640 + ivec2(1, 3), ivec2(0), ivec2(479, 239));
+                float _3212 = abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_3172, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_3172 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_3116, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_3116 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_3067, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_3067 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_3018, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_3018 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + _3009)));
+                ivec2 _3221 = clamp(_640 + ivec2(2, 3), ivec2(0), ivec2(479, 239));
+                ivec2 _3270 = clamp(_640 + ivec2(3), ivec2(0), ivec2(479, 239));
+                ivec2 _3319 = clamp(_640 + ivec2(4, 3), ivec2(0), ivec2(479, 239));
+                ivec2 _3368 = clamp(_640 + ivec2(5, 3), ivec2(0), ivec2(479, 239));
+                float _3408 = abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_3368, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_3368 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_3319, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_3319 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_3270, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_3270 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_3221, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_3221 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + _3212)));
+                ivec2 _3424 = clamp(_640 + ivec2(1, 4), ivec2(0), ivec2(479, 239));
+                ivec2 _3473 = clamp(_640 + ivec2(2, 4), ivec2(0), ivec2(479, 239));
+                ivec2 _3522 = clamp(_640 + ivec2(3, 4), ivec2(0), ivec2(479, 239));
+                ivec2 _3571 = clamp(_640 + ivec2(4), ivec2(0), ivec2(479, 239));
+                float _3611 = abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_3571, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_3571 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_3522, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_3522 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_3473, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_3473 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_3424, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_3424 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + _3408)));
+                ivec2 _3620 = clamp(_640 + ivec2(5, 4), ivec2(0), ivec2(479, 239));
+                float _1026 = min(min(100000.0, (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_2352, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_2352 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), -1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + _2343) * 0.039999999105930328369140625), (abs(vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(_3620, 0).xy, 0).xy)[_1089] - vec2(texelFetch(SPIRV_Cross_CombinedthumbSPIRV_Cross_DummySampler, ivec3(clamp(_3620 + ivec2(((_1089 != int(0u)) ? 1 : (-1)) * (_1093 - 31), 1), ivec2(0), ivec2(479, 239)), 0).xy, 0).xy)[1 - _1089]) * 255.0 + _3611) * 0.039999999105930328369140625) + 1.0;
+                float _1113;
+                if (_1026 < (costs[_1093][_1089] * 0.60000002384185791015625))
+                {
+                    _1113 = 0.0;
+                }
+                else
+                {
+                    _1113 = _930;
+                }
+                _1112 = _1113;
+            }
+            else
+            {
+                _1112 = _930;
+            }
+            _612[_1089] = float(_1093 - 31) + ((costs[_1093][_1089] < 0.001000000047497451305389404296875) ? 0.0 : clamp((0.5 * (costs[_880][_1089] - costs[_886][_1089])) / max(0.00999999977648258209228515625, (-2.0) * costs[_1093][_1089] + (costs[_880][_1089] + costs[_886][_1089])), -0.5, 0.5));
+            _612[_1089 + 2] = ((costs[31][_1089] < 1.5) || (_1109 && (costs[31][_1089] < (costs[_1093][_1089] + 1.5)))) ? float(((textureSigma[_1089] >= 4.0) && (costs[31][_1089] < 1.5)) ? (-2) : (-1)) : _1112;
+        }
+        imageStore(matches, ivec2(_590), _612);
+    }
+}

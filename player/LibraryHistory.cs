@@ -154,10 +154,14 @@ internal sealed class LibraryHistory : IDisposable
         string temp = file + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
         {
+#if ANDROID
+            lock (string.Intern(mutexName))
+#else
             using var mutex = new Mutex(false, mutexName);
             try { mutex.WaitOne(); }
             catch (AbandonedMutexException) { /* The previous process exited during a save. */ }
             try
+#endif
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(file)!);
                 var merged = Read();
@@ -165,7 +169,9 @@ internal sealed class LibraryHistory : IDisposable
                 File.WriteAllText(temp, JsonSerializer.Serialize(merged));
                 File.Move(temp, file, true);
             }
+#if !ANDROID
             finally { mutex.ReleaseMutex(); }
+#endif
         }
         finally
         {

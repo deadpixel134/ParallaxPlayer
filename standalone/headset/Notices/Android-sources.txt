@@ -1,0 +1,24 @@
+Parallax Player Android development build
+
+SMBLibrary 1.5.8.1, Copyright Tal Aloni, LGPL-3.0-or-later
+https://www.nuget.org/packages/SMBLibrary/1.5.8.1
+https://github.com/TalAloni/SMBLibrary
+
+Android libmpv and libc++ shared libraries from dev.jdtech.mpv:libmpv:1.1.0
+https://repo.maven.apache.org/maven2/dev/jdtech/mpv/libmpv/1.1.0/
+Packaged AAR SHA-256 20fd972e70d8e73bf8900d911f3ae0eeae354606baeb0fe58caa1a6380e196aa
+
+StereoKit, standard Android OpenXR loader and shader compiler
+https://www.nuget.org/packages/StereoKit/0.3.11
+https://github.com/StereoKit/StereoKit/tree/v0.3.11
+
+.NET runtime and .NET for Android
+https://github.com/dotnet/runtime
+https://github.com/dotnet/android
+
+
+The ARM64 FFmpeg libraries use the Windows source revision e2fd0aa0af777ea2ba64bcc2d574c890213d45fb
+with dav1d, davs2, uavs3d, libjxl, Mbed TLS and libxml2. The separate JPEG XL libraries include
+Brotli, Highway and skcms. See Android-codecs.txt for copyright and license notices.
+The tagged Android source includes standalone/codecs/build-arm64.sh with the
+upstream source URLs, revisions and build flags for these libraries.

@@ -58,6 +58,16 @@ public sealed class MediaLibrary : IDisposable
     }
 
     static readonly StringComparer Paths = StringComparer.OrdinalIgnoreCase;
+    internal static string DisplayName(string path)
+    {
+        string name = Path.GetFileName(path);
+#if ANDROID
+        return HeadsetSources.DisplayName(path,name);
+#else
+        return name;
+#endif
+    }
+
     static readonly HashSet<string> Extensions = new(Paths)
     {
         ".mp4", ".mkv", ".webm", ".mov", ".avi", ".m4v", ".wmv", ".ts", ".m2ts", ".mpg", ".mpeg", ".flv", ".ogv"
@@ -115,6 +125,12 @@ public sealed class MediaLibrary : IDisposable
         foreach (var path in paths)
         {
             var full = Canonical(path);
+#if ANDROID
+            if(HeadsetSources.IsNetwork(full)) {
+                foreach(var entry in HeadsetSources.Expand(full)) if(seen.Add(entry)) files.Add(entry);
+                continue;
+            }
+#endif
             if (File.Exists(full))
             {
                 if (seen.Add(full)) files.Add(full);
@@ -145,7 +161,11 @@ public sealed class MediaLibrary : IDisposable
         {
             string child = snapshot.Folder;
             if (child.Length == 0) return Task.CompletedTask;
-            return OpenAsync(Path.GetDirectoryName(child) ?? "", refresh: false, focusFallback: child);
+            return OpenAsync(
+#if ANDROID
+                HeadsetSources.IsRoot(child) ? "" :
+#endif
+                Path.GetDirectoryName(child) ?? "", refresh: false, focusFallback: child);
         }
     }
 
@@ -406,8 +426,13 @@ public sealed class MediaLibrary : IDisposable
 
     static LibraryEntry[] ReadFolder(string folder)
     {
+#if ANDROID
+        if (folder.Length == 0) return HeadsetSources.Roots();
+        if (HeadsetSources.IsNetwork(folder)) return HeadsetSources.List(folder);
+#else
         if (folder.Length == 0)
             return Directory.GetLogicalDrives().Select(path => new LibraryEntry(path, path, true, default)).ToArray();
+#endif
         var options = new EnumerationOptions
         {
             AttributesToSkip = FileAttributes.Hidden | FileAttributes.System,
@@ -468,10 +493,14 @@ public sealed class MediaLibrary : IDisposable
                         "Confirm the current selection before moving it to the Recycle Bin.")).ToArray();
                 confirmation.Used = true;
             }
+#if ANDROID
+            var results = await Task.Run(() => Recycle(confirmation.Entries, cancellationToken)).ConfigureAwait(false);
+#else
             if (!OperatingSystem.IsWindows())
                 return requested.Select(path => new RecycleResult(path, RecycleStatus.Failed, "The Windows Recycle Bin is unavailable.")).ToArray();
 
             var results = await RecycleOnStaAsync(confirmation.Entries, cancellationToken).ConfigureAwait(false);
+#endif
             if (results.Any(result => result.Status is RecycleStatus.Recycled or RecycleStatus.CoveredByParent))
             {
                 Task refresh;
@@ -491,6 +520,7 @@ public sealed class MediaLibrary : IDisposable
         finally { recycleGate.Release(); }
     }
 
+#if !ANDROID
     [System.Runtime.Versioning.SupportedOSPlatform("windows")]
     Task<IReadOnlyList<RecycleResult>> RecycleOnStaAsync(IReadOnlyList<LibraryEntry> requested, CancellationToken cancellationToken)
     {
@@ -505,6 +535,7 @@ public sealed class MediaLibrary : IDisposable
     }
 
     [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+#endif
     IReadOnlyList<RecycleResult> Recycle(IReadOnlyList<LibraryEntry> entries, CancellationToken cancellationToken)
     {
         var paths = entries.Select(entry => entry.Path).ToArray();

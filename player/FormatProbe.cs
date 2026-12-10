@@ -26,9 +26,9 @@ internal static unsafe class FormatProbe
         public byte *Pointer;
         public nuint Size;
     }
-    [DllImport("libmpv-2")]
+    [DllImport(Mpv.Dll)]
     static extern int mpv_command_ret(nint core, nint *args, out Node result);
-    [DllImport("libmpv-2")]
+    [DllImport(Mpv.Dll)]
     static extern void mpv_free_node_contents(ref Node result);
 
     static byte[] Thumbnail(nint core)
@@ -117,7 +117,7 @@ internal static unsafe class FormatProbe
         bool unsupported = false;
         try
         {
-            var container = ProjectionMetadata.Read(file);
+            var container = ProjectionMetadata.Read(file,cancel);
             unsupported = hint.View == null && container.Unsupported;
             hint =
                 hint with { View = hint.View ?? container.View, Layout = hint.Layout ?? container.Layout,
@@ -135,7 +135,13 @@ internal static unsafe class FormatProbe
                          ("config", "no"), ("load-scripts", "no"), ("vo", "null"), ("audio", "no"),
                          ("sid", "no"), ("sub-auto", "no"), ("osd-level", "0"), ("hwdec", "no"),
                          ("vd-lavc-threads", "2"), ("hr-seek", "no"), ("keep-open", "always"), ("pause", "yes"),
+#if ANDROID
+                         // mpv's native format filter uses the packaged libswscale directly.
+                         ("sws-scaler", "area"),
+                         ("vf", $"format=convert=yes:force-scaler=sws:w={Width}:h={Height}:dw={Width}:dh={Height}")
+#else
                          ("vf", $"lavfi=[scale={Width}:{Height}:flags=area,setsar=1]")
+#endif
                      })
                 Mpv.Check(Mpv.mpv_set_option_string(core, key, value));
             Mpv.Check(Mpv.mpv_initialize(core));

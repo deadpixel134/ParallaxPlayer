@@ -40,7 +40,9 @@ public sealed class PlayerSession : IDisposable
     internal WindowPlacements Placements { get; }
     readonly Action<string,object> log;
     readonly IPlayerComfort? comfort;
+#if !ANDROID
     readonly FixtureMarker? marker;
+#endif
     readonly QueuePlayback queue;
     (QueuePlayback.Request Request, CancellationTokenSource Cancellation, Task<QueuePlayback.Probe> Task)? queueProbe;
     IReadOnlyList<PlaylistEntry>? handledQueueEnd;
@@ -106,13 +108,19 @@ public sealed class PlayerSession : IDisposable
         comfortPreferred=!File.Exists(comfortOffFile);
         Bindings = new(profile);
         History = new LibraryHistory(profile);
+#if ANDROID
+        engine=new(loop,null,audioDump);
+#else
         engine=new(loop,HeadsetAudio(),audioDump);
+#endif
         try { surface=new(engine.Core); }
         catch { engine.Dispose(); throw; }
         Library=new MediaLibrary(profile);
         queue=new QueuePlayback(Library.Playlists);
         comfort=estimator;
+#if !ANDROID
         if(markers)marker=new(log);
+#endif
         engine.Start();
     }
     static unsafe string? HeadsetAudio()
@@ -159,8 +167,25 @@ public sealed class PlayerSession : IDisposable
         }
         probeTask=null;probeCancel=null;probeStarted=true;formatStatus=status;
     }
+    void ApplyFilename(FormatHint hint)
+    {
+        formatHint=hint;
+        projection=hint.View??Projection.Flat; layout=hint.Layout??Packing.Mono;
+        swap=hint.Swap??false; eyeOrderKnown=hint.Swap.HasValue;
+        fisheyeFov=hint.Fov; probeStarted=hint.Complete;
+    }
+#if ANDROID
+    bool refreshNetworkHint;
+#endif
     void CheckFormat(MediaState m)
     {
+#if ANDROID
+        if(refreshNetworkHint)
+        {
+            refreshNetworkHint=false;
+            if(!manualLayout && formatStatus!="Manual") ApplyFilename(FormatHint.FromFilename(file));
+        }
+#endif
         if(!manualLayout && formatStatus!="Manual" && (formatHint.Complete || !probeStarted || probeTask!=null))
         {
             var hint=formatHint.WithStereoMetadata(m.StereoMetadata);
@@ -327,6 +352,9 @@ public sealed class PlayerSession : IDisposable
             case "queue-previous": PlayPrevious(); return;
             case "open":
                 adjacentFile = null;
+#if ANDROID
+                HeadsetProfile.Checkpoint(engine.State,true);
+#endif
                 try { file=Path.GetFullPath(arg); }
                 catch(Exception ex) when(ex is ArgumentException or NotSupportedException or PathTooLongException)
                 { log("invalid-command",new {command,error=ex.Message});return; }
@@ -337,14 +365,25 @@ public sealed class PlayerSession : IDisposable
                 QueuePlaybackError = null;
                 generation++; startTime=Stopwatch.GetTimestamp();
                 FinishProbe("Filename");
-                formatHint=FormatHint.FromFilename(file);
-                projection=formatHint.View??Projection.Flat; layout=formatHint.Layout??Packing.Mono;
-                swap=formatHint.Swap??false;eyeOrderKnown=formatHint.Swap.HasValue;fisheyeFov=formatHint.Fov;
-                manualLayout=false;hasFrame=false;waitingForFirstSince=0;probeStarted=formatHint.Complete;
+                ApplyFilename(FormatHint.FromFilename(file));
+                manualLayout=false;hasFrame=false;waitingForFirstSince=0;
+#if ANDROID
+                refreshNetworkHint=HeadsetSources.IsNetwork(file);
+#endif
                 log("format-filename",new {generation,view=formatHint.View?.ToString(),layout=formatHint.Layout?.ToString(),swap,fisheyeFov,complete=formatHint.Complete});
+#if ANDROID
+                int saved=HeadsetProfile.Format(file);
+                if(saved>=0 && Enum.IsDefined((Projection)(saved&7)) && Enum.IsDefined((Packing)((saved>>3)&3))){
+                    projection=(Projection)(saved&7);layout=(Packing)((saved>>3)&3);swap=(saved&32)!=0;
+                    eyeOrderKnown=true;manualLayout=true;FinishProbe("Manual");
+                }
+#endif
                 first=-1; target=null; panel=true; startPlaying=true; ClearComparison();
                 engine.Send("open",file,generation); return;
             case "close":
+#if ANDROID
+                HeadsetProfile.Checkpoint(engine.State,true);
+#endif
                 adjacentFile = null;
                 queue.Stop();
                 CancelQueueProbe();
@@ -392,6 +431,9 @@ public sealed class PlayerSession : IDisposable
             case "projection":
                 if(Enum.TryParse<Projection>(arg,true,out var p) && Enum.IsDefined(p)) {
                     FinishProbe("Manual"); if(projection!=p)ClearComparison(); projection=p;
+#if ANDROID
+                    HeadsetProfile.SaveFormat(file,projection,layout,swap);
+#endif
                 }
                 return;
             case "layout":
@@ -399,11 +441,18 @@ public sealed class PlayerSession : IDisposable
                     FinishProbe("Manual");
                     if(layout!=l){ClearComparison();eyeOrderKnown=false;}
                     layout=l;manualLayout=true;
+#if ANDROID
+                    HeadsetProfile.SaveFormat(file,projection,layout,swap);
+#endif
                 }
                 return;
             case "swap":
                 bool nextSwap=arg.Length==0 ? !swap : arg.Equals("on",StringComparison.OrdinalIgnoreCase);
-                FinishProbe("Manual"); if(nextSwap!=swap)ClearComparison(); swap=nextSwap;eyeOrderKnown=true;manualLayout=true;return;
+                FinishProbe("Manual"); if(nextSwap!=swap)ClearComparison(); swap=nextSwap;eyeOrderKnown=true;manualLayout=true;
+#if ANDROID
+                    HeadsetProfile.SaveFormat(file,projection,layout,swap);
+#endif
+                return;
             case "panel":
                 bool visible = arg.Length == 0 ? !panel : arg.Equals("on", StringComparison.OrdinalIgnoreCase);
                 SetPanelVisible(visible, userAction: true);
@@ -431,11 +480,16 @@ public sealed class PlayerSession : IDisposable
             adjacentFile = null;
             if (lookup.GetAwaiter().GetResult() is string next) Execute("open", next);
         }
+#if !ANDROID
         marker?.Poll();
+#endif
         var m=engine.State;
         bool current=m.Generation==generation && m.Loaded;
         if (UpdateQueueProbe(current && m.Status!="Error" && m.Ended)) return;
         if (!current || m.Status=="Error") { displayedOffset=default; panel=true; return; }
+#if ANDROID
+        HeadsetProfile.Checkpoint(m);
+#endif
         CheckFormat(m);
         bool updated=surface.Update(m.Width,m.Height,!hasFrame);
         if (updated && (surface.LastFlags&6)==0) hasFrame=true;
@@ -473,7 +527,9 @@ public sealed class PlayerSession : IDisposable
             comfort!.Step(scene,s,surface.Texture,updated,surface.WriteSerial) : default;
         if(s.ComfortEnabled && !ComfortAvailable)ClearComparison();
         scene.Draw(s,surface.Texture,displayedOffset,panel && shadeVideo);
+#if !ANDROID
         if(updated)marker?.Observe(surface.Texture,m,layout,surface.Frames+surface.Redraws,surface.LastFlags);
+#endif
     }
     internal bool PreviousFrameCompleted()
     {
@@ -516,5 +572,13 @@ public sealed class PlayerSession : IDisposable
         scene.RenderDesktopEye(target, state, texture, displayedOffset);
         return true;
     }
-    public void Dispose() { CancelQueueProbe(); FinishProbe("Idle"); engine.Stop(); marker?.Dispose(); comfort?.Dispose(); surface.Dispose(); engine.Dispose(); Library.Dispose(); History.Dispose(); }
+    public void Dispose() {
+#if ANDROID
+        HeadsetProfile.Checkpoint(engine.State,true);
+#endif
+        CancelQueueProbe(); FinishProbe("Idle"); engine.Stop();
+#if !ANDROID
+        marker?.Dispose();
+#endif
+ comfort?.Dispose(); surface.Dispose(); engine.Dispose(); Library.Dispose(); History.Dispose(); }
 }

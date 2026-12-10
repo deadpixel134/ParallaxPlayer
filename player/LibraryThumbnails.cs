@@ -1,5 +1,7 @@
+#if !ANDROID
 using System.Drawing;
 using System.Drawing.Imaging;
+#endif
 using System.Runtime.InteropServices;
 using StereoKit;
 
@@ -51,6 +53,9 @@ internal sealed class LibraryThumbnails
 
     internal static byte[]? Read(string path)
     {
+#if ANDROID
+        return AndroidArtwork.Thumbnail(path);
+#else
         Guid iid = typeof(IShellItemImageFactory).GUID;
         IShellItemImageFactory? item = null;
         IntPtr handle = IntPtr.Zero;
@@ -86,8 +91,11 @@ internal sealed class LibraryThumbnails
             if (handle != IntPtr.Zero) DeleteObject(handle);
             if (item is not null) Marshal.ReleaseComObject(item);
         }
+
+#endif
     }
 
+#if !ANDROID
     [ComImport,Guid("BCC18B79-BA16-442F-80C4-8A59C30C463B"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     interface IShellItemImageFactory
     {
@@ -97,4 +105,5 @@ internal sealed class LibraryThumbnails
     static extern int SHCreateItemFromParsingName(string path,IntPtr bind,in Guid iid,
         [MarshalAs(UnmanagedType.Interface)] out IShellItemImageFactory? item);
     [DllImport("gdi32.dll")] static extern bool DeleteObject(IntPtr handle);
+#endif
 }

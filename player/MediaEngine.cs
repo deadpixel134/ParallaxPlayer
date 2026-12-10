@@ -58,8 +58,14 @@ internal sealed unsafe class MediaEngine : IDisposable
         Core = Mpv.mpv_create();
         if (Core == 0) throw new InvalidOperationException("libmpv initialization failed");
         foreach (var (k,v) in new (string,string)[] {
-            ("config","no"), ("load-scripts","no"), ("vo","libmpv"), ("hwdec","d3d11va,d3d11va-copy,auto-copy"),
-            ("ao",audioDump==null?"wasapi":"pcm"), ("keep-open","yes"), ("sub-auto","fuzzy"), ("sub-visibility","no"),
+            ("config","no"), ("load-scripts","no"), ("vo","libmpv"),
+#if ANDROID
+            ("hwdec","mediacodec-copy,auto-copy"), ("ao","audiotrack,opensles"),
+#else
+            ("hwdec","d3d11va,d3d11va-copy,auto-copy"),
+            ("ao",audioDump==null?"wasapi":"pcm"),
+#endif
+            ("keep-open","yes"), ("sub-auto","fuzzy"), ("sub-visibility","no"),
             ("osd-level","0"), ("video-timing-offset","0"), ("audio-display","no"),
             ("keepaspect","no"), ("target-trc","srgb"), ("target-prim","bt.709"), ("loop-file",loop ? "inf" : "no") })
             Mpv.Check(Mpv.mpv_set_option_string(Core,k,v));
@@ -107,7 +113,11 @@ internal sealed unsafe class MediaEngine : IDisposable
                 // Hold frame zero while the GPU creates
                 // the destination. Start WASAPI after the first scene draw.
                 Mpv.Check(Mpv.mpv_set_property_string(Core,"pause","yes"));
+#if ANDROID
+                Mpv.Command(Core,"loadfile",value,"replace","-1","start="+Mpv.Seconds(HeadsetProfile.Resume(value)));
+#else
                 Mpv.Command(Core,"loadfile",value,"replace","-1","start=0");
+#endif
                 // The replace command leaves exactly the entry it inserted.
                 // START_FILE carries this ID even on same-path retries.
                 requestedEntry=(long)Mpv.Number(Core,"playlist/0/id",-1);
@@ -187,6 +197,13 @@ internal sealed unsafe class MediaEngine : IDisposable
             if(e.Id==6)eventEntry=Marshal.ReadInt64(e.Data);
             if (e.Id == 8 && requestedEntry>=0 && eventEntry==requestedEntry)
             {
+#if ANDROID
+                foreach(var caption in HeadsetSources.Captions(state.Path))
+                {
+                    try { Mpv.Command(Core,"sub-add",caption.Address,"auto",caption.Name); }
+                    catch(InvalidOperationException ex) { global::Android.Util.Log.Warn("Parallax",ex.Message); }
+                }
+#endif
                 state = state with { Loaded=true, Error="", Tracks=ReadTracks(), Status="Playing" };
                 if(state.Tracks.Any(t=>t.Type=="sub" && !t.Supported && t.Id==Mpv.Get(Core,"sid")))
                     Mpv.mpv_set_property_string(Core,"sid","no");

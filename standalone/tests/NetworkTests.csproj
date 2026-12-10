@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DefineConstants>$(DefineConstants);ANDROID</DefineConstants>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SMBLibrary" Version="[1.5.8.1]" />
+    <Compile Include="../../player/HangulComposer.cs;../../player/FormatDetection.cs;../../player/ProjectionMetadata.cs;../../player/MediaLibrary.cs;../../player/LibraryProfileFile.cs;../../player/PlaylistStore.cs;../../player/LibraryDurations.cs;../headset/AndroidTrash.cs;../headset/DlnaDirectory.cs;../headset/NetworkStreamServer.cs;../headset/NetworkCatalog.cs;../headset/ExternalSubtitles.cs;../headset/SmbShare.cs;../headset/RangeStream.cs"/>
+  </ItemGroup>
+</Project>
