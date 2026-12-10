@@ -264,6 +264,13 @@ internal sealed partial class DesktopWindow
         var saved=Row();
         saved.Controls.Add(new Label { Text="저장한 목록", AutoSize=true, ForeColor=DesktopTheme.Muted, Margin=new(3,9,7,0) });
         saved.Controls.Add(playlistName);
+        saved.Controls.Add(IconAction("\uE765","재생목록 이름 화면 키보드",() =>
+        {
+            using var keyboard = new DesktopPlaylistKeyboard(playlistName.Text,playlistName.MaxLength);
+            if (keyboard.ShowDialog(this) == DialogResult.OK)
+                playlistName.Text = keyboard.PlaylistName;
+            playlistName.Focus();
+        }));
         saved.Controls.Add(IconAction("\uE74E","재생목록 저장",()=>PersistQueue(true)));
         saved.Controls.Add(IconAction("\uE777","저장한 재생목록 불러오기",()=>PersistQueue(false)));
         queue.Columns.Add("재생 순서",62); queue.Columns.Add("파일 이름",235);

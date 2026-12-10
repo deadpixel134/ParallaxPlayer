@@ -12,7 +12,7 @@ internal sealed partial class Panel
     Guid? queueFocus;
     string playlistName = "";
     bool replaceSuggestedName, shifted;
-    bool koreanKeys = OperatingSystem.IsAndroid();
+    bool koreanKeys = true;
     string nameStrokes = "", namePrefix = "";
     MediaLibrary.RecycleConfirmation? trashConfirmation;
     Task<bool>? playlistWork;
@@ -167,9 +167,7 @@ internal sealed partial class Panel
             Go(Page.Files);
         }, playlistName.Trim().Length == 0 ? Normal : Primary);
         surface.Text(queueStatus, 522, 273, 640, Small, warning: true);
-        string[] keys = koreanKeys
-            ? ["1234567890", shifted ? "ㅃㅉㄸㄲㅆㅛㅕㅑㅒㅖ" : "ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ", "ㅁㄴㅇㄹㅎㅗㅓㅏㅣ", "ㅋㅌㅊㅍㅠㅜㅡ"]
-            : ["1234567890", "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
+        var keys = HangulComposer.KeyRows(koreanKeys,shifted);
         for (int row = 0; row < keys.Length; row++)
         {
             for (int column = 0; column < keys[row].Length; column++)

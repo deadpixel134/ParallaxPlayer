@@ -6,6 +6,12 @@ namespace ParallaxPlayer;
 // final consonant move to the next syllable when the user adds a vowel.
 internal static class HangulComposer
 {
+    static readonly string[] koreanRows = ["1234567890","ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ","ㅁㄴㅇㄹㅎㅗㅓㅏㅣ","ㅋㅌㅊㅍㅠㅜㅡ"];
+    static readonly string[] shiftedRows = ["1234567890","ㅃㅉㄸㄲㅆㅛㅕㅑㅒㅖ",koreanRows[2],koreanRows[3]];
+    static readonly string[] latinRows = ["1234567890","QWERTYUIOP","ASDFGHJKL","ZXCVBNM"];
+
+    internal static string[] KeyRows(bool korean,bool shifted) => korean ? (shifted ? shiftedRows : koreanRows) : latinRows;
+
     const string Initial = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
     const string Medial = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ";
     const string Final = " ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";

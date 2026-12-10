@@ -2,7 +2,7 @@
 
 Parallax Player는 Windows PC에 설치하는 VR 영상 플레이어입니다. 일반 영상은 큰 화면으로 보고, VR180·VR360 영상은 고개를 돌려 주변을 둘러볼 수 있습니다.
 
-**[Windows용 설치 파일 다운로드](https://github.com/deadpixel134/ParallaxPlayer/releases/download/v0.2.16/ParallaxPlayer-0.2.16-win-x64-setup.exe)** · [SHA-256과 릴리스 노트](https://github.com/deadpixel134/ParallaxPlayer/releases/tag/v0.2.16)
+**[Windows용 설치 파일 다운로드](https://github.com/deadpixel134/ParallaxPlayer/releases/download/v0.2.17/ParallaxPlayer-0.2.17-win-x64-setup.exe)** · [SHA-256과 릴리스 노트](https://github.com/deadpixel134/ParallaxPlayer/releases/tag/v0.2.17)
 
 **[Android 스탠드얼론 APK 다운로드](https://github.com/deadpixel134/ParallaxPlayer/releases/download/v0.2.16-android.4/ParallaxPlayer-standalone.apk)** · [헤드셋에 설치하기](standalone/README.md)
 
@@ -41,9 +41,9 @@ Windows 64비트 PC, Meta Quest 헤드셋, PC에 저장한 영상 파일을 준�
 
 재생목록 창을 다시 열려면 재생바의 **폴더 아이콘**을 누르세요. 탐색기만 크게 보이면 오른쪽 위의 **재생목록** 버튼을 누르세요. 버튼 옆 숫자는 목록에 담긴 항목 수입니다. 재생바가 숨겨졌다면 기본 조작에서 오른손 **B**로 다시 표시할 수 있습니다.
 
-Android에서는 저장 버튼을 누르면 한글 자판이 열립니다. 컨트롤러로 자음과 모음을 고르세요. 숫자는 맨 윗줄에 있고 **영문**을 누르면 영어로 바꿀 수 있습니다.
+Windows 헤드셋 화면과 Android에서는 재생목록의 **저장**을 누르면 두벌식 한글 자판이 열립니다. 컨트롤러로 자음과 모음을 고르세요. 숫자는 맨 윗줄에 있고 **영문**을 누르면 영어로 바꿀 수 있습니다.
 
-PC 창에서는 파일과 폴더를 선택한 뒤 **대기열에 추가**를 누르세요.
+PC 창에서는 파일과 폴더를 선택한 뒤 **대기열에 추가**를 누르세요. 이름을 직접 입력하거나 **저장한 목록**의 이름 칸 옆 **키보드 아이콘**을 눌러 마우스로 입력할 수 있습니다. **입력 완료**로 이름을 적용한 뒤 **저장** 아이콘을 누르세요.
 
 ## 창 위치 옮기기
 
