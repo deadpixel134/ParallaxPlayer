@@ -2,9 +2,9 @@
 
 Parallax Player는 Windows PC에 설치하는 VR 영상 플레이어입니다. 일반 영상은 큰 화면으로 보고, VR180·VR360 영상은 고개를 돌려 주변을 둘러볼 수 있습니다.
 
-**[Windows용 설치 파일 다운로드](https://github.com/deadpixel134/ParallaxPlayer/releases/download/v0.2.17/ParallaxPlayer-0.2.17-win-x64-setup.exe)** · [SHA-256과 릴리스 노트](https://github.com/deadpixel134/ParallaxPlayer/releases/tag/v0.2.17)
+**[Windows용 설치 파일 다운로드](https://github.com/deadpixel134/ParallaxPlayer/releases/download/v0.2.18/ParallaxPlayer-0.2.18-win-x64-setup.exe)** · [SHA-256과 릴리스 노트](https://github.com/deadpixel134/ParallaxPlayer/releases/tag/v0.2.18)
 
-**[Android 스탠드얼론 APK 다운로드](https://github.com/deadpixel134/ParallaxPlayer/releases/download/v0.2.16-android.4/ParallaxPlayer-standalone.apk)** · [헤드셋에 설치하기](standalone/README.md)
+**[Android 스탠드얼론 APK 다운로드](https://github.com/deadpixel134/ParallaxPlayer/releases/download/v0.2.18-android.5/ParallaxPlayer-standalone.apk)** · [헤드셋에 설치하기](standalone/README.md)
 
 ![헤드셋에서 본 해안 열차 영상과 재생바](player/Assets/Tutorial/play.jpg)
 
@@ -57,7 +57,7 @@ Windows 64비트 PC, Meta Quest 헤드셋, PC에 저장한 영상 파일을 준�
 
 ## 창 위치 옮기기
 
-창 아래쪽의 짧은 **손잡이**를 가리키세요. 검지 트리거를 누른 채 손을 옮기고, 원하는 곳에서 놓으세요. 아래 예시에서는 재생바만 오른쪽으로 옮깁니다.
+창 아래쪽의 짧은 **손잡이**를 가리키세요. 검지 트리거를 누른 채 손을 옮기고, 원하는 곳에서 놓으세요. Windows PC VR과 Android 스탠드얼론에서는 손잡이를 잡은 손의 스틱을 위로 밀면 창이 멀어지고, 아래로 당기면 가까워집니다. 좌우로 밀면 곡률을 바꿀 수 있습니다. 평면 영상, 탐색창, 재생목록, 재생바를 각각 조절할 수 있습니다. 아래 예시에서는 재생바만 오른쪽으로 옮깁니다.
 
 ![손잡이를 잡는 위치와 재생바를 오른쪽으로 옮기기 전후의 화면](docs/move-window.gif)
 

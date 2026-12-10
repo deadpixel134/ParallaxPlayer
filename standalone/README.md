@@ -1,6 +1,8 @@
 # Parallax Player 스탠드얼론 APK
 
-Quest 3와 PICO 4 Ultra용 ARM64 개발 빌드다. Windows v0.2.16의 헤드셋 패널, 영상 형식 판별, 창 배치, 컨트롤러 및 재생목록 코드를 함께 사용한다. Android에서는 libmpv로 영상을 재생하고 StereoKit과 OpenXR로 표시한다.
+Quest 3와 PICO 4 Ultra용 ARM64 개발 빌드다. Windows판의 헤드셋 패널, 영상 형식 판별, 창 배치, 컨트롤러 및 재생목록 코드를 함께 사용한다. Android에서는 libmpv로 영상을 재생하고 StereoKit과 OpenXR로 표시한다.
+
+버전 코드 5에서는 창 손잡이를 트리거로 잡은 채 같은 손의 스틱을 위로 밀면 창이 멀어지고, 아래로 당기면 가까워진다. 손잡이를 놓으면 그 거리가 저장된다.
 
 버전 코드 4에는 두벌식 한글 자판과 Windows v0.2.16과 같은 소스 버전의 FFmpeg가 들어 있다. 네트워크 폴더를 재생목록에 추가하는 순서, DLNA 자막과 영상 형식 판별도 수정했다. [Windows v0.2.16 최종 기능 점검](PARITY-AUDIT.md)
 

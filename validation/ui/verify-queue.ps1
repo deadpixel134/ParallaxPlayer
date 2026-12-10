@@ -38,8 +38,8 @@ foreach ($index in 4..11) {
 $paused = Join-Path $evidence 'startup.txt'
 Set-Content -LiteralPath $paused -Value '0 pause'
 Write-Host "Queue evidence directory: $evidence"
-function Cue([string]$Kind, [string]$Value = '', [int]$Frames = 1) {
-    @{ Kind=$Kind; Value=$Value; Fraction=.5; Frames=$Frames }
+function Cue([string]$Kind, [string]$Value = '', [int]$Frames = 1, [float]$Fraction = .5) {
+    @{ Kind=$Kind; Value=$Value; Fraction=$Fraction; Frames=$Frames }
 }
 function Run([string]$Name,$Cues) {
     $plan = Join-Path $evidence "$Name-cues.json"
@@ -114,6 +114,8 @@ try {
         (Cue wait 'queue-count=0')
         (Cue group-drag 'entry-2' 8)
         (Cue wait 'queue-count=2')
+        (Cue depth 'queue' 26 1)
+        (Cue depth 'queue' 20 -1)
         (Cue click 'queue-name')
         (Cue wait 'page=QueueName')
         (Cue type '테스트 대기열')

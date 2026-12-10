@@ -114,7 +114,7 @@ internal sealed partial class Panel
             var ray = surface.ProbeRayAt(surface.BrowserWidth / 2f + WindowMove.ResetX, surface.ContentHeight + 28);
             return new(RightRay: ray, RightTrigger: cueFrames == 1 ? 1 : 0);
         }
-        if (cue.Kind is "move" or "rotate" or "curve")
+        if (cue.Kind is "move" or "rotate" or "curve" or "depth")
         {
             if (cueFrames == 0 || cue.Kind == "rotate" && cueFrames == 8)
             {
@@ -146,9 +146,10 @@ internal sealed partial class Panel
                         moveStart.position = target.ProbeWorldPoint(grip.x, grip.y) - moveStart.direction * .04f;
                 }
             }
-            if (cue.Kind == "curve")
+            if (cue.Kind is "curve" or "depth")
             {
-                var hand = new Controller { stick = new(cue.Fraction, 0), pose = Pose.Identity };
+                var stick = cue.Kind == "depth" ? new Vec2(0, cue.Fraction) : new Vec2(cue.Fraction, 0);
+                var hand = new Controller { stick = stick, pose = Pose.Identity };
                 return cue.Value == "queue"
                     ? new(LeftRay:moveStart, LeftTrigger:cueFrames < cue.Frames-1 ? 1 : 0, Left:hand)
                     : new(RightRay:moveStart, RightTrigger:cueFrames < cue.Frames-1 ? 1 : 0, Right:hand);
@@ -264,6 +265,22 @@ internal sealed partial class Panel
                     float amount = placements.Get("move-" + cue.Value).Curvature;
                     if (cue.Fraction > 0 ? amount <= .05f : amount > .001f)
                         throw ProbeFailure(cue, $"unexpected saved curvature {amount}");
+                }
+                break;
+            case "depth":
+                if (cueFrames == cue.Frames - 1)
+                {
+                    var positions = MoveCenters(player);
+                    int target = Array.IndexOf(MovableWindows, cue.Value);
+                    var radial = (moveOrigins[target] - Input.Head.position).Normalized;
+                    var delta = positions[target] - moveOrigins[target];
+                    if (Vec3.Dot(delta, radial) * Math.Sign(cue.Fraction) < .025f ||
+                        placements.Get("move-" + cue.Value).Angle is null)
+                        throw ProbeFailure(cue, $"window did not travel and save depth ({delta})");
+                    for (int i = 0; i < positions.Length; i++)
+                        if (i != target && (i == 0 || hasSecondaryTransport || i == 3 && visible) &&
+                            (positions[i] - moveOrigins[i]).Magnitude > .004f)
+                            throw ProbeFailure(cue, $"unexpected movement of {MovableWindows[i]}");
                 }
                 break;
             case "curve-photo":

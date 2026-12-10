@@ -72,6 +72,20 @@ internal sealed class WindowMove(WindowPlacements placements, string key, string
         Lines.Add(previous, Point(8, -12), Color.White, .002f * scale);
     }
 
+    static WindowAngle AdjustDistance(WindowAngle placement, Matrix plane, Vec3 center, float stick)
+    {
+        var fromHead = center - Input.Head.position;
+        float distance = fromHead.Magnitude;
+        if (distance < .0001f) return placement;
+        float step = MathF.CopySign((Math.Abs(stick) - .15f) / .85f, stick) * Time.Stepf;
+        // A window already outside the range can be moved back without snapping to a limit.
+        step = Math.Clamp(step, Math.Min(0, .40f - distance), Math.Max(0, 6f - distance));
+        var inverse = plane.Inverse;
+        var shift = inverse.Transform(center + fromHead * (step / distance)) - inverse.Transform(center);
+        return placement with { ShiftX = placement.ShiftX + shift.x,
+            ShiftY = placement.ShiftY + shift.y, ShiftZ = placement.ShiftZ + shift.z };
+    }
+
     public bool Step(WindowRect basis, WindowRect rect, Matrix plane, Func<int, Vec2?> point, Func<int, Vec2?> travel, PanelInput input, bool rightClick, bool leftClick)
     {
         hover = resetHover = false;
@@ -121,7 +135,7 @@ internal sealed class WindowMove(WindowPlacements placements, string key, string
         if (held && controller is {} owner)
         {
             float stick = PanelInput.SeekAxis(owner.stick.x, Backend.XRType == BackendXRType.OpenXR);
-            if (Math.Abs(stick) > .15f)
+            if (Math.Abs(stick) >= Math.Abs(owner.stick.y) && Math.Abs(stick) > .15f)
                 curvature = Math.Clamp(curvature + Math.Sign(stick) * (Math.Abs(stick) - .15f) * Time.Stepf, 0, 1);
         }
         Vec2 before = offset;
@@ -162,6 +176,13 @@ internal sealed class WindowMove(WindowPlacements placements, string key, string
                 if (direction.MagnitudeSq > .000001f)
                     angle = pivot.WithRotation((Matrix.R(Quat.LookDir(direction)) * Matrix.R(plane.Rotation).Inverse).Rotation);
             }
+        }
+        if (held && controller is {} movingHand && Math.Abs(movingHand.stick.y) > .15f &&
+            Math.Abs(movingHand.stick.y) > Math.Abs(movingHand.stick.x))
+        {
+            var center = CenterMetres(rect) + new Vec3(offset.x - before.x, before.y - offset.y, 0) * .001f;
+            var world = Place(basis, plane).Transform(center);
+            angle = AdjustDistance(angle ?? pivot, plane, world, movingHand.stick.y);
         }
         if (!held)
         {

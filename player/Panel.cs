@@ -22,7 +22,7 @@ internal sealed partial class Panel(bool browseOnStart, WindowPlacements placeme
     Page settingsOrigin;
     int originRevision;
     bool wasVisible, wasTransport, hasSecondaryTransport, wasLibrarySize;
-    readonly bool[] curveStickHeld = new bool[2];
+    readonly bool[] moveStickHeld = new bool[2];
     readonly List<(int Hand, ControlAction Action)> deferredControls = new(4);
     bool stickHeld, rightTriggerHeld, leftTriggerHeld;
     bool focusedBrowser, wasBrowsing;
@@ -102,9 +102,9 @@ internal sealed partial class Panel(bool browseOnStart, WindowPlacements placeme
         void ReadHand(Controller? sourceHand, bool right)
         {
             int owner = right ? 0 : 1;
-            float lateral = Math.Abs(sourceHand?.stick.x ?? 0);
-            if (lateral <= .15f) curveStickHeld[owner] = false;
-            else if (Moving(owner)) curveStickHeld[owner] = true;
+            var stickPosition = sourceHand?.stick ?? Vec2.Zero;
+            if (Math.Max(Math.Abs(stickPosition.x), Math.Abs(stickPosition.y)) <= .15f) moveStickHeld[owner] = false;
+            else if (Moving(owner)) moveStickHeld[owner] = true;
             foreach (var key in ControllerBindings.Inputs)
             {
                 if ((key >= ControlInput.A) != right || key is ControlInput.RightTrigger or ControlInput.LeftTrigger) continue;
@@ -113,9 +113,10 @@ internal sealed partial class Panel(bool browseOnStart, WindowPlacements placeme
                 ref bool held = ref heldControls[(int)key];
                 bool pressed = !held && value >= .72f;
                 held = value >= (held ? .35f : .72f);
-                bool horizontal = key is ControlInput.LeftLeft or ControlInput.LeftRight or ControlInput.RightLeft or ControlInput.RightRight;
-                if (horizontal && curveStickHeld[owner]) continue;
-                if (horizontal || key is ControlInput.LeftGrip or ControlInput.RightGrip)
+                bool directional = key is ControlInput.LeftLeft or ControlInput.LeftRight or ControlInput.RightLeft or ControlInput.RightRight
+                    or ControlInput.LeftUp or ControlInput.LeftDown or ControlInput.RightUp or ControlInput.RightDown;
+                if (directional && moveStickHeld[owner]) continue;
+                if (directional || key is ControlInput.LeftGrip or ControlInput.RightGrip)
                 {
                     if (Moving(right ? 0 : 1)) continue;
                     if (right ? rightClick : leftClick)
